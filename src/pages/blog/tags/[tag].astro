@@ -36,14 +36,25 @@ const noindex = posts.length < 2;
 			posts.map((post) => ({ name: post.data.title, path: postUrl(post) })),
 			Astro.site!,
 		),
-		breadcrumbs([["Home", "/"], ["Articles", "/blog"], [`#${label}`, path]], Astro.site!),
+		breadcrumbs(
+			[
+				["Home", "/"],
+				["Articles", "/blog"],
+				[`#${label}`, path],
+			],
+			Astro.site!,
+		),
 	]}
 >
 	<section class="plane-pink">
 		<div class="wrap hero">
-			<a href="/blog" class="mono back">← All articles</a>
+			<a href="/blog" class="mono back">
+				← All articles
+			</a>
 			<h1 class="display hero__title">#{label}</h1>
-			<p class="mono">{posts.length} {posts.length === 1 ? "article" : "articles"}</p>
+			<p class="mono">
+				{posts.length} {posts.length === 1 ? "article" : "articles"}
+			</p>
 		</div>
 	</section>
 	<PostArchive posts={posts} />

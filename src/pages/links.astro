@@ -13,42 +13,64 @@ const [latest] = await getPosts();
 <BaseLayout
 	title="Links"
 	description="Where to find Elian Van Cutsem (@eliancodes) online: GitHub, LinkedIn, Bluesky, YouTube, Mastodon, Sessionize and more."
-	schema={breadcrumbs([["Home", "/"], ["Links", "/links"]], Astro.site!)}
+	schema={breadcrumbs(
+		[
+			["Home", "/"],
+			["Links", "/links"],
+		],
+		Astro.site!,
+	)}
 >
 	<section class="plane-blue">
 		<div class="wrap hero">
-			<Image src={avatar} alt="" width={96} height={96} densities={[1, 2]} class="hero__avatar" loading="eager" />
-			<h1 class="display hero__title"><Glitch text="@eliancodes" color="var(--paper)" /></h1>
+			<Image
+				src={avatar}
+				alt=""
+				width={96}
+				height={96}
+				densities={[1, 2]}
+				class="hero__avatar"
+				loading="eager"
+			/>
+			<h1 class="display hero__title">
+				<Glitch text="@eliancodes" color="var(--paper)" />
+			</h1>
 			<p>Speaker, engineer, internet troublemaker. Pick a channel.</p>
 		</div>
 	</section>
 
 	<div class="wrap links">
 		<ul role="list" class="links__primary">
-			<li><a href={bookMe.href} class="link link--pink"><span>Book me for a talk</span><span aria-hidden="true">→</span></a></li>
-			{
-				latest && (
-					<li>
-						<a href={postUrl(latest)} class="link link--ink">
-							<span>Latest: {latest.data.title}</span>
-							<span aria-hidden="true">→</span>
-						</a>
-					</li>
-				)
-			}
-			<li><a href={`mailto:${site.email}`} class="link"><span>{site.email}</span><span aria-hidden="true">✉</span></a></li>
+			<li>
+				<a href={bookMe.href} class="link link--pink">
+					<span>Book me for a talk</span>
+					<span aria-hidden="true">→</span>
+				</a>
+			</li>
+			{latest && (
+				<li>
+					<a href={postUrl(latest)} class="link link--ink">
+						<span>Latest: {latest.data.title}</span>
+						<span aria-hidden="true">→</span>
+					</a>
+				</li>
+			)}
+			<li>
+				<a href={`mailto:${site.email}`} class="link">
+					<span>{site.email}</span>
+					<span aria-hidden="true">✉</span>
+				</a>
+			</li>
 		</ul>
 		<ul role="list" class="links__grid">
-			{
-				allLinks.map((link) => (
-					<li>
-						<a href={link.href} class="link" rel="me noopener">
-							<span>{link.label}</span>
-							<span aria-hidden="true">↗</span>
-						</a>
-					</li>
-				))
-			}
+			{allLinks.map((link) => (
+				<li>
+					<a href={link.href} class="link" rel="me noopener">
+						<span>{link.label}</span>
+						<span aria-hidden="true">↗</span>
+					</a>
+				</li>
+			))}
 		</ul>
 	</div>
 </BaseLayout>

@@ -16,14 +16,20 @@ const { post, size = "md", as: Heading = "h3", ...rest } = Astro.props;
 	<span class="mono post-row__date">{formatDate(post.data.pubDate)}</span>
 	<div class="post-row__body">
 		<Heading class="display post-row__title">
-			<a href={postUrl(post)} class="post-row__link">{post.data.title}</a>
+			<a href={postUrl(post)} class="post-row__link">
+				{post.data.title}
+			</a>
 		</Heading>
 		<p class="post-row__desc">{post.data.description}</p>
 	</div>
 	<span class="post-row__tags">
-		{post.data.tags.slice(0, 2).map((tag) => <span class="tag">{tag}</span>)}
+		{post.data.tags.slice(0, 2).map((tag) => (
+			<span class="tag">{tag}</span>
+		))}
 	</span>
-	<span class="post-row__arrow" aria-hidden="true">↗</span>
+	<span class="post-row__arrow" aria-hidden="true">
+		↗
+	</span>
 </li>
 
 <style>

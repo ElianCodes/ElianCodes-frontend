@@ -30,7 +30,8 @@ const firstPostYear = posts.at(-1)?.data.pubDate.getUTCFullYear();
 const year2024 = tourYears.find((y) => y.year === 2024);
 const year2026 = tourYears.find((y) => y.year === 2026);
 const continentWords =
-	["zero", "one", "two", "three", "four", "five", "six", "seven"][stats.continents] ?? stats.continents;
+	["zero", "one", "two", "three", "four", "five", "six", "seven"][stats.continents] ??
+	stats.continents;
 
 // "Caught on stage": stops with a photo, in the order the grid lays them out.
 const caughtIds = [
@@ -48,7 +49,11 @@ const caught = caughtIds
 	.filter((c) => c.photo !== undefined);
 
 const timeline = [
-	{ year: "2018", what: "Built a simple HTML page to show off my photos.", note: "There was no way back." },
+	{
+		year: "2018",
+		what: "Built a simple HTML page to show off my photos.",
+		note: "There was no way back.",
+	},
 	{ year: "2021", what: "Started writing.", note: `${posts.length} articles and counting.` },
 	{
 		year: "2022",
@@ -99,19 +104,25 @@ const timeline = [
 				<span class="tag tag--white">★ Sessionize most active speaker</span>
 			</div>
 			<h1 class="display hero__title">
-				Elian<br />
+				Elian
+				<br />
 				<Glitch text="Van Cutsem" color="var(--paper)" />
 			</h1>
 			<p class="hero__lede">
-				Full-stack developer, creative technologist and all-around <mark>internet troublemaker</mark>.
+				Full-stack developer, creative technologist and all-around{" "}
+				<mark>internet troublemaker</mark>.
 			</p>
 			<p class="hero__sub">
-				CTO at Vulpo, Lead DevRel at React Bricks, Astro maintainer. I build AI experiments that probably
-				shouldn't exist, and help run the conferences other speakers fly in for.
+				CTO at Vulpo, Lead DevRel at React Bricks, Astro maintainer. I build AI experiments that
+				probably shouldn't exist, and help run the conferences other speakers fly in for.
 			</p>
 			<div class="hero__actions">
-				<a href="/events#kit" class="btn btn--pink btn--lg">Invite me to speak →</a>
-				<a href="/events" class="btn btn--outline btn--lg">See the tour log</a>
+				<a href="/events#kit" class="btn btn--pink btn--lg">
+					Invite me to speak →
+				</a>
+				<a href="/events" class="btn btn--outline btn--lg">
+					See the tour log
+				</a>
 			</div>
 		</div>
 		<div class="hero__visual">
@@ -130,78 +141,94 @@ const timeline = [
 				<div class="chat__body">
 					<span class="chat__q">Should I book Elian for my conference?</span>
 					<span class="chat__a">
-						{stats.stages} talks, {stats.countries} countries, zero boring slides. Expect technical depth, too many
-						puns and a strong dose of creative chaos<span class="chat__cursor" aria-hidden="true"></span>
+						{stats.stages} talks, {stats.countries} countries, zero boring slides. Expect technical
+						depth, too many puns and a strong dose of creative chaos
+						<span class="chat__cursor" aria-hidden="true"></span>
 					</span>
 				</div>
 			</div>
-			<span class="display sticker" aria-hidden="true">Guaranteed<br />fun on<br />stage</span>
+			<span class="display sticker" aria-hidden="true">
+				Guaranteed
+				<br />
+				fun on
+				<br />
+				stage
+			</span>
 		</div>
 	</section>
 
 	<!-- Stats strip -->
 	<section class="strip plane-ink" aria-label="At a glance">
 		<div class="strip__next">
-			{
-				next ? (
-					<Fragment>
-						<span class="mono strip__label">● Next on stage</span>
-						<span class="display strip__event">
-							{next.data.event} · {placeLabel(next)}
-						</span>
-					</Fragment>
-				) : (
-					<Fragment>
-						<span class="mono strip__label">● Now booking</span>
-						<span class="display strip__event">Talks &amp; workshops for 2027</span>
-					</Fragment>
-				)
-			}
+			{next ? (
+				<Fragment>
+					<span class="mono strip__label">● Next on stage</span>
+					<span class="display strip__event">
+						{next.data.event} · {placeLabel(next)}
+					</span>
+				</Fragment>
+			) : (
+				<Fragment>
+					<span class="mono strip__label">● Now booking</span>
+					<span class="display strip__event">Talks &amp; workshops for 2027</span>
+				</Fragment>
+			)}
 		</div>
 		<div class="strip__stat">
-			<span class="display">{stats.stages}</span><span class="mono">Talks, panels &amp; workshops</span>
+			<span class="display">{stats.stages}</span>
+			<span class="mono">Talks, panels &amp; workshops</span>
 		</div>
 		<div class="strip__stat">
-			<span class="display">{stats.countries}</span><span class="mono">Countries</span>
+			<span class="display">{stats.countries}</span>
+			<span class="mono">Countries</span>
 		</div>
 		<div class="strip__stat">
-			<span class="display">{posts.length}</span><span class="mono">Articles since {firstPostYear}</span>
+			<span class="display">{posts.length}</span>
+			<span class="mono">Articles since {firstPostYear}</span>
 		</div>
-		<a href="/events" class="mono strip__cta">Tour log →</a>
+		<a href="/events" class="mono strip__cta">
+			Tour log →
+		</a>
 	</section>
 
 	<!-- I build the stages -->
 	<section class="stages-banner">
-		<SignalPhoto src={fullRoom} alt="Elian presenting at React Brussels in front of a full room" position="center 40%" />
+		<SignalPhoto
+			src={fullRoom}
+			alt="Elian presenting at React Brussels in front of a full room"
+			position="center 40%"
+		/>
 		<div class="stages-banner__card plane-pink">
 			<span class="mono">React Brussels · a stage I co-organize and speak on</span>
 			<h2 class="display stages-banner__title">
-				I build the stages.<br /><span class="white">Then I climb on them.</span>
+				I build the stages.
+				<br />
+				<span class="white">Then I climb on them.</span>
 			</h2>
 		</div>
 	</section>
 
 	<!-- Lineup -->
 	<section class="wrap lineup" aria-labelledby="lineup-title">
-		<h2 id="lineup-title" class="mono section-label">What's keeping me busy · the lineup</h2>
+		<h2 id="lineup-title" class="mono section-label">
+			What's keeping me busy · the lineup
+		</h2>
 		<ol class="lineup__list" role="list">
-			{
-				lineup.map((item, i) => (
-					<li class:list={["lineup__row", `lineup__row--${i + 1}`]}>
-						<span class="mono lineup__num">0{i + 1}</span>
-						<a href={item.href} class="display lineup__name">
-							{item.role}
-							{item.at && (
-								<Fragment>
-									{" "}
-									<span class="pink">@</span> {item.at}
-								</Fragment>
-							)}
-						</a>
-						<span class="mono lineup__note">{item.note} ↗</span>
-					</li>
-				))
-			}
+			{lineup.map((item, i) => (
+				<li class:list={["lineup__row", `lineup__row--${i + 1}`]}>
+					<span class="mono lineup__num">0{i + 1}</span>
+					<a href={item.href} class="display lineup__name">
+						{item.role}
+						{item.at && (
+							<Fragment>
+								{" "}
+								<span class="pink">@</span> {item.at}
+							</Fragment>
+						)}
+					</a>
+					<span class="mono lineup__note">{item.note} ↗</span>
+				</li>
+			))}
 			<li class="lineup__row lineup__row--4">
 				<span class="mono lineup__num">0{lineup.length + 1}</span>
 				<a href="/events#stages" class="display lineup__name">
@@ -223,30 +250,34 @@ const timeline = [
 					</h2>
 				</div>
 				<p>
-					{stats.countries} countries since my first talk in {stats.firstYear}, from Ghent to New York. Every one
-					of them is in the log.
+					{stats.countries} countries since my first talk in {stats.firstYear}, from Ghent to New
+					York. Every one of them is in the log.
 				</p>
 			</div>
 			<ol class="so-far__years" role="list">
-				{
-					tourYears.map(({ year, stops, places }) => (
-						<li class="so-far__year">
-							<div class="so-far__year-head">
-								<span class="display so-far__year-num">{year}</span>
-								<span class="mono">{stops.length} {stops.length === 1 ? "show" : "shows"}</span>
-							</div>
-							<ul role="list">
-								{places.map((place) => (
-									<li class="display so-far__place">{place}</li>
-								))}
-							</ul>
-						</li>
-					))
-				}
+				{tourYears.map(({ year, stops, places }) => (
+					<li class="so-far__year">
+						<div class="so-far__year-head">
+							<span class="display so-far__year-num">{year}</span>
+							<span class="mono">
+								{stops.length} {stops.length === 1 ? "show" : "shows"}
+							</span>
+						</div>
+						<ul role="list">
+							{places.map((place) => (
+								<li class="display so-far__place">{place}</li>
+							))}
+						</ul>
+					</li>
+				))}
 			</ol>
 			<div class="so-far__foot">
-				<span class="mono">Data: elian.codes events + Sessionize. Online events not counted as countries.</span>
-				<a href="/events" class="btn btn--pink btn--lg">Open the full tour log →</a>
+				<span class="mono">
+					Data: elian.codes events + Sessionize. Online events not counted as countries.
+				</span>
+				<a href="/events" class="btn btn--pink btn--lg">
+					Open the full tour log →
+				</a>
 			</div>
 		</div>
 	</section>
@@ -259,15 +290,20 @@ const timeline = [
 				<span class="tag headline__tag-outline">On tour since 2025</span>
 			</div>
 			<h2 id="headline-title" class="display headline__title">
-				Playing<br /><Glitch text="with fire" split="var(--paper)" />
+				Playing
+				<br />
+				<Glitch text="with fire" split="var(--paper)" />
 			</h2>
 			<p class="headline__lede">
-				Unethical AI, live. An app that writes breakup texts with GPT. One that invents excuses to skip meetings.
-				Intentionally provocative experiments that show how easily AI quietly enables bad behavior.
+				Unethical AI, live. An app that writes breakup texts with GPT. One that invents excuses to
+				skip meetings. Intentionally provocative experiments that show how easily AI quietly enables
+				bad behavior.
 			</p>
 			<p class="mono headline__kicker">Not about solutions. About asking better questions.</p>
 			<div class="headline__actions">
-				<a href="/events#kit" class="btn btn--ink btn--lg">Book this talk →</a>
+				<a href="/events#kit" class="btn btn--ink btn--lg">
+					Book this talk →
+				</a>
 			</div>
 		</div>
 		<div class="headline__visual">
@@ -283,65 +319,82 @@ const timeline = [
 	<!-- Caught on stage -->
 	<section class="wrap caught" aria-labelledby="caught-title">
 		<div class="section-head">
-			<h2 id="caught-title" class="display section-title">Caught<br /><span class="blue">on stage</span></h2>
-			<a href="/events" class="mono section-link">Full tour log →</a>
+			<h2 id="caught-title" class="display section-title">
+				Caught
+				<br />
+				<span class="blue">on stage</span>
+			</h2>
+			<a href="/events" class="mono section-link">
+				Full tour log →
+			</a>
 		</div>
 		<div class="caught__grid">
-			{
-				caught.map(({ stop, photo }, i) => (
-					<figure class:list={["caught__item", `caught__item--${i + 1}`]}>
-						{photo && (
-							<SignalPhoto
-								src={photo}
-								alt={`Elian on stage at ${stop.data.event}${stop.data.city ? ` · ${stop.data.city}` : ""}`}
-								sizes={i === 0 ? "(max-width: 900px) 100vw, 860px" : "(max-width: 900px) 100vw, 420px"}
-							/>
-						)}
-						<figcaption>
-							<span class="display">
-								{stop.data.event.replace(/ ·.*$/, "")}
-								{stop.data.city && ` · ${stop.data.city}`}
-							</span>
-							<span class="mono">
-								{monthYearLabel(stop)}
-								{stop.data.talk && ` · ${stop.data.talk}`}
-							</span>
-						</figcaption>
-					</figure>
-				))
-			}
+			{caught.map(({ stop, photo }, i) => (
+				<figure class:list={["caught__item", `caught__item--${i + 1}`]}>
+					{photo && (
+						<SignalPhoto
+							src={photo}
+							alt={`Elian on stage at ${stop.data.event}${stop.data.city ? ` · ${stop.data.city}` : ""}`}
+							sizes={
+								i === 0 ? "(max-width: 900px) 100vw, 860px" : "(max-width: 900px) 100vw, 420px"
+							}
+						/>
+					)}
+					<figcaption>
+						<span class="display">
+							{stop.data.event.replace(/ ·.*$/, "")}
+							{stop.data.city && ` · ${stop.data.city}`}
+						</span>
+						<span class="mono">
+							{monthYearLabel(stop)}
+							{stop.data.talk && ` · ${stop.data.talk}`}
+						</span>
+					</figcaption>
+				</figure>
+			))}
 		</div>
 	</section>
 
 	<!-- How I got here -->
 	<section class="wrap story" aria-labelledby="story-title">
 		<div class="section-head">
-			<h2 id="story-title" class="display section-title">How I<br /><span class="blue">got here</span></h2>
-			<p class="section-aside">From a photo page in 2018 to stages on {continentWords} continents.</p>
+			<h2 id="story-title" class="display section-title">
+				How I<br />
+				<span class="blue">got here</span>
+			</h2>
+			<p class="section-aside">
+				From a photo page in 2018 to stages on {continentWords} continents.
+			</p>
 		</div>
 		<ol class="story__list" role="list">
-			{
-				timeline.map((step) => (
-					<li class="story__row">
-						<span class:list={["display story__year", { "story__year--now": step.year === "Now" }]}>
-							{step.year}
-						</span>
-						<span class="story__what">{step.what}</span>
-						<span class="mono story__note">{step.note}</span>
-					</li>
-				))
-			}
+			{timeline.map((step) => (
+				<li class="story__row">
+					<span class:list={["display story__year", { "story__year--now": step.year === "Now" }]}>
+						{step.year}
+					</span>
+					<span class="story__what">{step.what}</span>
+					<span class="mono story__note">{step.note}</span>
+				</li>
+			))}
 		</ol>
 	</section>
 
 	<!-- Latest articles -->
 	<section class="wrap latest" aria-labelledby="latest-title">
 		<div class="section-head">
-			<h2 id="latest-title" class="display section-title">Latest &amp;<br /><span class="blue">greatest</span></h2>
-			<a href="/blog" class="mono section-link">All {posts.length} articles →</a>
+			<h2 id="latest-title" class="display section-title">
+				Latest &amp;
+				<br />
+				<span class="blue">greatest</span>
+			</h2>
+			<a href="/blog" class="mono section-link">
+				All {posts.length} articles →
+			</a>
 		</div>
 		<ul class="post-list" role="list">
-			{posts.slice(0, 3).map((post) => <PostRow post={post} size="lg" />)}
+			{posts.slice(0, 3).map((post) => (
+				<PostRow post={post} size="lg" />
+			))}
 		</ul>
 	</section>
 
@@ -350,17 +403,20 @@ const timeline = [
 		<div class="wrap closing__inner">
 			<div class="closing__copy">
 				<h2 id="closing-title" class="display closing__title">
-					Let's do great<br />things{" "}
-					<Glitch text="together" color="var(--pink)" split="var(--blue)" />
+					Let's do great
+					<br />
+					things <Glitch text="together" color="var(--pink)" split="var(--blue)" />
 				</h2>
 				<p>A talk, a workshop, a podcast, a weird AI idea, or a Belgian beer and some shop talk.</p>
 			</div>
 			<div class="closing__actions">
 				<a href={`mailto:${site.email}`} class="closing__btn closing__btn--pink">
-					<span>Say hi</span><span aria-hidden="true">→</span>
+					<span>Say hi</span>
+					<span aria-hidden="true">→</span>
 				</a>
 				<a href={sponsor} class="closing__btn closing__btn--outline">
-					<span>Sponsor my open source</span><span aria-hidden="true">♥</span>
+					<span>Sponsor my open source</span>
+					<span aria-hidden="true">♥</span>
 				</a>
 			</div>
 		</div>

@@ -3,14 +3,21 @@ import { Image } from "astro:assets";
 import avatar from "../../assets/elian.jpg";
 import { bookMe, nav } from "../../data/site";
 
-const current =
-	Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
+const current = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
 const isActive = (href: string) => current === href || current.startsWith(`${href}/`);
 ---
 
 <header class="site-header wrap">
 	<a href="/" class="brand display" aria-label="Elian Codes, home">
-		<Image src={avatar} alt="" width={40} height={40} densities={[1, 2]} class="brand__avatar" loading="eager" />
+		<Image
+			src={avatar}
+			alt=""
+			width={40}
+			height={40}
+			densities={[1, 2]}
+			class="brand__avatar"
+			loading="eager"
+		/>
 		<span aria-hidden="true">Elian.codes</span>
 	</a>
 
@@ -25,18 +32,23 @@ const isActive = (href: string) => current === href || current.startsWith(`${hre
 
 	<nav id="site-menu" class="site-nav mono" aria-label="Main" popover>
 		<ul role="list">
-			{
-				nav.map((link) => (
-					<li>
-						<a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
-							{link.label}
-						</a>
-					</li>
-				))
-			}
+			{nav.map((link) => (
+				<li>
+					<a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+						{link.label}
+					</a>
+				</li>
+			))}
 		</ul>
-		<a href={bookMe.href} class="btn btn--pink">{bookMe.label} →</a>
-		<button type="button" class="menu-close btn btn--ink" popovertarget="site-menu" popovertargetaction="hide">
+		<a href={bookMe.href} class="btn btn--pink">
+			{bookMe.label} →
+		</a>
+		<button
+			type="button"
+			class="menu-close btn btn--ink"
+			popovertarget="site-menu"
+			popovertargetaction="hide"
+		>
 			Close
 		</button>
 	</nav>

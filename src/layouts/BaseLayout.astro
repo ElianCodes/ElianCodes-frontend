@@ -15,7 +15,9 @@ export type Props = HeadProps;
 		<slot name="head" />
 	</head>
 	<body>
-		<a class="skip-link" href="#main">Skip to content</a>
+		<a class="skip-link" href="#main">
+			Skip to content
+		</a>
 		<Ticker />
 		<SiteHeader />
 		<main id="main">
@@ -28,7 +30,18 @@ export type Props = HeadProps;
 		</script>
 		<script>
 			// Easter egg: the Konami code makes the web weird again. Press it again to undo.
-			const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+			const code = [
+				"ArrowUp",
+				"ArrowUp",
+				"ArrowDown",
+				"ArrowDown",
+				"ArrowLeft",
+				"ArrowRight",
+				"ArrowLeft",
+				"ArrowRight",
+				"b",
+				"a",
+			];
 			let progress = 0;
 			const toast = document.querySelector<HTMLElement>("[data-weird-toast]");
 			document.addEventListener("keydown", (event) => {
@@ -37,7 +50,9 @@ export type Props = HeadProps;
 				progress = 0;
 				const on = document.documentElement.classList.toggle("weird");
 				if (toast) {
-					toast.textContent = on ? "Weird mode on. The web is weird again." : "Back to normal. Boring.";
+					toast.textContent = on
+						? "Weird mode on. The web is weird again."
+						: "Back to normal. Boring.";
 					toast.classList.add("weird-toast--show");
 					setTimeout(() => toast.classList.remove("weird-toast--show"), 2600);
 				}

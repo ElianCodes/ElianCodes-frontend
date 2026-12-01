@@ -8,9 +8,7 @@ import { monthYearLabel } from "../../lib/tour";
 const talks = await getTalks();
 const bookable = talks.filter((t) => t.bookable);
 // Past talks, most-given first, then most recent.
-const archive = talks
-	.filter((t) => !t.bookable)
-	.sort((a, b) => b.stops.length - a.stops.length);
+const archive = talks.filter((t) => !t.bookable).sort((a, b) => b.stops.length - a.stops.length);
 const description = `${talks.length} talks and workshops by Elian Van Cutsem, with every stage they were given on and the recordings.`;
 const replays = talks.reduce((n, t) => n + t.stops.filter((s) => s.data.replay).length, 0);
 ---
@@ -24,13 +22,21 @@ const replays = talks.reduce((n, t) => n + t.stops.filter((s) => s.data.replay).
 			talks.map((talk) => ({ name: talk.title, path: talkUrl(talk) })),
 			Astro.site!,
 		),
-		breadcrumbs([["Home", "/"], ["Talks", "/talks"]], Astro.site!),
+		breadcrumbs(
+			[
+				["Home", "/"],
+				["Talks", "/talks"],
+			],
+			Astro.site!,
+		),
 	]}
 >
 	<section class="plane-blue">
 		<div class="wrap hero">
 			<span class="mono prompt">&gt; ls ./talks</span>
-			<h1 class="display hero__title"><Glitch text="Talks" color="var(--paper)" /></h1>
+			<h1 class="display hero__title">
+				<Glitch text="Talks" color="var(--paper)" />
+			</h1>
 			<p class="hero__lede">
 				{talks.length} talks and workshops, where I gave them, and {replays}
 				{replays === 1 ? " recording" : " recordings"} you can still watch.
@@ -39,45 +45,46 @@ const replays = talks.reduce((n, t) => n + t.stops.filter((s) => s.data.replay).
 	</section>
 
 	<section class="wrap block" aria-labelledby="bookable-title">
-		<h2 id="bookable-title" class="display section-title">Book one of these</h2>
+		<h2 id="bookable-title" class="display section-title">
+			Book one of these
+		</h2>
 		<ul class="cards" role="list">
-			{
-				bookable.map((talk) => (
-					<li class="card">
-						<a href={talkUrl(talk)} class="card__link">
-							<span class="display card__title">{talk.title}</span>
-						</a>
-						<p class="card__abstract">{talk.abstract}</p>
-						<span class="mono card__meta">
-							{talk.formats.join(" · ")}
-							{talk.stops.length > 0 && ` · given ${talk.stops.length}×`}
-						</span>
-					</li>
-				))
-			}
+			{bookable.map((talk) => (
+				<li class="card">
+					<a href={talkUrl(talk)} class="card__link">
+						<span class="display card__title">{talk.title}</span>
+					</a>
+					<p class="card__abstract">{talk.abstract}</p>
+					<span class="mono card__meta">
+						{talk.formats.join(" · ")}
+						{talk.stops.length > 0 && ` · given ${talk.stops.length}×`}
+					</span>
+				</li>
+			))}
 		</ul>
 	</section>
 
 	<section class="wrap block" aria-labelledby="archive-title">
-		<h2 id="archive-title" class="display section-title">The archive</h2>
+		<h2 id="archive-title" class="display section-title">
+			The archive
+		</h2>
 		<ol class="archive" role="list">
-			{
-				archive.map((talk) => (
-					<li class="archive__row">
-						<a href={talkUrl(talk)} class="archive__title">
-							{talk.title}
-						</a>
-						<span class="mono archive__meta">
-							{talk.stops.length > 1 ? `${talk.stops.length}× · ` : ""}
-							{monthYearLabel(talk.stops[0]!)}
-							{talk.stops.some((s) => s.data.replay) && <span class="tag tag--pink">▶ Replay</span>}
-						</span>
-					</li>
-				))
-			}
+			{archive.map((talk) => (
+				<li class="archive__row">
+					<a href={talkUrl(talk)} class="archive__title">
+						{talk.title}
+					</a>
+					<span class="mono archive__meta">
+						{talk.stops.length > 1 ? `${talk.stops.length}× · ` : ""}
+						{monthYearLabel(talk.stops[0]!)}
+						{talk.stops.some((s) => s.data.replay) && <span class="tag tag--pink">▶ Replay</span>}
+					</span>
+				</li>
+			))}
 		</ol>
 		<p class="mono note">
-			Looking for every stage, including panels and streams? <a href="/events">Open the tour log →</a>
+			Looking for every stage, including panels and streams?{" "}
+			<a href="/events">Open the tour log →</a>
 		</p>
 	</section>
 </BaseLayout>

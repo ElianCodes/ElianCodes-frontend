@@ -31,7 +31,8 @@ const {
 } = Astro.props;
 
 // build.format "file" gives pathnames like /blog.html; the public URL is /blog.
-const cleanPath = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
+const cleanPath =
+	Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
 const canonicalURL = new URL(cleanPath, Astro.site);
 const siteUrl = new URL("/", Astro.site);
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
@@ -66,7 +67,13 @@ const siteSchema = {
 		worksFor: lineup
 			.filter((job) => job.at)
 			.map((job) => ({ "@type": "Organization", name: job.at, url: job.href })),
-		knowsAbout: ["Astro", "Web development", "JavaScript", "Developer experience", "Public speaking"],
+		knowsAbout: [
+			"Astro",
+			"Web development",
+			"JavaScript",
+			"Developer experience",
+			"Public speaking",
+		],
 		address: { "@type": "PostalAddress", addressCountry: "BE" },
 		// Every profile from /links (GitHub, LinkedIn, Bluesky, YouTube, Mastodon, Sessionize...).
 		sameAs: allLinks.map((link) => link.href).filter((href) => href.startsWith("https://")),
@@ -122,24 +129,20 @@ const schemaList = Array.isArray(schema) ? schema : schema ? [schema] : [];
 <meta name="format-detection" content="telephone=no" />
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
-{
-	schemaList.map((entry) => (
-		<script is:inline type="application/ld+json" set:html={JSON.stringify(entry)} />
-	))
-}
+{schemaList.map((entry) => (
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(entry)} />
+))}
 
-{
-	analyticsEnabled && (
-		<Fragment>
-			<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
-			<script is:inline define:vars={{ gaId }}>
-				window.dataLayer = window.dataLayer || [];
-				function gtag() {
-					dataLayer.push(arguments);
-				}
-				gtag("js", new Date());
-				gtag("config", gaId);
-			</script>
-		</Fragment>
-	)
-}
+{analyticsEnabled && (
+	<Fragment>
+		<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+		<script is:inline define:vars={{ gaId }}>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag("js", new Date());
+			gtag("config", gaId);
+		</script>
+	</Fragment>
+)}
