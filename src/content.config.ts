@@ -16,7 +16,8 @@ const posts = defineCollection({
 			description: z.string(),
 			pubDate: dateish,
 			updatedDate: dateish.optional(),
-			imgUrl: image(),
+			// Legacy cover image from the old site. Nothing renders it; OG images are generated per post.
+			imgUrl: image().optional(),
 			draft: z.boolean().optional().default(false),
 		}),
 });
