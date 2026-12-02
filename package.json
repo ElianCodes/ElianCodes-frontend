@@ -32,7 +32,7 @@
 		"@types/topojson-client": "^3.1.5",
 		"@types/topojson-specification": "^1.0.5",
 		"d3-geo": "^3.1.2",
-		"satori": "^0.63.2",
+		"satori": "^0.64.0",
 		"topojson-client": "^3.1.0",
 		"typescript": "^6.0.3",
 		"vite-plus": "^1.6.0",
@@ -42,5 +42,5 @@
 	"engines": {
 		"node": ">=26.13.1"
 	},
-	"packageManager": "pnpm@12.21.0"
+	"packageManager": "pnpm@12.25.1"
 }
