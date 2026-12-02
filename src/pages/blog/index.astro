@@ -11,7 +11,11 @@ const topTags = getTagIndex(posts).slice(0, 8);
 const description = `${posts.length} articles on Astro, PHP, self-hosting, AI and the occasional rant.`;
 const firstPost = posts.at(-1);
 const since = firstPost
-	? firstPost.data.pubDate.toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })
+	? firstPost.data.pubDate.toLocaleString("en-US", {
+			month: "long",
+			year: "numeric",
+			timeZone: "UTC",
+		})
 	: "";
 ---
 
@@ -24,7 +28,13 @@ const since = firstPost
 			posts.map((post) => ({ name: plainTitle(post.data.title), path: postUrl(post) })),
 			Astro.site!,
 		),
-		breadcrumbs([["Home", "/"], ["Articles", "/blog"]], Astro.site!),
+		breadcrumbs(
+			[
+				["Home", "/"],
+				["Articles", "/blog"],
+			],
+			Astro.site!,
+		),
 	]}
 >
 	<section class="hero plane-pink">
@@ -32,70 +42,74 @@ const since = firstPost
 			<div class="hero__copy">
 				<span class="mono hero__prompt">&gt; ls ./articles | wc -l → {posts.length}</span>
 				<h1 class="display hero__title">
-					Hot takes &amp;<br />
+					Hot takes &amp;
+					<br />
 					<Glitch text="deep dives" split="var(--paper)" />
 				</h1>
 				<p class="hero__lede">
-					{posts.length} articles since {since}. Astro, PHP, self-hosting, AI, and a healthy number of rants.
+					{posts.length} articles since {since}. Astro, PHP, self-hosting, AI, and a healthy number
+					of rants.
 				</p>
 			</div>
 			<div class="hero__tools">
 				<label class="search" data-search-box hidden>
-					<span class="mono search__prompt" aria-hidden="true">&gt;</span>
+					<span class="mono search__prompt" aria-hidden="true">
+						&gt;
+					</span>
 					<span class="visually-hidden">Search articles</span>
 					<input type="search" placeholder={`search ${posts.length} articles…`} data-search-input />
-					<kbd class="mono search__kbd" aria-hidden="true">⌘K</kbd>
+					<kbd class="mono search__kbd" aria-hidden="true">
+						⌘K
+					</kbd>
 				</label>
 				<nav aria-label="Popular tags">
 					<ul class="chips" role="list">
-						{
-							topTags.map((tag) => (
-								<li>
-									<a class="tag tag--white" href={tagUrl(tag.label)}>
-										{tag.label}
-									</a>
-								</li>
-							))
-						}
+						{topTags.map((tag) => (
+							<li>
+								<a class="tag tag--white" href={tagUrl(tag.label)}>
+									{tag.label}
+								</a>
+							</li>
+						))}
 					</ul>
 				</nav>
 			</div>
 		</div>
 	</section>
 
-	{
-		latest && (
-			<section
-				class="wrap featured"
-				aria-labelledby="latest-title"
-				data-search={[latest.data.title, latest.data.description, ...latest.data.tags].join(" ").toLowerCase()}
-			>
-				<a href={postUrl(latest)} class="featured__card">
-					<div class="featured__visual plane-blue">
-						<span class="featured__blob" aria-hidden="true" />
-						<span class="mono featured__path">elian.codes{postUrl(latest)}</span>
-						<span class="display featured__big" aria-hidden="true">
-							{latest.data.title}
-						</span>
-						<span class="featured__tags">
-							{latest.data.tags.slice(0, 3).map((tag, i) => (
-								<span class:list={["tag", i === 0 ? "tag--pink" : "tag--white"]}>{tag}</span>
-							))}
-						</span>
-					</div>
-					<div class="featured__text">
-						<span class="tag tag--pink">Latest</span>
-						<span class="mono">{formatDate(latest.data.pubDate)}</span>
-						<h2 id="latest-title" class="display featured__title">
-							{latest.data.title}
-						</h2>
-						<p class="featured__desc">{latest.data.description}</p>
-						<span class="mono featured__cta">Read it →</span>
-					</div>
-				</a>
-			</section>
-		)
-	}
+	{latest && (
+		<section
+			class="wrap featured"
+			aria-labelledby="latest-title"
+			data-search={[latest.data.title, latest.data.description, ...latest.data.tags]
+				.join(" ")
+				.toLowerCase()}
+		>
+			<a href={postUrl(latest)} class="featured__card">
+				<div class="featured__visual plane-blue">
+					<span class="featured__blob" aria-hidden="true" />
+					<span class="mono featured__path">elian.codes{postUrl(latest)}</span>
+					<span class="display featured__big" aria-hidden="true">
+						{latest.data.title}
+					</span>
+					<span class="featured__tags">
+						{latest.data.tags.slice(0, 3).map((tag, i) => (
+							<span class:list={["tag", i === 0 ? "tag--pink" : "tag--white"]}>{tag}</span>
+						))}
+					</span>
+				</div>
+				<div class="featured__text">
+					<span class="tag tag--pink">Latest</span>
+					<span class="mono">{formatDate(latest.data.pubDate)}</span>
+					<h2 id="latest-title" class="display featured__title">
+						{latest.data.title}
+					</h2>
+					<p class="featured__desc">{latest.data.description}</p>
+					<span class="mono featured__cta">Read it →</span>
+				</div>
+			</a>
+		</section>
+	)}
 
 	<PostArchive posts={rest} />
 
@@ -106,8 +120,12 @@ const since = firstPost
 				<p>RSS at elian.codes/blog.xml. There's even an llms.txt for your agents.</p>
 			</div>
 			<div class="subscribe__actions">
-				<a href="/blog.xml" class="btn btn--pink btn--lg">RSS feed</a>
-				<a href="/llms.txt" class="btn btn--outline btn--lg">llms.txt</a>
+				<a href="/blog.xml" class="btn btn--pink btn--lg">
+					RSS feed
+				</a>
+				<a href="/llms.txt" class="btn btn--outline btn--lg">
+					llms.txt
+				</a>
 			</div>
 		</div>
 	</section>

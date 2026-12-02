@@ -33,7 +33,9 @@ const {
 	class:list={["glitch", { "glitch--interactive": interactive }, className]}
 	style={`--glitch-color: ${color}; --glitch-split: ${split}; --glitch-offset: ${offset}`}
 >
-	<span class="glitch__split" aria-hidden="true">{text}</span>
+	<span class="glitch__split" aria-hidden="true">
+		{text}
+	</span>
 	<span class="glitch__text">{text}</span>
 </span>
 

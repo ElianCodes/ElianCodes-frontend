@@ -11,31 +11,29 @@ const years = groupByYear(posts);
 ---
 
 <div class="archive wrap" data-archive>
-	{
-		years.map(({ year, posts: yearPosts }) => (
-			<section class="archive__year" data-year aria-labelledby={`year-${year}`}>
-				<div class="archive__label">
-					<h2 id={`year-${year}`} class="display archive__heading">
-						{year}
-					</h2>
-					<span class="mono" data-year-count>
-						{yearPosts.length} {yearPosts.length === 1 ? "post" : "posts"}
-					</span>
-				</div>
-				<ul class="post-list" role="list">
-					{yearPosts.map((post) => (
-						<PostRow
-							post={post}
-							data-post
-							data-search={[post.data.title, post.data.description, ...post.data.tags]
-								.join(" ")
-								.toLowerCase()}
-						/>
-					))}
-				</ul>
-			</section>
-		))
-	}
+	{years.map(({ year, posts: yearPosts }) => (
+		<section class="archive__year" data-year aria-labelledby={`year-${year}`}>
+			<div class="archive__label">
+				<h2 id={`year-${year}`} class="display archive__heading">
+					{year}
+				</h2>
+				<span class="mono" data-year-count>
+					{yearPosts.length} {yearPosts.length === 1 ? "post" : "posts"}
+				</span>
+			</div>
+			<ul class="post-list" role="list">
+				{yearPosts.map((post) => (
+					<PostRow
+						post={post}
+						data-post
+						data-search={[post.data.title, post.data.description, ...post.data.tags]
+							.join(" ")
+							.toLowerCase()}
+					/>
+				))}
+			</ul>
+		</section>
+	))}
 	<p class="archive__empty" data-empty hidden>
 		Nothing matches that. Try a shorter word, or <a href="/blog">see everything</a>.
 	</p>

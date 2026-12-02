@@ -28,7 +28,10 @@ const [, bottom] = projection([0, -45])!;
 const height = bottom - top;
 
 // One dot per city, sized by how many times I've been there.
-const cities = new Map<string, { city: string; country: string; count: number; xy: [number, number] }>();
+const cities = new Map<
+	string,
+	{ city: string; country: string; count: number; xy: [number, number] }
+>();
 const missing = new Set<string>();
 for (const stop of stages) {
 	if (isOnline(stop) || !stop.data.city || !stop.data.country) continue;
@@ -44,7 +47,12 @@ for (const stop of stages) {
 		continue;
 	}
 	const xy = projection(coords)!;
-	cities.set(key, { city: stop.data.city, country: stop.data.country, count: 1, xy: [xy[0], xy[1] - top] });
+	cities.set(key, {
+		city: stop.data.city,
+		country: stop.data.country,
+		count: 1,
+		xy: [xy[0], xy[1] - top],
+	});
 }
 if (missing.size > 0) {
 	throw new Error(`TourMap: add coordinates for ${[...missing].join(", ")} in src/lib/geo.ts`);
@@ -58,15 +66,18 @@ const label = `Map of ${dots.length} cities I've spoken in: ${dots.map((d) => d.
 	<svg viewBox={`0 ${top} ${WIDTH} ${height}`} role="img" aria-label={label}>
 		<path d={path(land) ?? ""} class="tour-map__land"></path>
 		<g transform={`translate(0 ${top})`}>
-			{
-				dots.map((dot) => (
-					<circle cx={dot.xy[0]} cy={dot.xy[1]} r={4 + Math.sqrt(dot.count) * 3} class="tour-map__dot">
-						<title>
+			{dots.map((dot) => (
+				<circle
+					cx={dot.xy[0]}
+					cy={dot.xy[1]}
+					r={4 + Math.sqrt(dot.count) * 3}
+					class="tour-map__dot"
+				>
+					<title>
 							{dot.city} · {dot.count} {dot.count === 1 ? "show" : "shows"}
 						</title>
-					</circle>
-				))
-			}
+				</circle>
+			))}
 		</g>
 	</svg>
 	<figcaption class="mono tour-map__caption">

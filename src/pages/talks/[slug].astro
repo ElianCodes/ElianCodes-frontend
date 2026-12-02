@@ -31,107 +31,123 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Talk request:
 	socialImgAlt={`${talk.title}: a talk by ${site.author}`}
 	schema={[
 		...talk.stops.map((stop) => stopEvent(stop, Astro.site!)),
-		breadcrumbs([["Home", "/"], ["Talks", "/talks"], [talk.title, talkUrl(talk)]], Astro.site!),
+		breadcrumbs(
+			[
+				["Home", "/"],
+				["Talks", "/talks"],
+				[talk.title, talkUrl(talk)],
+			],
+			Astro.site!,
+		),
 	]}
 	markdownAlternate={`${talkUrl(talk)}.md`}
 >
 	<section class="plane-blue">
 		<div class="wrap hero">
-			<a href="/talks" class="mono back">← All talks</a>
+			<a href="/talks" class="mono back">
+				← All talks
+			</a>
 			<h1 class="display hero__title">{talk.title}</h1>
 			{talk.abstract && <p class="hero__lede">{talk.abstract}</p>}
 			<div class="hero__tags">
-				{talk.formats.map((format) => <span class="tag tag--white">{format}</span>)}
-				{
-					talk.stops.length > 0 && (
-						<span class="mono hero__meta">
-							Given {talk.stops.length} {talk.stops.length === 1 ? "time" : "times"}
-							{talk.countries > 0 && ` in ${talk.countries} ${talk.countries === 1 ? "country" : "countries"}`}
-						</span>
-					)
-				}
+				{talk.formats.map((format) => (
+					<span class="tag tag--white">{format}</span>
+				))}
+				{talk.stops.length > 0 && (
+					<span class="mono hero__meta">
+						Given {talk.stops.length} {talk.stops.length === 1 ? "time" : "times"}
+						{talk.countries > 0 &&
+							` in ${talk.countries} ${talk.countries === 1 ? "country" : "countries"}`}
+					</span>
+				)}
 			</div>
 		</div>
 	</section>
 
 	<div class="wrap body">
-		{
-			replays.length > 0 && (
-				<section aria-labelledby="watch-title" class="block">
-					<h2 id="watch-title" class="display section-title">Watch it</h2>
-					<ul class="watch" role="list">
-						{replays.map((stop) => (
-							<li>
-								<a href={stop.data.replay} class="watch__link">
-									<span class="display watch__play" aria-hidden="true">▶</span>
-									<span>
-										<span class="watch__event">{stop.data.event}</span>
-										<span class="mono watch__date">{monthYearLabel(stop)}</span>
-									</span>
-								</a>
-							</li>
-						))}
-					</ul>
-				</section>
-			)
-		}
+		{replays.length > 0 && (
+			<section aria-labelledby="watch-title" class="block">
+				<h2 id="watch-title" class="display section-title">
+					Watch it
+				</h2>
+				<ul class="watch" role="list">
+					{replays.map((stop) => (
+						<li>
+							<a href={stop.data.replay} class="watch__link">
+								<span class="display watch__play" aria-hidden="true">
+									▶
+								</span>
+								<span>
+									<span class="watch__event">{stop.data.event}</span>
+									<span class="mono watch__date">{monthYearLabel(stop)}</span>
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
 
-		{
-			talk.stops.length > 0 && (
-				<section aria-labelledby="where-title" class="block">
-					<h2 id="where-title" class="display section-title">Where I gave it</h2>
-					<ol class="stops" role="list">
-						{talk.stops.map((stop) => (
-							<li class="stop">
-								<span class="mono stop__date">{monthYearLabel(stop)}</span>
-								<span class="display stop__place">
-									{placeLabel(stop)}
-									{stop.data.country && !isOnline(stop) && <span class="mono stop__country">{stop.data.country}</span>}
-								</span>
-								<span class="stop__event">
-									{stop.data.link ? <a href={stop.data.link}>{stop.data.event}</a> : stop.data.event}
-									{stop.data.kind !== "talk" && <span class="tag tag--pink">{stop.data.kind}</span>}
-								</span>
-							</li>
-						))}
-					</ol>
-				</section>
-			)
-		}
+		{talk.stops.length > 0 && (
+			<section aria-labelledby="where-title" class="block">
+				<h2 id="where-title" class="display section-title">
+					Where I gave it
+				</h2>
+				<ol class="stops" role="list">
+					{talk.stops.map((stop) => (
+						<li class="stop">
+							<span class="mono stop__date">{monthYearLabel(stop)}</span>
+							<span class="display stop__place">
+								{placeLabel(stop)}
+								{stop.data.country && !isOnline(stop) && (
+									<span class="mono stop__country">{stop.data.country}</span>
+								)}
+							</span>
+							<span class="stop__event">
+								{stop.data.link ? <a href={stop.data.link}>{stop.data.event}</a> : stop.data.event}
+								{stop.data.kind !== "talk" && <span class="tag tag--pink">{stop.data.kind}</span>}
+							</span>
+						</li>
+					))}
+				</ol>
+			</section>
+		)}
 
 		<section class="cta plane-pink" aria-labelledby="cta-title">
 			<h2 id="cta-title" class="display cta__title">
 				{talk.bookable ? "Want this on your stage?" : "Want something like this?"}
 			</h2>
 			<p>
-				{
-					talk.bookable
-						? "Send me your event, the date and the audience. I'll adapt the talk to fit."
-						: "This one is retired, but the talks below are ready for your stage."
-				}
+				{talk.bookable
+					? "Send me your event, the date and the audience. I'll adapt the talk to fit."
+					: "This one is retired, but the talks below are ready for your stage."}
 			</p>
 			<div class="cta__actions">
-				<a href={mailto} class="btn btn--ink btn--lg">Invite me →</a>
-				<a href={bookMe.href} class="btn btn--outline btn--lg">Speaker kit</a>
+				<a href={mailto} class="btn btn--ink btn--lg">
+					Invite me →
+				</a>
+				<a href={bookMe.href} class="btn btn--outline btn--lg">
+					Speaker kit
+				</a>
 			</div>
 		</section>
 
-		{
-			others.length > 0 && (
-				<section aria-labelledby="more-title" class="block">
-					<h2 id="more-title" class="display section-title">More talks</h2>
-					<ul class="more" role="list">
-						{others.map((other) => (
-							<li>
-								<a href={talkUrl(other)} class="display more__link">
-									{other.title} →
-								</a>
-							</li>
-						))}
-					</ul>
-				</section>
-			)
-		}
+		{others.length > 0 && (
+			<section aria-labelledby="more-title" class="block">
+				<h2 id="more-title" class="display section-title">
+					More talks
+				</h2>
+				<ul class="more" role="list">
+					{others.map((other) => (
+						<li>
+							<a href={talkUrl(other)} class="display more__link">
+								{other.title} →
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
 	</div>
 </BaseLayout>
 

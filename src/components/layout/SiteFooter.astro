@@ -6,18 +6,18 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer plane-blue">
 	<div class="wrap site-footer__inner mono">
-		<span>© {year} {site.author} · Made in Ghent</span>
+		<span>
+			© {year} {site.author} · Made in Ghent
+		</span>
 		<nav aria-label="Elsewhere">
 			<ul role="list">
-				{
-					socials.map((link) => (
-						<li>
-							<a href={link.href} rel={link.href.startsWith("http") ? "me noopener" : undefined}>
-								{link.label}
-							</a>
-						</li>
-					))
-				}
+				{socials.map((link) => (
+					<li>
+						<a href={link.href} rel={link.href.startsWith("http") ? "me noopener" : undefined}>
+							{link.label}
+						</a>
+					</li>
+				))}
 			</ul>
 		</nav>
 	</div>

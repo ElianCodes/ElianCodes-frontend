@@ -4,20 +4,18 @@ import { tickerItems } from "../../data/site";
 
 <div class="ticker plane-ink" role="region" aria-label="Announcements">
 	<div class="ticker__track mono">
-		{
-			[false, true].map((duplicate) => (
-				<span class="ticker__run" aria-hidden={duplicate ? "true" : undefined}>
-					{tickerItems.map((item) => (
-						<Fragment>
-							{item}
-							<span class="ticker__star" aria-hidden="true">
-								✦
-							</span>
-						</Fragment>
-					))}
-				</span>
-			))
-		}
+		{[false, true].map((duplicate) => (
+			<span class="ticker__run" aria-hidden={duplicate ? "true" : undefined}>
+				{tickerItems.map((item) => (
+					<Fragment>
+						{item}
+						<span class="ticker__star" aria-hidden="true">
+							✦
+						</span>
+					</Fragment>
+				))}
+			</span>
+		))}
 	</div>
 </div>
 
@@ -30,7 +28,8 @@ import { tickerItems } from "../../data/site";
 		const track = document.currentScript?.previousElementSibling?.firstElementChild;
 		if (!track) return;
 		try {
-			const duration = parseFloat(getComputedStyle(track).getPropertyValue("--ticker-duration")) * 1000;
+			const duration =
+				parseFloat(getComputedStyle(track).getPropertyValue("--ticker-duration")) * 1000;
 			const saved = JSON.parse(sessionStorage.getItem(key) ?? "null");
 			if (duration > 0 && saved && Number.isFinite(saved.p) && Number.isFinite(saved.t)) {
 				const offset = (saved.p * duration + Math.max(0, Date.now() - saved.t)) % duration;
