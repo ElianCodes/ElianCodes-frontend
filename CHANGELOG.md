@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.9.122](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.121...v0.9.122) (2026-12-02)
+
+
+### Features
+
+* **blog:** add post on formatting .astro files with Oxfmt ([#593](https://github.com/ElianCodes/ElianCodes-frontend/issues/593)) ([781955f](https://github.com/ElianCodes/ElianCodes-frontend/commit/781955f0ddf54af616ac93d8deaf2eccb6045fab)), closes [#589](https://github.com/ElianCodes/ElianCodes-frontend/issues/589) [#594](https://github.com/ElianCodes/ElianCodes-frontend/issues/594)
+
 ### [0.9.121](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.120...v0.9.121) (2026-12-02)
 
 ### [0.9.120](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.119...v0.9.120) (2026-12-02)
