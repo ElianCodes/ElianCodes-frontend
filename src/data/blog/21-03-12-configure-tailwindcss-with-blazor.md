@@ -6,7 +6,6 @@ tags:
   - WASM
   - Blazor
   - TailwindCSS
-imgUrl: "../../assets/blog/21-02-09/tailwind.jpeg"
 description: I started a WASM Blazor project and wanted to use TailwindCSS, but it has a lot of configuring to do with it.
 ---
 

@@ -10,7 +10,6 @@ tags:
   - Deployment
   - DevOps
   - rant
-imgUrl: "./images/php-vs-js-deployments.png"
 ---
 
 # PHP Deployments Aren't Anywhere Near JavaScript Maturity

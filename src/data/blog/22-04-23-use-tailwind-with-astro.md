@@ -7,7 +7,6 @@ tags:
   - JavaScript
   - TailwindCSS
 description: Since Astro 24, the documentation of Tailwind CSS in Astro has disappeared. Not because it's not supported, but because it now holds true to the Tailwind CSS documentation itself. If you still need a guide on how to use them both, look no further!
-imgUrl: "../../assets/blog/21-02-09/tailwind.jpeg"
 ---
 
 # Tailwind CSS in Astro

@@ -6,7 +6,6 @@ tags:
   - Nuxt
   - Tracking
   - Analytics
-imgUrl: "../../assets/blog/21-02-03/nuxt.jpg"
 description: Tracking your users' action on your site can be very helpful, but it isn't always as straightforward
 ---
 

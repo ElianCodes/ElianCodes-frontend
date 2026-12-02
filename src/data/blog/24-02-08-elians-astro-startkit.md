@@ -7,7 +7,6 @@ tags:
   - Astro
   - Open Source
   - Web development
-imgUrl: "./images/startkit.jpeg"
 ---
 
 # Releasing my Astro default setup

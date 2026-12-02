@@ -6,7 +6,6 @@ tags:
   - Javascript
   - Bun
   - Runtime
-imgUrl: "../../assets/blog/backlog/bun.png"
 description: Bun is a new runtime for JavaScript & TypeScript, compatible with NodeJS packages and ecosystem.
 ---
 

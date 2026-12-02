@@ -6,7 +6,6 @@ tags:
   - TailwindCSS
   - Nuxt
   - Front-end
-imgUrl: "../../assets/blog/21-02-03/nuxt.jpg"
 description: I added a custom preloader to my Nuxt site. It's not that difficult, here's how I did it.
 ---
 

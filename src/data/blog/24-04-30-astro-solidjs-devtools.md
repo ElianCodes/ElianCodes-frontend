@@ -7,7 +7,6 @@ tags:
   - Open Source
   - Tooling
   - Web development
-imgUrl: "./images/solid-devtools.jpeg"
 ---
 
 # SolidJS Devtools with Astro

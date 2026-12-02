@@ -6,7 +6,6 @@ tags:
   - Netlify
   - JavaScript
   - PNPM
-imgUrl: "../../assets/blog/backlog/netlify.png"
 description: When I first switched my website over to PNPM instead of Yarn, I noticed that my Netlify build were failing. Here's a guide and solution to everyone having the same issue.
 ---
 

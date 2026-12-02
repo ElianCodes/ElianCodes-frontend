@@ -6,7 +6,6 @@ tags:
   - TailwindCSS
   - Sass
   - Nuxt
-imgUrl: "../../assets/blog/21-02-09/tailwind.jpeg"
 description: having TailwindCSS classes everywhere in my markup annoys me. That's why I tought of a better way of styling with TailwindCSS
 ---
 

@@ -8,7 +8,6 @@ tags:
   - astro
   - MCP
   - AI
-imgUrl: "./images/astro-mcp.png"
 ---
 
 # Astro Docs Gets an MCP Server (And It's Pretty Cool)

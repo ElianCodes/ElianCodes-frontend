@@ -6,7 +6,6 @@ tags:
   - TailwindCSS
   - Nuxt
   - JIT
-imgUrl: "../../assets/blog/21-02-09/tailwind.jpeg"
 description: TailwindCSS just came out with a new feature called @tailwindcss/jit. here's how you can add it to your Nuxt site.
 ---
 

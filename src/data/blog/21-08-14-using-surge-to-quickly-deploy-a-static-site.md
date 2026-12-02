@@ -6,7 +6,6 @@ tags:
   - Surge
   - Deployment
   - Hosting
-imgUrl: "../../assets/blog/backlog/surge.png"
 description: Deploying a static site is made very easy and free by Surge.sh, in this article I explain how it works, what it is and why you should use it.
 ---
 

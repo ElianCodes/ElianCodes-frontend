@@ -8,7 +8,6 @@ tags:
   - PandaCSS
   - Open Source
   - Web development
-imgUrl: "./images/pandacss-startkit.jpeg"
 ---
 
 # Astro + PandaCSS startkit
