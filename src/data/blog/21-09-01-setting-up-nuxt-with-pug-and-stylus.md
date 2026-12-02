@@ -6,7 +6,6 @@ tags:
   - Nuxt
   - Pug
   - Stylus
-imgUrl: "../../assets/blog/backlog/firebase.png"
 description: Nuxt is really cool all by itself but can even be cooler when combined with another templating engine. In this example I'll use Pug and Stylus to fiddle around.
 ---
 

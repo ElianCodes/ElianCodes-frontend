@@ -6,7 +6,6 @@ tags:
   - Netlify
   - Google Cloud
   - Static Hosting
-imgUrl: "../../assets/blog/backlog/astro_old.webp"
 description: Hosting your website online is one of the basic and required steps to build an online audience. Choosing the right platform to host it, can be a difficult process. In this blogpost I clearify my choice.
 ---
 

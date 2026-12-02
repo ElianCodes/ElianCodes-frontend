@@ -6,7 +6,6 @@ tags:
   - TailwindCSS
   - CSS
   - Release
-imgUrl: "../../assets/blog/21-02-09/tailwind.jpeg"
 description: TailwindCSS 2.1 just got released, but what does it bring and improve?
 ---
 

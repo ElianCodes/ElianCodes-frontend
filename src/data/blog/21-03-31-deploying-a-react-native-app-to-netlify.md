@@ -6,7 +6,6 @@ tags:
   - Netlify
   - ReactNative
   - Expo
-imgUrl: "../../assets/blog/backlog/netlify.png"
 description: Deploying a mobile application does seem complicated, but Expo makes it very easy!
 ---
 

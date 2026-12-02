@@ -6,7 +6,6 @@ tags:
   - TailwindCSS
   - JavaScript
   - Front-end
-imgUrl: "../../assets/blog/21-02-09/tailwind.jpeg"
 description: How to add dark mode support in TailwindCSS
 ---
 

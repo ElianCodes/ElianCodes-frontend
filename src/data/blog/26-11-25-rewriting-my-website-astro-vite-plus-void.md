@@ -8,7 +8,6 @@ tags:
   - Tooling
   - Web Development
   - Cloudflare
-imgUrl: "../../assets/blog/backlog/astro_old.webp"
 draft: false
 ---
 

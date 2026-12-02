@@ -10,7 +10,6 @@ tags:
   - Laravel
   - JavaScript
   - Cloudflare
-imgUrl: "./images/these-arent-the-hosts-youre-looking-for.png"
 draft: false
 ---
 

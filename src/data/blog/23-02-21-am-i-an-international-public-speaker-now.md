@@ -7,7 +7,6 @@ tags:
   - Talk
   - JSWorld
   - Astro
-imgUrl: "../../assets/blog/backlog/jsworld.jpeg"
 ---
 
 # Am I an international public speaker now?

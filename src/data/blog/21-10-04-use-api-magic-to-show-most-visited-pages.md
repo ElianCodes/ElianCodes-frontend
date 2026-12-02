@@ -6,7 +6,6 @@ tags:
   - API
   - JavaScript
   - Packaging
-imgUrl: "../../assets/blog/backlog/firebase.png"
 description: A while ago I had an idea for a feature which would show the most frequent visited pages upon a 'page not found' error. After I let it sit for a while, I realized that this might be possible by using the Google Analytics API. Here's a guide.
 ---
 

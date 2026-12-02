@@ -6,7 +6,6 @@ tags:
   - JavaScript
   - Firebase
   - Cloudbuild
-imgUrl: "../../assets/blog/backlog/firebase.png"
 description: Deploying to Firebase can sometimes be somewhat of a hassle if you're using the CLI. There is a better way using some sort of CI/CD, Cloudbuild is the example explained here.
 ---
 

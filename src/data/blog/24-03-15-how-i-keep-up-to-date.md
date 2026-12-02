@@ -7,7 +7,6 @@ tags:
   - Open Source
   - Tooling
   - Web development
-imgUrl: "./images/up-to-date.jpeg"
 ---
 
 # How I keep everything up to date

@@ -8,7 +8,6 @@ tags:
   - Tanstack
   - Self-hosting
   - Coral
-imgUrl: "./images/why-self-hosting-is-still-painful.png"
 ---
 
 # Why is self-hosting still this painful in 2026?

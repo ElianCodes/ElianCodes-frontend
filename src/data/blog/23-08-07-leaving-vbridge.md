@@ -8,7 +8,6 @@ tags:
   - Astro
   - Open Source
   - Web development
-imgUrl: "../../assets/blog/23-04-12/maintainer.jpg"
 ---
 
 # So, I'm leaving vBridge
