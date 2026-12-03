@@ -85,6 +85,9 @@ const articleSchema = [
 	<header class="hero plane-blue">
 		<div class="wrap grid-12">
 			<div class="hero__inner">
+				<p class="print-brand">
+					Elian<span>Codes</span> <small> / Articles</small>
+				</p>
 				<a href="/blog" class="mono back">
 					← All articles
 				</a>
@@ -115,6 +118,7 @@ const articleSchema = [
 						<span class="mono">CTO · Vulpo</span>
 					</span>
 				</div>
+				<p class="print-source">ElianCodes · {url}</p>
 			</div>
 		</div>
 	</header>
@@ -362,6 +366,11 @@ const articleSchema = [
 		height: 96px;
 	}
 
+	.print-brand,
+	.print-source {
+		display: none;
+	}
+
 	@media (max-width: 1100px) {
 		.toc {
 			display: none;
@@ -384,6 +393,87 @@ const articleSchema = [
 
 		.body {
 			padding-top: 40px;
+		}
+	}
+
+	@media print {
+		.back,
+		.hero__meta .tag,
+		.byline__avatar,
+		.byline__text .mono,
+		.progress,
+		.toc,
+		.cta,
+		.related,
+		.spacer {
+			display: none;
+		}
+
+		.hero .grid-12,
+		.body {
+			display: block;
+			padding: 0;
+		}
+
+		.hero {
+			margin-bottom: 16pt;
+			padding-bottom: 12pt;
+			border-bottom: 2pt solid var(--blue);
+			break-inside: avoid;
+		}
+
+		.hero__inner,
+		.byline__text {
+			display: block;
+		}
+
+		.hero__date {
+			padding: 0;
+			font-size: 9pt;
+		}
+
+		.hero__title {
+			margin: 8pt 0;
+			font-family: var(--font-display);
+			font-size: 38pt;
+			line-height: 0.95;
+			text-transform: uppercase;
+			letter-spacing: -0.01em;
+		}
+
+		.hero__lede {
+			font-size: 12pt;
+			line-height: 1.4;
+		}
+
+		.byline {
+			display: block;
+			padding-top: 8pt;
+			border: 0;
+		}
+
+		.print-brand {
+			display: block;
+			margin: 0 0 12pt;
+			padding-top: 6pt;
+			border-top: 4pt solid var(--pink);
+			font: 900 19pt/1 var(--font-display);
+			text-transform: uppercase;
+		}
+
+		.print-brand span {
+			color: var(--blue);
+		}
+
+		.print-brand small {
+			font: 400 8pt/1.2 var(--font-mono);
+		}
+
+		.print-source {
+			display: block;
+			margin: 4pt 0 0;
+			font-size: 9pt;
+			overflow-wrap: anywhere;
 		}
 	}
 </style>

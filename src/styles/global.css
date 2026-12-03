@@ -470,3 +470,181 @@ a {
 		transform: rotate(1.5deg) translateX(2px);
 	}
 }
+
+/* Print in normal document flow so content can paginate without screen-only chrome. */
+@page {
+	margin: 18mm;
+}
+
+@media print {
+	html,
+	body {
+		background: white;
+		color: black;
+	}
+
+	body {
+		display: block;
+		min-height: 0;
+		font: 11pt/1.5 var(--font-body);
+	}
+
+	main {
+		container-type: normal;
+	}
+
+	.site-header,
+	.site-footer,
+	.ticker,
+	.skip-link,
+	.weird-toast {
+		display: none !important;
+	}
+
+	.wrap {
+		max-width: none;
+		padding-inline: 0;
+	}
+
+	.plane-blue,
+	.plane-pink,
+	.plane-ink,
+	.tag {
+		background: transparent;
+		color: black;
+	}
+
+	.display,
+	.prose :is(h1, h2, h3, h4, h5, h6) {
+		font-family: Arial, sans-serif;
+		text-transform: none;
+		text-shadow: none !important;
+		animation: none !important;
+		letter-spacing: normal;
+		text-wrap: initial;
+		break-after: avoid;
+	}
+
+	.weird img {
+		filter: none;
+	}
+
+	.prose {
+		display: block;
+		font-size: 11pt;
+		line-height: 1.5;
+		color: black;
+		overflow-wrap: anywhere;
+	}
+
+	.prose > * {
+		margin: 0 0 10pt;
+	}
+
+	.prose > p:first-child {
+		font-size: inherit;
+		font-weight: normal;
+	}
+
+	.prose :is(h1, h2, h3, h4, h5, h6) {
+		margin-top: 16pt;
+		line-height: 1.2;
+		font-size: 12pt;
+		font-family: var(--font-display);
+		font-weight: 900;
+		text-transform: uppercase;
+	}
+
+	.prose h1,
+	.prose h2 {
+		font-size: 23pt;
+		color: var(--blue);
+	}
+
+	.prose h3 {
+		font-size: 18pt;
+	}
+
+	.prose p,
+	.prose li {
+		orphans: 3;
+		widows: 3;
+	}
+
+	.prose :is(ul, ol) {
+		display: block;
+	}
+
+	.prose li::marker {
+		color: black;
+	}
+
+	.prose a {
+		color: var(--blue);
+		text-decoration: underline;
+		text-decoration-thickness: auto;
+		text-underline-offset: auto;
+	}
+
+	.prose blockquote {
+		padding: 4pt 10pt;
+		background: transparent;
+		border-left: 3pt solid var(--pink);
+		font: italic 11pt/1.5 var(--font-body);
+		text-transform: none;
+		letter-spacing: normal;
+	}
+
+	.prose :not(pre) > code {
+		padding: 0;
+		background: transparent;
+		color: black;
+		font-family: monospace;
+	}
+
+	.prose pre {
+		padding: 8pt;
+		border: 1px solid #aaa;
+		border-top: 2pt solid var(--blue);
+		background: transparent !important;
+		box-shadow: none;
+		overflow: visible;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		font: 9pt/1.4 monospace;
+	}
+
+	.prose pre,
+	.prose pre * {
+		color: var(--shiki-light, black) !important;
+		background: transparent !important;
+	}
+
+	.prose img {
+		width: auto;
+		max-width: 100%;
+		max-height: 150mm;
+		object-fit: contain;
+		break-inside: avoid;
+	}
+
+	.prose table {
+		display: table;
+		overflow: visible;
+		font-size: 10pt;
+	}
+
+	.prose tr {
+		break-inside: avoid;
+	}
+
+	.prose th,
+	.prose td {
+		padding: 4pt;
+		border: 1px solid #aaa;
+	}
+
+	.prose hr {
+		border-top-width: 1px;
+	}
+}
