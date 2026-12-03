@@ -16,7 +16,13 @@ export default defineConfig({
 	markdown: {
 		// `as never`: Sätteri's plugin types live in its own package; the shape is checked at build.
 		processor: satteri({ mdastPlugins: [dropTitle as never] }),
-		shikiConfig: { theme: "github-dark-default" },
+		shikiConfig: {
+			themes: {
+				dark: "github-dark-default",
+				light: "github-light",
+			},
+			defaultColor: "dark",
+		},
 	},
 	// V5 "Signal" type: condensed display, mono labels, grotesk body.
 	// Downloaded at build time and self-hosted, no Google Fonts requests at runtime.
