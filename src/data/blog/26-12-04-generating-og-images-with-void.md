@@ -7,7 +7,7 @@ tags:
   - Astro
   - Tooling
   - Web Development
-draft: true
+draft: false
 ---
 
 I was looking through some open Renovate pull requests for [my personal website](https://www.elian.codes) when something in the release notes for Void caught my eye.
@@ -321,5 +321,3 @@ Turns out I learned more from trying another renderer than I did from simply rep
 Because apparently generating a pink and blue image for a blog post isn't complicated enough yet.
 
 You can find the [OG image template](https://github.com/ElianCodes/ElianCodes-frontend/blob/36aa1db5947b549c71af0f3e406e00c6529e78f6/src/lib/og.ts) and [native Takumi adapter](https://github.com/ElianCodes/ElianCodes-frontend/blob/36aa1db5947b549c71af0f3e406e00c6529e78f6/src/lib/og-takumi.ts) on GitHub.
-
-<!-- Before publication: verify merge and production deployment, and update implementation links if the merged code changes. -->
