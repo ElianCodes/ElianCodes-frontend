@@ -53,7 +53,8 @@ export function readingTime(markdown: string | undefined) {
 }
 
 export async function getPosts() {
-	const posts = await getCollection("posts", ({ data }) => !data.draft);
+	// Drafts are visible in the local dev server, but never in a production build.
+	const posts = await getCollection("posts", ({ data }) => import.meta.env.DEV || !data.draft);
 	return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 

@@ -1,10 +1,11 @@
 // Social preview images (1200×630) in the V5 "Signal" style, rendered at build time:
-// satori lays out the card and turns text into SVG paths, resvg rasterises it to PNG.
+// Void renders an HTML card to PNG through the native Takumi renderer.
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { Resvg } from "@resvg/resvg-js";
-import satori from "satori";
+import { html } from "void/html";
+import { renderOgImage } from "void/image";
+import { renderWithTakumi } from "./og-takumi";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -17,18 +18,12 @@ const fontFile = (pkg: string, file: string) =>
 	readFile(join(require.resolve(`${pkg}/package.json`), "..", "files", file));
 
 const [display, body, mono, avatar] = await Promise.all([
-	fontFile("@fontsource/big-shoulders-display", "big-shoulders-display-latin-900-normal.woff"),
-	fontFile("@fontsource/archivo", "archivo-latin-500-normal.woff"),
-	fontFile("@fontsource/martian-mono", "martian-mono-latin-400-normal.woff"),
+	fontFile("@fontsource/big-shoulders-display", "big-shoulders-display-latin-900-normal.woff2"),
+	fontFile("@fontsource/archivo", "archivo-latin-500-normal.woff2"),
+	fontFile("@fontsource/martian-mono", "martian-mono-latin-400-normal.woff2"),
 	readFile(join(process.cwd(), "src", "assets", "elian.jpg")),
 ]);
 const avatarSrc = `data:image/jpeg;base64,${avatar.toString("base64")}`;
-
-const fonts = [
-	{ name: "Display", data: display, weight: 900 as const, style: "normal" as const },
-	{ name: "Body", data: body, weight: 500 as const, style: "normal" as const },
-	{ name: "Mono", data: mono, weight: 400 as const, style: "normal" as const },
-];
 
 /** Emoji and characters outside the bundled latin fonts would render as boxes. */
 function clean(value: string) {
@@ -49,13 +44,6 @@ function titleSize(title: string) {
 	return 144;
 }
 
-// Minimal element helper, so we don't need JSX in a .ts file.
-type Node = { type: string; props: Record<string, unknown> };
-const h = (type: string, style: Record<string, unknown>, children?: unknown, extra = {}): Node => ({
-	type,
-	props: { style, children, ...extra },
-});
-
 export interface OgOptions {
 	title: string;
 	eyebrow: string;
@@ -66,83 +54,113 @@ export async function renderOg({ title, eyebrow, footer }: OgOptions) {
 	const text = truncate(clean(title).toUpperCase(), 110);
 	const size = titleSize(text);
 
-	const tree = h(
-		"div",
-		{
-			width: WIDTH,
-			height: HEIGHT,
-			display: "flex",
-			flexDirection: "column",
-			justifyContent: "space-between",
-			background: BLUE,
-			color: "#FFFFFF",
-			fontFamily: "Body",
-		},
-		[
-			h(
-				"div",
-				{
-					display: "flex",
-					justifyContent: "space-between",
-					alignItems: "center",
-					padding: "48px 64px 0",
-				},
-				[
-					h("div", { display: "flex", alignItems: "center", gap: 18 }, [
-						h("img", { width: 64, height: 64, objectFit: "cover", background: PINK }, undefined, {
-							src: avatarSrc,
-							width: 64,
-							height: 64,
-						}),
-						h("span", { fontFamily: "Display", fontSize: 44, letterSpacing: -0.5 }, "ELIAN.CODES"),
-					]),
-					h(
-						"span",
-						{ fontFamily: "Mono", fontSize: 22, color: PINK },
-						`> ${clean(eyebrow).toLowerCase()}`,
-					),
-				],
-			),
-			h(
-				"div",
-				{
-					display: "flex",
-					padding: "0 64px",
-					fontFamily: "Display",
-					fontSize: size,
-					lineHeight: 0.86,
-					letterSpacing: -1,
-					// The V5 chromatic split, as a hard pink shadow offset to the right.
-					textShadow: `${Math.round(size * 0.05)}px 0 0 ${PINK}`,
-				},
-				text,
-			),
-			h(
-				"div",
-				{
-					display: "flex",
-					justifyContent: "space-between",
-					alignItems: "center",
-					height: 88,
-					padding: "0 64px",
-					background: PINK,
-					color: INK,
-					fontFamily: "Mono",
-					fontSize: 24,
-				},
-				[h("span", {}, clean(footer).toUpperCase()), h("span", {}, "WWW.ELIAN.CODES")],
-			),
-		],
-	);
+	// The avatar is embedded in the template; the local fonts are passed as bytes.
+	const card = html`
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				margin: 0;
+				width: 100%;
+				height: 100%;
+				overflow: hidden;
+			}
+			.card {
+				width: ${WIDTH}px;
+				height: ${HEIGHT}px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				background: ${BLUE};
+				color: #fff;
+				font-family: Body, sans-serif;
+			}
+			.header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 48px 64px 0;
+				gap: 24px;
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 18px;
+				flex-shrink: 0;
+			}
+			.brand img {
+				width: 64px;
+				height: 64px;
+				object-fit: cover;
+				background: ${PINK};
+			}
+			.brand span {
+				font-family: Display, sans-serif;
+				font-weight: 900;
+				font-size: 44px;
+				letter-spacing: -0.5px;
+			}
+			.eyebrow {
+				font-family: Mono, monospace;
+				font-size: 22px;
+				color: ${PINK};
+				text-align: right;
+				overflow-wrap: anywhere;
+			}
+			.title {
+				margin: 0;
+				padding: 0 64px;
+				font-family: Display, sans-serif;
+				font-weight: 900;
+				font-size: ${size}px;
+				line-height: 0.86;
+				letter-spacing: -1px;
+				text-shadow: ${Math.round(size * 0.05)}px 0 0 ${PINK};
+				overflow-wrap: anywhere;
+			}
+			.footer {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 24px;
+				height: 88px;
+				flex-shrink: 0;
+				padding: 0 64px;
+				background: ${PINK};
+				color: ${INK};
+				font-family: Mono, monospace;
+				font-size: 24px;
+			}
+			.footer span:last-child {
+				flex-shrink: 0;
+			}
+		</style>
+		<div class="card">
+			<header class="header">
+				<div class="brand"><img src="${avatarSrc}" alt="" /><span>ELIAN.CODES</span></div>
+				<span class="eyebrow">> ${clean(eyebrow).toLowerCase()}</span>
+			</header>
+			<h1 class="title">${text}</h1>
+			<footer class="footer">
+				<span>${clean(footer).toUpperCase()}</span><span>WWW.ELIAN.CODES</span>
+			</footer>
+		</div>
+	`;
 
-	const svg = await satori(tree as Parameters<typeof satori>[0], {
+	const png = await renderOgImage(card, {
 		width: WIDTH,
 		height: HEIGHT,
-		fonts,
+		renderer: renderWithTakumi,
+		fonts: [
+			{ name: "Display", data: display, weight: 900 },
+			{ name: "Body", data: body, weight: 500 },
+			{ name: "Mono", data: mono, weight: 400 },
+		],
 	});
-	const png = new Resvg(svg, { fitTo: { mode: "width", value: WIDTH } }).render().asPng();
 
-	return new Response(new Uint8Array(png), {
+	return new Response(png, {
 		headers: { "Content-Type": "image/png" },
 	});
 }

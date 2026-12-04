@@ -6,7 +6,7 @@ The full source code for Elian's personal website and blog.
 
 - [Astro](https://astro.build) 7, fully static, with plain component-scoped CSS
 - [Vite+](https://viteplus.dev) (`vp`) for formatting, linting and type-aware checks
-- [Void](https://void.cloud) deploying to Cloudflare Workers static assets
+- [Void](https://void.cloud) deploying to Cloudflare Workers static assets and generating OG images with the native [Takumi](https://takumi.kane.tw/docs/) renderer at build time
 - Design: V5 "Signal" (fluo pink `#FF48B0`, process blue `#0078BF`, Big Shoulders Display, Martian Mono, Archivo)
 
 ## Getting started
