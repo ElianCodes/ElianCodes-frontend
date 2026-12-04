@@ -312,7 +312,7 @@ I've switched the local website to my Takumi adapter. The final implementation g
 
 I also ran the same dependency installation, checks, tests, full build and link checker in a Linux x86-64 container (Node 26.14.0), without Chromium. All 17 tests and all 88 OG image routes passed. Of the Linux PNGs, 86 were byte-for-byte identical to the macOS results; the other two differed in fewer than 220 pixels each.
 
-The website is still statically generated, and the Cloudflare deployment doesn't change. Before merging, I want to see the actual GitHub Actions build pass as well.
+The website is still statically generated, and the Cloudflare deployment configuration doesn't change. The [GitHub Actions build](https://github.com/ElianCodes/ElianCodes-frontend/actions/runs/47434466506) passed on Ubuntu too, without needing a browser installation.
 
 For now, the thing I find most interesting about `void/image` isn't that it can render a PNG. It's that I can use the same HTML template with different rendering backends.
 
@@ -322,4 +322,4 @@ Because apparently generating a pink and blue image for a blog post isn't compli
 
 You can find the [OG image template](https://github.com/ElianCodes/ElianCodes-frontend/blob/36aa1db5947b549c71af0f3e406e00c6529e78f6/src/lib/og.ts) and [native Takumi adapter](https://github.com/ElianCodes/ElianCodes-frontend/blob/36aa1db5947b549c71af0f3e406e00c6529e78f6/src/lib/og-takumi.ts) on GitHub.
 
-<!-- Before publication: verify GitHub Actions and update implementation links if the merged code changes. -->
+<!-- Before publication: verify merge and production deployment, and update implementation links if the merged code changes. -->
