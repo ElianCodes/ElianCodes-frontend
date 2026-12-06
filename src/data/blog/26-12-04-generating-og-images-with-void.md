@@ -2,6 +2,7 @@
 title: "Can Void Replace Satori for Open Graph Images?"
 description: "Can Void replace Satori and Resvg in my Astro build? I tried the new image API, generated 88 OG images and measured the difference."
 pubDate: "2026-12-04T12:00:00+01:00"
+updatedDate: "2026-12-06T09:00:00+01:00"
 author: Elian Van Cutsem
 tags:
   - Astro
@@ -271,26 +272,53 @@ The adapter linked from the Void documentation does considerably more than mine.
 
 I'm not rendering images on a Worker, though. And I already have all the fonts and images I need locally. For this website, a small adapter using Takumi's native Node.js backend is enough. I don't know how the two adapters compare in performance; these benchmarks are for my own adapter.
 
-## Okay, now let's compare all four
+## What about Satori and Sharp?
 
-I ran one warm-up and three measured full builds for each renderer, rotating the order between rounds on the same M4 Pro. Each renderer had its own dependency installation, completed before timing started, and all the Takumi runs used the corrected font configuration. Every build generated the same 88 PNG paths at 1200 × 630. I measured wall-clock time, including Astro's type check and the time needed to close the shared browser.
+After publishing the first version of this post, I realised there was one more obvious comparison to make.
+
+Satori doesn't actually produce a PNG. It produces an SVG. Resvg was just the library I happened to use to turn that SVG into pixels.
+
+What if I kept Satori and swapped out Resvg instead?
+
+I tried [Sharp](https://sharp.pixelplumbing.com/) 0.35.5, the version already present in my original Astro dependency tree. I kept the original Satori code, fonts, SVG and dimensions. The only change was the rasterisation step:
+
+```ts
+import sharp from "sharp";
+
+const png = await sharp(Buffer.from(svg)).png().toBuffer();
+```
+
+Same SVG. Different PNG renderer.
+
+**Satori and Sharp:**
+
+![The same article's Open Graph card rendered with Satori and Sharp](/assets/img/og-renderer-comparison/sharp.png)
+
+I checked all 88 images again. The layout and branding stayed intact, with small rasterisation differences. And as it turns out, this is a much faster way of doing things than my original Satori and Resvg combination.
+
+## Okay, now let's compare all five
+
+On December 6, I reran all five variants together rather than combining the earlier timings with a new Sharp result. I used the same M4 Pro, Node 26.14.0 and pnpm 12.26.0, with one warm-up and three measured full builds per variant. Each had its own dependency installation completed before timing started, and I rotated the order between rounds. The benchmark uses the same 88 OG images from before this article was published, all at 1200 × 630. The wall-clock time includes Astro's type check and browser cleanup.
 
 All times are in seconds; PNG sizes are in MB. The Chromium and Takumi rows all use `void/image`, and launches are per build.
 
 | Renderer | Run 1 | Run 2 | Run 3 | Median | Launches | PNG (MB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Satori + Resvg | 13.44 | 13.38 | 14.16 | 13.44 | 0 | 5.94 |
-| Chromium (per image) | 20.70 | 21.45 | 20.62 | 20.70 | 88 | 6.23 |
-| Chromium (reused) | 12.82 | 12.57 | 12.50 | 12.57 | 1 | 6.24 |
-| Takumi | 4.96 | 4.88 | 4.74 | 4.88 | 0 | 3.82 |
+| Satori + Resvg | 12.54 | 14.07 | 14.72 | 14.07 | 0 | 5.94 |
+| Satori + Sharp | 7.93 | 7.16 | 7.12 | 7.16 | 0 | 7.44 |
+| Chromium (per image) | 20.48 | 20.51 | 20.31 | 20.48 | 88 | 6.23 |
+| Chromium (reused) | 12.95 | 13.05 | 13.08 | 13.05 | 1 | 6.24 |
+| Takumi | 4.75 | 4.68 | 4.63 | 4.68 | 0 | 3.82 |
 
-The biggest difference between my two Chromium implementations is the browser lifecycle. Reusing one browser reduced the median build time by 8.13 seconds, or about 39%. It's now essentially on par with Satori, even a little ahead in these runs.
+The biggest difference between my two Chromium implementations is the browser lifecycle. Reusing one browser reduced the median build time by 7.43 seconds, or about 36%. It's now essentially on par with Satori and Resvg.
 
-I also compared the decoded pixels of the last run of both Chromium implementations. 40 of the 88 cards were identical; in the others, at most 2,716 pixels differed (0.36% of a card), and the largest change to any color channel was 3 out of 255. Visually, they're the same cards.
+I also compared the decoded pixels of the last run of both Chromium implementations. 69 of the 88 cards were identical; in the others, at most 2,716 pixels differed (0.36% of a card), and the largest change to any color channel was 3 out of 255. Visually, they're the same cards.
 
-But the most surprising result was Takumi. The median full build was 4.88 seconds, about 64% shorter than the Satori baseline, and the PNGs were about 36% smaller in total.
+Sharp is an interesting result in its own right. Switching only the rasteriser reduces the median full build from 14.07 to 7.16 seconds, about 49% shorter. The trade-off is larger PNGs (7.44 MB instead of 5.94 MB) with the default encoder settings. If you already have a working Satori setup, this is a much smaller migration than switching to Void.
 
-Astro also reports the time taken by each individual route. Summing the 88 OG route timings and taking the median of the three sums gives 9.37 seconds for Satori, 16.44 seconds for a browser per card, 8.11 seconds for a reused browser, and 0.39 seconds for Takumi. That's not the complete build time, but it helps explain where the difference comes from.
+Takumi is still the fastest in this particular test. The median full build was 4.68 seconds, about 67% shorter than Satori and Resvg, and about 35% shorter than Satori and Sharp. Its PNGs were also about 49% smaller than the Sharp output. I didn't tune compression settings for any of these renderers, so the file sizes aren't a claim about what's possible with each encoder.
+
+Astro also reports the time taken by each individual route. Summing the 88 OG route timings and taking the median of the three sums gives 10.01 seconds for Satori and Resvg, 3.05 seconds for Satori and Sharp, 16.18 seconds for a browser per card, 8.74 seconds for a reused browser, and 0.39 seconds for Takumi. That's not the complete build time, but it helps explain where the difference comes from.
 
 These numbers aren't a universal claim about any of these libraries. It's 88 specific images on my laptop, using this particular layout and these particular fonts. It's not a Linux CI benchmark either. But it's much more useful than my first comparison.
 
@@ -298,7 +326,7 @@ These numbers aren't a universal claim about any of these libraries. It's 88 spe
 
 For this website? Yes, but not with the implementation I started out with.
 
-My first implementation was slower than Satori. My second one was about as fast. And I now have a third option that's considerably faster without requiring a browser at all.
+My first implementation was slower than Satori. Reusing the browser made it about as fast as the original. Sharp shows that I could have made that original implementation considerably faster without changing the layout. And Takumi was still the fastest option I tried, without needing a browser.
 
 The extra 7.68 seconds in my initial experiment wasn't a dealbreaker for a daily rebuild, even though 57% sounded pretty bad. But it also turned out to be largely avoidable.
 
@@ -308,7 +336,7 @@ The Chromium version still needs Playwright and a browser installation. The Taku
 
 Satori was doing its job perfectly fine without any of that.
 
-I've switched the local website to my Takumi adapter. The final implementation generated the same 88 PNGs as the Takumi benchmark, byte for byte, and I could remove Playwright and the Chromium installation steps from the project.
+The website now uses my Takumi adapter. The final implementation generated the same 88 PNGs as the original Takumi benchmark, byte for byte, and I could remove Playwright and the Chromium installation steps from the project.
 
 I also ran the same dependency installation, checks, tests, full build and link checker in a Linux x86-64 container (Node 26.14.0), without Chromium. All 17 tests and all 88 OG image routes passed. Of the Linux PNGs, 86 were byte-for-byte identical to the macOS results; the other two differed in fewer than 220 pixels each.
 
@@ -320,4 +348,4 @@ Turns out I learned more from trying another renderer than I did from simply rep
 
 Because apparently generating a pink and blue image for a blog post isn't complicated enough yet.
 
-You can find the [OG image template](https://github.com/ElianCodes/ElianCodes-frontend/blob/36aa1db5947b549c71af0f3e406e00c6529e78f6/src/lib/og.ts) and [native Takumi adapter](https://github.com/ElianCodes/ElianCodes-frontend/blob/36aa1db5947b549c71af0f3e406e00c6529e78f6/src/lib/og-takumi.ts) on GitHub.
+You can find the [OG image template](https://github.com/ElianCodes/ElianCodes-frontend/blob/c0c808ef9e7f796e3768df1b984aa9679c2df573/src/lib/og.ts) and [native Takumi adapter](https://github.com/ElianCodes/ElianCodes-frontend/blob/c0c808ef9e7f796e3768df1b984aa9679c2df573/src/lib/og-takumi.ts) on GitHub.
