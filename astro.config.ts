@@ -30,7 +30,8 @@ export default defineConfig({
 		csp: {
 			directives: [
 				"default-src 'self'",
-				`img-src 'self' data:${analytics.img}`,
+				// Older posts embed screenshots and photos hosted on Imgur.
+				`img-src 'self' data: https://i.imgur.com${analytics.img}`,
 				`connect-src 'self'${analytics.connect}`,
 				"object-src 'none'",
 				"base-uri 'none'",
