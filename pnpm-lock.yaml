@@ -209,13 +209,13 @@ importers:
         version: 0.5.3
       '@fontsource/archivo':
         specifier: ^5.3.0
-        version: 5.3.0
+        version: 5.3.1
       '@fontsource/big-shoulders-display':
         specifier: ^5.3.0
-        version: 5.3.0
+        version: 5.3.1
       '@fontsource/martian-mono':
         specifier: ^5.3.0
-        version: 5.3.0
+        version: 5.3.1
       '@types/d3-geo':
         specifier: ^3.1.1
         version: 3.1.1
@@ -1141,14 +1141,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/archivo@5.3.0':
-    resolution: {integrity: sha512-5DIMgPVJRi62OqdOVoogCFxP73EkNM/E0YVTSDIQlDEJfDbxqZduwM/YoNZwC9Sx1CDgpKinqf8ckRY1QNIecw==}
+  '@fontsource/archivo@5.3.1':
+    resolution: {integrity: sha512-SLs+3vQMMo7NFsXwt+gP+ufJnpuCQHRetBGzPqMyIalxUIkb9s2R6KZXIv8SwON8ujPYT4qBAPh3SO8wKm0ffw==}
 
-  '@fontsource/big-shoulders-display@5.3.0':
-    resolution: {integrity: sha512-d4+Tcsq/WfoKeqWfB6wFdeNDsSYYnilJbSNNpf5w53MlWrGHAc9YvkAjC6id6PgFDiGaFKsXfP0RFAQtpt0bog==}
+  '@fontsource/big-shoulders-display@5.3.1':
+    resolution: {integrity: sha512-ZHUcNr1424r9Rmwm48gEBizQn9iP30ZpTUUYwg2QJ/mluEBDU66XcN93MQACR9ONCIORa2P+XzVJO8XAHPhcKw==}
 
-  '@fontsource/martian-mono@5.3.0':
-    resolution: {integrity: sha512-0iTnU6SZi6j5z4ymwlZGep6akvp/xWm+r+WyZO9hMfDJWX+dsFLipQp9zO02S0lkUQ+zAahcZNy3XLiNP+gVqQ==}
+  '@fontsource/martian-mono@5.3.1':
+    resolution: {integrity: sha512-Ang8SfA2tg4BV4McDkanrCwCWVSuL1Grl02Vhbn8SleKeVdvmn3WE9+PemfUPWGM3jhqk0YldNUFpsaits8WgQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -4726,11 +4726,11 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/archivo@5.3.0': {}
+  '@fontsource/archivo@5.3.1': {}
 
-  '@fontsource/big-shoulders-display@5.3.0': {}
+  '@fontsource/big-shoulders-display@5.3.1': {}
 
-  '@fontsource/martian-mono@5.3.0': {}
+  '@fontsource/martian-mono@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 
