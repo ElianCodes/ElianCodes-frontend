@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.9.132](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.131...v0.9.132) (2026-12-10)
+
 ### [0.9.131](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.130...v0.9.131) (2026-12-10)
 
 ### [0.9.130](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.129...v0.9.130) (2026-12-10)
