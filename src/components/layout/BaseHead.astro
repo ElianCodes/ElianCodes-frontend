@@ -2,6 +2,8 @@
 import { Font } from "astro:assets";
 import avatar from "../../assets/elian.jpg";
 import { allLinks, bio, lineup, site } from "../../data/site";
+import { scriptHash } from "../../lib/csp";
+import speculationRules from "../../scripts/inline/speculation-rules.json?raw";
 
 export interface Props {
 	title?: string;
@@ -48,6 +50,16 @@ const robots = noindex
 // Analytics stay off until the domain moves over; set ENABLE_ANALYTICS=true at build time to turn them on.
 const gaId = "G-13MBMB5GZJ";
 const analyticsEnabled = import.meta.env.ENABLE_ANALYTICS === "true";
+const gtagScript = `window.dataLayer = window.dataLayer || [];
+function gtag() {
+	dataLayer.push(arguments);
+}
+gtag("js", new Date());
+gtag("config", ${JSON.stringify(gaId)});`;
+
+// Inline scripts need their hash in the CSP (see astro.config.ts and lib/csp.ts).
+Astro.csp?.insertScriptHash(scriptHash(speculationRules));
+if (analyticsEnabled) Astro.csp?.insertScriptHash(scriptHash(gtagScript));
 
 const siteSchema = {
 	"@context": "https://schema.org",
@@ -84,6 +96,9 @@ const schemaList = Array.isArray(schema) ? schema : schema ? [schema] : [];
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Follow the OS text size on mobile; all type is in rem, and the root size is never set. -->
+<meta name="text-scale" content="scale" />
+<meta name="color-scheme" content="light" />
 <meta name="generator" content={Astro.generator} />
 <title>{fullTitle}</title>
 <meta name="description" content={metaDescription} />
@@ -128,6 +143,9 @@ const schemaList = Array.isArray(schema) ? schema : schema ? [schema] : [];
 <meta name="theme-color" content="#0078BF" />
 <meta name="format-detection" content="telephone=no" />
 
+<!-- Prefetch same-site pages when a visitor hovers or presses a link (Chromium only; ignored
+     elsewhere). Skips generated files (feeds, OG images, markdown twins) and downloads. -->
+<script is:inline type="speculationrules" set:html={speculationRules} />
 <script is:inline type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
 {schemaList.map((entry) => (
 	<script is:inline type="application/ld+json" set:html={JSON.stringify(entry)} />
@@ -136,13 +154,6 @@ const schemaList = Array.isArray(schema) ? schema : schema ? [schema] : [];
 {analyticsEnabled && (
 	<Fragment>
 		<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
-		<script is:inline define:vars={{ gaId }}>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
-			gtag("config", gaId);
-		</script>
+		<script is:inline set:html={gtagScript} />
 	</Fragment>
 )}

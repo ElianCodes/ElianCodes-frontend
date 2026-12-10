@@ -197,6 +197,9 @@ importers:
       astro:
         specifier: ^7.4.12
         version: 7.4.14(@types/node@26.6.6)(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+      invokers-polyfill:
+        specifier: ^1.0.5
+        version: 1.0.5
     devDependencies:
       '@astrojs/check':
         specifier: latest
@@ -2919,6 +2922,9 @@ packages:
   internmap@2.0.3:
     resolution: {integrity: sha512-5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg==}
     engines: {node: '>=12'}
+
+  invokers-polyfill@1.0.5:
+    resolution: {integrity: sha512-wqu2sY1FTtDeW2v17leUr2F3IyCRlULB7H3uUbw4b5cQzqvrPAr5Y7Afris6VFuK/KiEFJZrM+tvMGSiULNUxQ==}
 
   iron-webcrypto@1.2.1:
     resolution: {integrity: sha512-feOM6FaSr6rEABp/eDfVseKyTMDt+KGpeB35SkVn9Tyn0CqvVsY3EwI0v5i8nMHyJnzCIQf7nsy3p41TPkJZhg==}
@@ -6138,6 +6144,8 @@ snapshots:
   ignore@7.0.17: {}
 
   internmap@2.0.3: {}
+
+  invokers-polyfill@1.0.5: {}
 
   iron-webcrypto@1.2.1: {}
 

@@ -1,8 +1,10 @@
 ---
 import { tickerItems } from "../../data/site";
+// Rendered verbatim so its CSP hash (registered in BaseLayout) matches.
+import tickerScript from "../../scripts/inline/ticker.js?raw";
 ---
 
-<div class="ticker plane-ink" role="region" aria-label="Announcements">
+<div class="ticker plane-ink">
 	<div class="ticker__track mono">
 		{[false, true].map((duplicate) => (
 			<span class="ticker__run" aria-hidden={duplicate ? "true" : undefined}>
@@ -17,38 +19,17 @@ import { tickerItems } from "../../data/site";
 			</span>
 		))}
 	</div>
+	<!-- Moving content needs a way to stop it (WCAG 2.2.2). Shown by the script below. -->
+	<button type="button" class="ticker__toggle mono" hidden>
+		Pause
+	</button>
 </div>
 
-<script is:inline>
-	// Every navigation is a full page load, so the marquee would restart at 0%.
-	// Save its progress on leave and resume from there (plus time spent navigating)
-	// before first paint. Inline + synchronous on purpose, so it can't flash at 0%.
-	(() => {
-		const key = "ticker";
-		const track = document.currentScript?.previousElementSibling?.firstElementChild;
-		if (!track) return;
-		try {
-			const duration =
-				parseFloat(getComputedStyle(track).getPropertyValue("--ticker-duration")) * 1000;
-			const saved = JSON.parse(sessionStorage.getItem(key) ?? "null");
-			if (duration > 0 && saved && Number.isFinite(saved.p) && Number.isFinite(saved.t)) {
-				const offset = (saved.p * duration + Math.max(0, Date.now() - saved.t)) % duration;
-				track.style.setProperty("--ticker-offset", `${offset}ms`);
-			}
-		} catch {}
-		addEventListener("pagehide", () => {
-			const progress = track.getAnimations()[0]?.effect?.getComputedTiming().progress;
-			if (progress == null) return;
-			try {
-				sessionStorage.setItem(key, JSON.stringify({ p: progress, t: Date.now() }));
-			} catch {}
-		});
-	})();
-</script>
-
+<script is:inline set:html={tickerScript} />
 <style>
 	.ticker {
 		--ticker-duration: 40s;
+		position: relative;
 		overflow: hidden;
 	}
 
@@ -57,12 +38,48 @@ import { tickerItems } from "../../data/site";
 		width: max-content;
 		letter-spacing: 0.06em;
 		white-space: nowrap;
-		animation: tick var(--ticker-duration) linear infinite;
-		animation-delay: calc(var(--ticker-offset, 0s) * -1);
 	}
 
-	.ticker:hover .ticker__track {
-		animation-play-state: paused;
+	/* No motion unless the visitor is fine with it; the static strip shows the first items. */
+	@media (prefers-reduced-motion: no-preference) {
+		.ticker__track {
+			animation: tick var(--ticker-duration) linear infinite;
+			animation-delay: calc(var(--ticker-offset, 0s) * -1);
+		}
+
+		.ticker:hover .ticker__track,
+		.ticker:focus-within .ticker__track,
+		.ticker--paused .ticker__track {
+			animation-play-state: paused;
+		}
+	}
+
+	.ticker__toggle {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-end: 0;
+		padding-inline: 16px;
+		border: 0;
+		background: var(--pink);
+		color: var(--ink);
+		letter-spacing: 0.06em;
+		cursor: pointer;
+	}
+
+	.ticker__toggle:hover {
+		background: var(--paper);
+	}
+
+	.ticker__toggle:focus-visible {
+		outline-color: var(--paper);
+		outline-offset: -6px;
+	}
+
+	/* Nothing moves under reduced motion, so there's nothing to pause. */
+	@media (prefers-reduced-motion: reduce) {
+		.ticker__toggle {
+			display: none;
+		}
 	}
 
 	.ticker__run {
@@ -80,12 +97,6 @@ import { tickerItems } from "../../data/site";
 		}
 		to {
 			transform: translateX(-50%);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.ticker__track {
-			animation: none;
 		}
 	}
 </style>

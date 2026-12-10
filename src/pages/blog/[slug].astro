@@ -112,6 +112,7 @@ const articleSchema = [
 						height={48}
 						densities={[1, 2]}
 						class="byline__avatar"
+						loading="eager"
 					/>
 					<span class="byline__text">
 						<span class="byline__name">{data.author}</span>
@@ -133,7 +134,7 @@ const articleSchema = [
 				<span id="toc-title" class="mono toc__title">
 					On this page
 				</span>
-				<ol role="list">
+				<ol>
 					{toc.map((h) => (
 						<li>
 							<a href={`#${h.slug}`}>{h.text}</a>
@@ -160,11 +161,11 @@ const articleSchema = [
 	</section>
 
 	{related.length > 0 && (
-		<section class="wrap related" aria-labelledby="related-title">
+		<section class="wrap related">
 			<h2 id="related-title" class="mono related__title">
 				Keep reading · more on {data.tags.slice(0, 2).join(" & ")}
 			</h2>
-			<ul class="post-list" role="list">
+			<ul class="post-list">
 				{related.map((other) => (
 					<PostRow post={other} />
 				))}
@@ -212,14 +213,14 @@ const articleSchema = [
 	}
 
 	.hero__title {
-		font-size: clamp(3.25rem, 9.4vw, 8.5rem);
+		font-size: clamp(3.25rem, 1.625rem + 7.603vw, 8.5rem);
 		line-height: 0.82;
 	}
 
 	.hero__lede {
 		margin: 0;
 		max-width: 860px;
-		font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+		font-size: clamp(1.25rem, 0.625rem + 1.108vw, 1.625rem);
 		line-height: 1.4;
 		font-weight: 500;
 	}
@@ -249,8 +250,10 @@ const articleSchema = [
 		font-weight: 600;
 	}
 
-	/* Reading progress, driven by scroll position in CSS (no JS). */
+	/* Reading progress, driven by scroll position in CSS (no JS). Decorative, so browsers
+	   without scroll-driven animations, and reduced-motion visitors, simply don't get it. */
 	.progress {
+		display: none;
 		position: sticky;
 		top: 0;
 		z-index: 10;
@@ -266,10 +269,16 @@ const articleSchema = [
 		transform: scaleX(0);
 	}
 
-	@supports (animation-timeline: scroll()) {
-		.progress__bar {
-			animation: read-progress linear both;
-			animation-timeline: scroll(root);
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: scroll()) {
+			.progress {
+				display: block;
+			}
+
+			.progress__bar {
+				animation: read-progress linear both;
+				animation-timeline: scroll(root);
+			}
 		}
 	}
 
@@ -340,7 +349,7 @@ const articleSchema = [
 
 	.cta__title {
 		margin-top: 8px;
-		font-size: clamp(2.75rem, 5vw, 4.5rem);
+		font-size: clamp(2.75rem, 1.375rem + 3.472vw, 4.5rem);
 		line-height: 0.88;
 	}
 
@@ -371,7 +380,7 @@ const articleSchema = [
 		display: none;
 	}
 
-	@media (max-width: 1100px) {
+	@media (max-width: 68.75em) {
 		.toc {
 			display: none;
 		}
@@ -381,7 +390,7 @@ const articleSchema = [
 		}
 	}
 
-	@media (max-width: 900px) {
+	@media (max-width: 56.25em) {
 		.hero__inner,
 		.prose {
 			grid-column: 1 / -1;

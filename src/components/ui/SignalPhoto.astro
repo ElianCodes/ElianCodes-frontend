@@ -15,6 +15,8 @@ export interface Props {
 	position?: string;
 	treated?: boolean;
 	loading?: "eager" | "lazy";
+	/** "high" for the page's LCP image only. */
+	fetchpriority?: "high" | "low";
 	class?: string;
 }
 
@@ -26,6 +28,7 @@ const {
 	position = "center",
 	treated = true,
 	loading = "lazy",
+	fetchpriority,
 	class: className,
 } = Astro.props;
 ---
@@ -37,6 +40,7 @@ const {
 		widths={widths.filter((w) => w <= src.width)}
 		sizes={sizes}
 		loading={loading}
+		fetchpriority={fetchpriority}
 		style={`object-position: ${position}`}
 	/>
 </span>

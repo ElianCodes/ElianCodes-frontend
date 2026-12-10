@@ -44,11 +44,11 @@ const replays = talks.reduce((n, t) => n + t.stops.filter((s) => s.data.replay).
 		</div>
 	</section>
 
-	<section class="wrap block" aria-labelledby="bookable-title">
+	<section class="wrap block">
 		<h2 id="bookable-title" class="display section-title">
 			Book one of these
 		</h2>
-		<ul class="cards" role="list">
+		<ul class="cards">
 			{bookable.map((talk) => (
 				<li class="card">
 					<a href={talkUrl(talk)} class="card__link">
@@ -64,11 +64,11 @@ const replays = talks.reduce((n, t) => n + t.stops.filter((s) => s.data.replay).
 		</ul>
 	</section>
 
-	<section class="wrap block" aria-labelledby="archive-title">
+	<section class="wrap block">
 		<h2 id="archive-title" class="display section-title">
 			The archive
 		</h2>
-		<ol class="archive" role="list">
+		<ol class="archive">
 			{archive.map((talk) => (
 				<li class="archive__row">
 					<a href={talkUrl(talk)} class="archive__title">
@@ -103,7 +103,7 @@ const replays = talks.reduce((n, t) => n + t.stops.filter((s) => s.data.replay).
 	}
 
 	.hero__title {
-		font-size: clamp(4.5rem, 12.8vw, 11.5rem);
+		font-size: clamp(4.5rem, 2.25rem + 10.296vw, 11.5rem);
 		line-height: 0.8;
 	}
 
@@ -125,7 +125,7 @@ const replays = talks.reduce((n, t) => n + t.stops.filter((s) => s.data.replay).
 	}
 
 	.section-title {
-		font-size: clamp(3rem, 7vw, 5.5rem);
+		font-size: clamp(3rem, 1.5rem + 5.091vw, 5.5rem);
 		line-height: 0.85;
 	}
 

@@ -12,7 +12,7 @@ const years = groupByYear(posts);
 
 <div class="archive wrap" data-archive>
 	{years.map(({ year, posts: yearPosts }) => (
-		<section class="archive__year" data-year aria-labelledby={`year-${year}`}>
+		<section class="archive__year" data-year>
 			<div class="archive__label">
 				<h2 id={`year-${year}`} class="display archive__heading">
 					{year}
@@ -21,7 +21,7 @@ const years = groupByYear(posts);
 					{yearPosts.length} {yearPosts.length === 1 ? "post" : "posts"}
 				</span>
 			</div>
-			<ul class="post-list" role="list">
+			<ul class="post-list">
 				{yearPosts.map((post) => (
 					<PostRow
 						post={post}
@@ -75,7 +75,7 @@ const years = groupByYear(posts);
 		font-size: 1.25rem;
 	}
 
-	@media (max-width: 900px) {
+	@media (max-width: 56.25em) {
 		.archive__year {
 			grid-template-columns: 1fr;
 			gap: 16px;

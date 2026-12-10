@@ -15,6 +15,9 @@
 	--grey-700: #444444;
 	--note-bg: #eef5fb;
 
+	/* Light-only design: keep native UI (scrollbars, form controls) light even in dark mode. */
+	color-scheme: light;
+
 	--gutter: 64px;
 	--grid-gap: 24px;
 	--max-width: 1440px;
@@ -33,7 +36,7 @@
 	--edge: max(var(--gutter), calc((100cqw - var(--max-width)) / 2 + var(--gutter)));
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 	:root {
 		--gutter: 20px;
 		--grid-gap: 16px;
@@ -53,7 +56,7 @@ html {
 
 body {
 	margin: 0;
-	min-height: 100vh;
+	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
 	background: var(--paper);
@@ -114,7 +117,7 @@ a {
 	padding: 0;
 	margin: -1px;
 	overflow: hidden;
-	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
 	white-space: nowrap;
 	border: 0;
 }
@@ -259,6 +262,11 @@ a {
 	margin: 0;
 }
 
+/* Avoid one-word last lines in running text (headings use balance instead). */
+.prose :is(p, li, blockquote) {
+	text-wrap: pretty;
+}
+
 /* Posts open with "# Title", which duplicates the page's own <h1>. */
 .prose > p:first-child {
 	font-size: 1.4375rem;
@@ -282,7 +290,7 @@ a {
 .prose h1,
 .prose h2 {
 	margin-top: 16px;
-	font-size: clamp(2.5rem, 4vw, 3.5rem);
+	font-size: clamp(2.5rem, 1.25rem + 2.571vw, 3.5rem);
 	line-height: 0.9;
 }
 
@@ -335,7 +343,7 @@ a {
 	font-weight: 900;
 	text-transform: uppercase;
 	letter-spacing: -0.01em;
-	font-size: clamp(2rem, 3.6vw, 3.25rem);
+	font-size: clamp(2rem, 1rem + 2.492vw, 3.25rem);
 	line-height: 0.95;
 }
 
@@ -407,7 +415,7 @@ a {
 	text-transform: uppercase;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 	.prose {
 		font-size: 1.125rem;
 	}
@@ -417,13 +425,10 @@ a {
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
+/* Cross-fade between pages in browsers that support cross-document view transitions. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
 	}
 }
 
@@ -440,8 +445,13 @@ a {
 	box-shadow: 6px 6px 0 var(--pink);
 	font-size: 0.75rem;
 	transform: translate(-50%, 200%);
-	transition: transform 0.25s ease;
 	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.weird-toast {
+		transition: transform 0.25s ease;
+	}
 }
 
 .weird-toast--show {

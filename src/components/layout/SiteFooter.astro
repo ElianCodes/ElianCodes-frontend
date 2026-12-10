@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
 			© {year} {site.author} · Made in Ghent
 		</span>
 		<nav aria-label="Elsewhere">
-			<ul role="list">
+			<ul>
 				{socials.map((link) => (
 					<li>
 						<a href={link.href} rel={link.href.startsWith("http") ? "me noopener" : undefined}>
