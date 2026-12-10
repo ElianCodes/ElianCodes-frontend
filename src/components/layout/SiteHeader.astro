@@ -21,17 +21,8 @@ const isActive = (href: string) => current === href || current.startsWith(`${hre
 		<span aria-hidden="true">Elian.codes</span>
 	</a>
 
-	<button
-		type="button"
-		class="menu-toggle btn btn--pink"
-		popovertarget="site-menu"
-		aria-controls="site-menu"
-	>
-		Menu
-	</button>
-
-	<nav id="site-menu" class="site-nav mono" aria-label="Main" popover>
-		<ul role="list">
+	<nav class="site-nav mono" aria-label="Main">
+		<ul>
 			{nav.map((link) => (
 				<li>
 					<a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
@@ -43,24 +34,61 @@ const isActive = (href: string) => current === href || current.startsWith(`${hre
 		<a href={bookMe.href} class="btn btn--pink">
 			{bookMe.label} →
 		</a>
+	</nav>
+
+	<button
+		type="button"
+		class="menu-toggle btn btn--pink"
+		commandfor="site-menu"
+		command="show-modal"
+	>
+		Menu
+	</button>
+
+	<!-- Mobile: a modal dialog, so the page underneath is inert while the menu covers it. -->
+	<dialog id="site-menu" class="site-menu mono" aria-label="Menu">
 		<button
 			type="button"
 			class="menu-close btn btn--ink"
-			popovertarget="site-menu"
-			popovertargetaction="hide"
+			commandfor="site-menu"
+			command="close"
+			autofocus
 		>
 			Close
 		</button>
-	</nav>
+		<nav aria-label="Main">
+			<ul>
+				{nav.map((link) => (
+					<li>
+						<a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+							{link.label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+		<a href={bookMe.href} class="btn btn--ink site-menu__book">
+			{bookMe.label} →
+		</a>
+	</dialog>
 </header>
 
 <script>
-	// Same-page links (like "Book me" → /events#kit) don't dismiss a popover, so close the
-	// mobile menu whenever one of its links is followed.
-	const menu = document.getElementById("site-menu");
+	// Invoker commands (commandfor/command) are Baseline 2025; older browsers get the polyfill.
+	if (!("commandForElement" in HTMLButtonElement.prototype)) {
+		import("invokers-polyfill");
+	}
+
+	// Same-page links (like "Book me" → /events#kit) don't unload the page, so close the
+	// menu whenever one of its links is followed.
+	const menu = document.querySelector<HTMLDialogElement>("#site-menu");
 	menu?.addEventListener("click", (event) => {
-		if (!(event.target instanceof Element) || !event.target.closest("a")) return;
-		if (menu.matches(":popover-open")) menu.hidePopover();
+		if (event.target instanceof Element && event.target.closest("a")) menu.close();
+	});
+
+	// The menu only exists on small screens; if the window grows, the inline nav takes over.
+	matchMedia("(width > 56.25em)").addEventListener("change", (event) => {
+		if (event.matches) menu?.close();
 	});
 </script>
 
@@ -115,28 +143,12 @@ const isActive = (href: string) => current === href || current.startsWith(`${hre
 		box-shadow: inset 0 -4px 0 var(--pink);
 	}
 
-	.menu-toggle,
-	.menu-close {
+	.menu-toggle {
 		display: none;
 	}
 
-	/* Desktop: the popover nav is just an inline nav. */
-	@media (min-width: 901px) {
-		.site-nav[popover] {
-			position: static;
-			inset: auto;
-			display: flex;
-			margin: 0;
-			padding: 0;
-			border: 0;
-			background: none;
-			color: inherit;
-			overflow: visible;
-		}
-	}
-
 	/* Mobile: "Menu" opens a full-screen pink sheet. */
-	@media (max-width: 900px) {
+	@media (max-width: 56.25em) {
 		.site-header {
 			padding-block: 12px;
 		}
@@ -150,66 +162,76 @@ const isActive = (href: string) => current === href || current.startsWith(`${hre
 			height: 34px;
 		}
 
+		.site-nav {
+			display: none;
+		}
+
 		.menu-toggle {
 			display: inline-flex;
 			min-width: 52px;
 			padding: 0 14px;
 			font-size: 0.6875rem;
 		}
+	}
 
-		.site-nav[popover] {
-			position: fixed;
-			inset: 0;
-			width: 100%;
-			height: 100%;
-			max-width: none;
-			max-height: none;
-			margin: 0;
-			padding: 88px var(--gutter) 32px;
-			border: 0;
-			background: var(--pink);
-			color: var(--ink);
-			flex-direction: column;
-			align-items: stretch;
-			gap: 24px;
-		}
+	.site-menu {
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 88px var(--gutter) 32px;
+		border: 0;
+		background: var(--pink);
+		color: var(--ink);
+		font-size: var(--step-nav);
+	}
 
-		.site-nav[popover]:not(:popover-open) {
-			display: none;
-		}
+	.site-menu[open] {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
 
-		.site-nav ul {
-			flex-direction: column;
-			gap: 0;
-		}
+	/* The menu covers the whole screen, so the backdrop never shows. */
+	.site-menu::backdrop {
+		background: var(--pink);
+	}
 
-		.site-nav ul a {
-			display: block;
-			padding-block: 14px;
-			border-bottom: 2px solid var(--ink);
-			font-family: var(--font-display);
-			font-weight: 900;
-			font-size: 3.5rem;
-			line-height: 0.9;
-		}
+	.site-menu ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 
-		.site-nav ul a:hover,
-		.site-nav ul a[aria-current="page"] {
-			box-shadow: none;
-			color: var(--paper);
-		}
+	.site-menu ul a {
+		display: block;
+		padding-block: 14px;
+		border-bottom: 2px solid var(--ink);
+		font-family: var(--font-display);
+		font-weight: 900;
+		font-size: 3.5rem;
+		line-height: 0.9;
+		text-decoration: none;
+	}
 
-		.site-nav .btn--pink {
-			background: var(--ink);
-			color: var(--paper);
-			min-height: 60px;
-		}
+	.site-menu ul a:hover,
+	.site-menu ul a[aria-current="page"] {
+		color: var(--paper);
+	}
 
-		.menu-close {
-			display: inline-flex;
-			position: absolute;
-			top: 12px;
-			right: var(--gutter);
-		}
+	.site-menu__book {
+		min-height: 60px;
+	}
+
+	/* .btn--ink turns pink on hover, which would vanish into the sheet. */
+	.site-menu__book:hover {
+		background: var(--paper);
+	}
+
+	.menu-close {
+		position: absolute;
+		top: 12px;
+		right: var(--gutter);
 	}
 </style>

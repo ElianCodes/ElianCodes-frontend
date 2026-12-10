@@ -3,9 +3,15 @@ import BaseHead, { type Props as HeadProps } from "../components/layout/BaseHead
 import SiteFooter from "../components/layout/SiteFooter.astro";
 import SiteHeader from "../components/layout/SiteHeader.astro";
 import Ticker from "../components/layout/Ticker.astro";
+import { scriptHash } from "../lib/csp";
+import tickerScript from "../scripts/inline/ticker.js?raw";
 import "../styles/global.css";
 
 export type Props = HeadProps;
+
+// The ticker's inline script renders in <body>, after the CSP <meta> is written, so its hash
+// is registered here, before anything renders.
+Astro.csp?.insertScriptHash(scriptHash(tickerScript));
 ---
 
 <!doctype html>

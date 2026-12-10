@@ -66,11 +66,11 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Talk request:
 
 	<div class="wrap body">
 		{replays.length > 0 && (
-			<section aria-labelledby="watch-title" class="block">
+			<section class="block">
 				<h2 id="watch-title" class="display section-title">
 					Watch it
 				</h2>
-				<ul class="watch" role="list">
+				<ul class="watch">
 					{replays.map((stop) => (
 						<li>
 							<a href={stop.data.replay} class="watch__link">
@@ -89,11 +89,11 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Talk request:
 		)}
 
 		{talk.stops.length > 0 && (
-			<section aria-labelledby="where-title" class="block">
+			<section class="block">
 				<h2 id="where-title" class="display section-title">
 					Where I gave it
 				</h2>
-				<ol class="stops" role="list">
+				<ol class="stops">
 					{talk.stops.map((stop) => (
 						<li class="stop">
 							<span class="mono stop__date">{monthYearLabel(stop)}</span>
@@ -113,7 +113,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Talk request:
 			</section>
 		)}
 
-		<section class="cta plane-pink" aria-labelledby="cta-title">
+		<section class="cta plane-pink">
 			<h2 id="cta-title" class="display cta__title">
 				{talk.bookable ? "Want this on your stage?" : "Want something like this?"}
 			</h2>
@@ -133,11 +133,11 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Talk request:
 		</section>
 
 		{others.length > 0 && (
-			<section aria-labelledby="more-title" class="block">
+			<section class="block">
 				<h2 id="more-title" class="display section-title">
 					More talks
 				</h2>
-				<ul class="more" role="list">
+				<ul class="more">
 					{others.map((other) => (
 						<li>
 							<a href={talkUrl(other)} class="display more__link">
@@ -169,7 +169,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Talk request:
 
 	.hero__title {
 		max-width: 16ch;
-		font-size: clamp(3.25rem, 8vw, 7.5rem);
+		font-size: clamp(3.25rem, 1.625rem + 6.267vw, 7.5rem);
 		line-height: 0.85;
 		overflow-wrap: anywhere;
 	}
@@ -205,7 +205,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Talk request:
 	}
 
 	.section-title {
-		font-size: clamp(2.75rem, 6vw, 4.5rem);
+		font-size: clamp(2.75rem, 1.375rem + 4.167vw, 4.5rem);
 		line-height: 0.85;
 	}
 
@@ -295,7 +295,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Talk request:
 	}
 
 	.cta__title {
-		font-size: clamp(2.5rem, 5vw, 4rem);
+		font-size: clamp(2.5rem, 1.25rem + 3.438vw, 4rem);
 		line-height: 0.9;
 	}
 
@@ -318,7 +318,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Talk request:
 	}
 
 	.more__link {
-		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+		font-size: clamp(1.75rem, 0.875rem + 2.275vw, 2.5rem);
 		line-height: 1;
 		text-decoration: none;
 	}
@@ -327,7 +327,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Talk request:
 		color: var(--blue);
 	}
 
-	@media (max-width: 720px) {
+	@media (max-width: 45em) {
 		.stop {
 			grid-template-columns: 1fr;
 			gap: 6px;

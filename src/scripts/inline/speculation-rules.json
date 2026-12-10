@@ -1,0 +1,14 @@
+{
+	"prefetch": [
+		{
+			"where": {
+				"and": [
+					{ "href_matches": "/*" },
+					{ "not": { "href_matches": "/*.:ext" } },
+					{ "not": { "selector_matches": "[download], [rel~=nofollow]" } }
+				]
+			},
+			"eagerness": "moderate"
+		}
+	]
+}

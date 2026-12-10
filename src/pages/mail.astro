@@ -12,15 +12,16 @@ const mailto = `mailto:${site.email}`;
 			<span class="mono">&gt; open mailto:</span>
 			<h1 class="display mail__title">Say hi</h1>
 			<p>Opening your email client… If nothing happens, use the button.</p>
-			<a href={mailto} class="btn btn--ink btn--lg">
+			<a href={mailto} class="btn btn--ink btn--lg" data-mailto>
 				{site.email} →
 			</a>
 		</div>
 	</section>
 </BaseLayout>
 
-<script is:inline define:vars={{ mailto }}>
-	window.location.href = mailto;
+<script>
+	const link = document.querySelector<HTMLAnchorElement>("[data-mailto]");
+	if (link) window.location.href = link.href;
 </script>
 
 <style>
@@ -33,7 +34,7 @@ const mailto = `mailto:${site.email}`;
 	}
 
 	.mail__title {
-		font-size: clamp(5rem, 14vw, 12rem);
+		font-size: clamp(5rem, 2.5rem + 11.083vw, 12rem);
 		line-height: 0.8;
 	}
 

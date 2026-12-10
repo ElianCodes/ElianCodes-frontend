@@ -1,24 +1,22 @@
 /**
  * WebMCP: lets an AI agent in the visitor's browser use the site through tools instead of
- * scraping it. Does nothing in browsers without `navigator.modelContext`.
+ * scraping it. Does nothing in browsers without `document.modelContext`.
  * Data comes from /site.json (built at build time), fetched only when a tool runs.
  */
 
-interface ToolResult {
-	content: { type: "text"; text: string }[];
-}
+/** Any JSON-serializable value; failures come back as `{ error }` so the agent can read them. */
+type ToolResult = unknown;
 
 interface Tool {
 	name: string;
 	description: string;
 	inputSchema: object;
-	annotations?: { readOnlyHint?: boolean };
 	execute: (input: Record<string, unknown>) => Promise<ToolResult>;
+	annotations?: { readOnlyHint?: boolean };
 }
 
 interface ModelContext {
-	registerTool?: (tool: Tool) => unknown;
-	provideContext?: (context: { tools: Tool[] }) => unknown;
+	registerTool: (tool: Tool) => unknown;
 }
 
 interface SiteIndex {
@@ -45,33 +43,56 @@ interface SiteIndex {
 }
 
 let index: Promise<SiteIndex> | undefined;
-const getIndex = () => (index ??= fetch("/site.json").then((r) => r.json() as Promise<SiteIndex>));
+const getIndex = () =>
+	(index ??= fetch("/site.json")
+		.then((r) => {
+			if (!r.ok) throw new Error(`/site.json answered ${r.status}`);
+			return r.json() as Promise<SiteIndex>;
+		})
+		.catch((error: unknown) => {
+			// Don't cache a failure: the next tool call tries again.
+			index = undefined;
+			throw error;
+		}));
 /** Tool inputs come from an agent: take strings and numbers, ignore anything else. */
 const text = (value: unknown) =>
 	typeof value === "string" || typeof value === "number" ? String(value).trim() : "";
 
-const json = (value: unknown): ToolResult => ({
-	content: [{ type: "text", text: JSON.stringify(value, null, 2) }],
-});
+/** A thrown error reaches the agent only as a generic failure, so return the message instead. */
+const withIndex =
+	(run: (input: Record<string, unknown>, index: SiteIndex) => ToolResult) =>
+	async (input: Record<string, unknown>) => {
+		try {
+			return run(input, await getIndex());
+		} catch (error) {
+			return { error: `Couldn't load the site index: ${String(error)}` };
+		}
+	};
 
 const tools: Tool[] = [
 	{
 		name: "search_articles",
 		description:
-			"Search Elian's articles by keyword (title, description and tags). Returns the newest matches with URLs; each has a plain markdown version.",
+			"Search Elian's articles by keyword (title, description and tags). Returns the best matches with URLs; each has a plain markdown version.",
 		inputSchema: {
 			type: "object",
 			properties: {
 				query: { type: "string", description: "Keywords, e.g. 'astro content collections'." },
-				limit: { type: "number", description: "Max results (default 5, max 20)." },
+				limit: {
+					type: "integer",
+					minimum: 1,
+					maximum: 20,
+					default: 5,
+					description: "How many articles to return.",
+				},
 			},
 			required: ["query"],
 		},
-		annotations: { readOnlyHint: true },
-		async execute({ query, limit }) {
+		execute: withIndex(({ query, limit }, { articles }) => {
 			const words = text(query).toLowerCase().split(/\s+/).filter(Boolean);
-			const max = Math.min(Math.max(Number(limit) || 5, 1), 20);
-			const { articles } = await getIndex();
+			if (words.length === 0) return { error: "Pass at least one keyword in `query`." };
+			// The browser doesn't apply schema defaults or limits, so do it here.
+			const max = Math.min(Math.max(Math.trunc(Number(limit)) || 5, 1), 20);
 			// Rank by how many query words match (title hits count double); newest first on ties.
 			const matches = articles
 				.map((article) => {
@@ -86,8 +107,9 @@ const tools: Tool[] = [
 				.filter(({ score }) => score > 0)
 				.sort((a, b) => b.score - a.score)
 				.map(({ article }) => article);
-			return json({ total: matches.length, results: matches.slice(0, max) });
-		},
+			return { total: matches.length, results: matches.slice(0, max) };
+		}),
+		annotations: { readOnlyHint: true },
 	},
 	{
 		name: "list_talks",
@@ -96,18 +118,19 @@ const tools: Tool[] = [
 		inputSchema: {
 			type: "object",
 			properties: {
-				bookableOnly: { type: "boolean", description: "Only talks organizers can book now." },
+				bookableOnly: {
+					type: "boolean",
+					default: false,
+					description: "Only talks organizers can book now.",
+				},
 			},
 		},
+		execute: withIndex(({ bookableOnly }, { talks, stats, nextStage }) => ({
+			stats,
+			nextStage,
+			talks: bookableOnly === true ? talks.filter((t) => t.bookable) : talks,
+		})),
 		annotations: { readOnlyHint: true },
-		async execute({ bookableOnly }) {
-			const { talks, stats, nextStage } = await getIndex();
-			return json({
-				stats,
-				nextStage,
-				talks: bookableOnly ? talks.filter((t) => t.bookable) : talks,
-			});
-		},
 	},
 	{
 		name: "draft_speaker_invite",
@@ -125,9 +148,7 @@ const tools: Tool[] = [
 			},
 			required: ["event"],
 		},
-		annotations: { readOnlyHint: true },
-		async execute(input) {
-			const { contact } = await getIndex();
+		execute: withIndex((input, { contact }) => {
 			const field = (key: string) => text(input[key]) || undefined;
 			const event = field("event") ?? "our event";
 			const subject = `Speaking invite: ${event}`;
@@ -144,14 +165,15 @@ const tools: Tool[] = [
 			].filter((line): line is string => line !== undefined);
 			const body = lines.join("\n");
 			const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-			return json({ to: contact.email, subject, body, mailto, speakerKit: contact.bookingPage });
-		},
+			return { to: contact.email, subject, body, mailto, speakerKit: contact.bookingPage };
+		}),
+		annotations: { readOnlyHint: true },
 	},
 ];
 
-const modelContext = (navigator as Navigator & { modelContext?: ModelContext }).modelContext;
-if (modelContext?.registerTool) {
+const modelContext = (document as Document & { modelContext?: ModelContext }).modelContext;
+// Every page is a full document load, so the tools live exactly as long as the page; no
+// AbortSignal is needed to unregister them.
+if (modelContext) {
 	for (const tool of tools) modelContext.registerTool(tool);
-} else if (modelContext?.provideContext) {
-	modelContext.provideContext({ tools });
 }

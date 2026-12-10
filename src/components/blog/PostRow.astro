@@ -109,14 +109,19 @@ const { post, size = "md", as: Heading = "h3", ...rest } = Astro.props;
 		justify-self: end;
 		font-size: 1.75rem;
 		color: var(--pink);
-		transition: transform 0.2s ease;
 	}
 
-	.post-row:hover .post-row__arrow {
-		transform: translate(3px, -3px);
+	@media (prefers-reduced-motion: no-preference) {
+		.post-row__arrow {
+			transition: transform 0.2s ease;
+		}
+
+		.post-row:hover .post-row__arrow {
+			transform: translate(3px, -3px);
+		}
 	}
 
-	@media (max-width: 900px) {
+	@media (max-width: 56.25em) {
 		.post-row,
 		.post-row--lg {
 			grid-template-columns: 1fr;

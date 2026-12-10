@@ -3,6 +3,11 @@
   Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/plain", </blog.xml>; rel="alternate"; type="application/rss+xml"
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  # The rest of the CSP is a <meta> tag Astro writes into each page (astro.config.ts);
+  # frame-ancestors only works as a header.
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
 /.well-known/api-catalog
   Content-Type: application/linkset+json; charset=utf-8

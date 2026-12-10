@@ -19,7 +19,8 @@
 		"@astrojs/markdown-satteri": "0.4.10",
 		"@astrojs/rss": "^4.0.19",
 		"@astrojs/sitemap": "^3.7.5",
-		"astro": "^7.4.12"
+		"astro": "^7.4.12",
+		"invokers-polyfill": "^1.0.5"
 	},
 	"devDependencies": {
 		"@astrojs/check": "latest",

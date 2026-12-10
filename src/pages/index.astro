@@ -130,6 +130,7 @@ const timeline = [
 				src={rockstar}
 				alt="Elian striking a rockstar pose on the React Brussels stage"
 				loading="eager"
+				fetchpriority="high"
 				sizes="(max-width: 900px) 100vw, 600px"
 				position="center 30%"
 			/>
@@ -158,7 +159,7 @@ const timeline = [
 	</section>
 
 	<!-- Stats strip -->
-	<section class="strip plane-ink" aria-label="At a glance">
+	<section class="strip plane-ink">
 		<div class="strip__next">
 			{next ? (
 				<Fragment>
@@ -209,11 +210,11 @@ const timeline = [
 	</section>
 
 	<!-- Lineup -->
-	<section class="wrap lineup" aria-labelledby="lineup-title">
+	<section class="wrap lineup">
 		<h2 id="lineup-title" class="mono section-label">
 			What's keeping me busy · the lineup
 		</h2>
-		<ol class="lineup__list" role="list">
+		<ol class="lineup__list">
 			{lineup.map((item, i) => (
 				<li class:list={["lineup__row", `lineup__row--${i + 1}`]}>
 					<span class="mono lineup__num">0{i + 1}</span>
@@ -240,7 +241,7 @@ const timeline = [
 	</section>
 
 	<!-- The tour so far -->
-	<section class="so-far plane-blue" aria-labelledby="sofar-title">
+	<section class="so-far plane-blue">
 		<div class="wrap so-far__inner">
 			<div class="so-far__head">
 				<div>
@@ -254,7 +255,7 @@ const timeline = [
 					York. Every one of them is in the log.
 				</p>
 			</div>
-			<ol class="so-far__years" role="list">
+			<ol class="so-far__years">
 				{tourYears.map(({ year, stops, places }) => (
 					<li class="so-far__year">
 						<div class="so-far__year-head">
@@ -263,7 +264,7 @@ const timeline = [
 								{stops.length} {stops.length === 1 ? "show" : "shows"}
 							</span>
 						</div>
-						<ul role="list">
+						<ul>
 							{places.map((place) => (
 								<li class="display so-far__place">{place}</li>
 							))}
@@ -283,7 +284,7 @@ const timeline = [
 	</section>
 
 	<!-- Headline act -->
-	<section class="headline plane-pink" aria-labelledby="headline-title">
+	<section class="headline plane-pink">
 		<div class="headline__copy">
 			<div class="headline__tags">
 				<span class="tag headline__tag-ink">Headline act</span>
@@ -317,7 +318,7 @@ const timeline = [
 	</section>
 
 	<!-- Caught on stage -->
-	<section class="wrap caught" aria-labelledby="caught-title">
+	<section class="wrap caught">
 		<div class="section-head">
 			<h2 id="caught-title" class="display section-title">
 				Caught
@@ -356,7 +357,7 @@ const timeline = [
 	</section>
 
 	<!-- How I got here -->
-	<section class="wrap story" aria-labelledby="story-title">
+	<section class="wrap story">
 		<div class="section-head">
 			<h2 id="story-title" class="display section-title">
 				How I<br />
@@ -366,7 +367,7 @@ const timeline = [
 				From a photo page in 2018 to stages on {continentWords} continents.
 			</p>
 		</div>
-		<ol class="story__list" role="list">
+		<ol class="story__list">
 			{timeline.map((step) => (
 				<li class="story__row">
 					<span class:list={["display story__year", { "story__year--now": step.year === "Now" }]}>
@@ -380,7 +381,7 @@ const timeline = [
 	</section>
 
 	<!-- Latest articles -->
-	<section class="wrap latest" aria-labelledby="latest-title">
+	<section class="wrap latest">
 		<div class="section-head">
 			<h2 id="latest-title" class="display section-title">
 				Latest &amp;
@@ -391,7 +392,7 @@ const timeline = [
 				All {posts.length} articles →
 			</a>
 		</div>
-		<ul class="post-list" role="list">
+		<ul class="post-list">
 			{posts.slice(0, 3).map((post) => (
 				<PostRow post={post} size="lg" />
 			))}
@@ -399,7 +400,7 @@ const timeline = [
 	</section>
 
 	<!-- Closing CTA -->
-	<section class="closing plane-ink" aria-labelledby="closing-title">
+	<section class="closing plane-ink">
 		<div class="wrap closing__inner">
 			<div class="closing__copy">
 				<h2 id="closing-title" class="display closing__title">
@@ -463,7 +464,7 @@ const timeline = [
 	}
 
 	.section-title {
-		font-size: clamp(4rem, 8.4vw, 7.5rem);
+		font-size: clamp(4rem, 2rem + 6.16vw, 7.5rem);
 		line-height: 0.82;
 	}
 
@@ -508,14 +509,14 @@ const timeline = [
 	}
 
 	.hero__title {
-		font-size: clamp(4.5rem, 11.4vw, 10.25rem);
+		font-size: clamp(4.5rem, 2.25rem + 8.898vw, 10.25rem);
 		line-height: 0.8;
 	}
 
 	.hero__lede {
 		margin: 0;
 		max-width: 600px;
-		font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+		font-size: clamp(1.375rem, 0.688rem + 1.33vw, 1.875rem);
 		line-height: 1.25;
 		font-weight: 500;
 	}
@@ -607,7 +608,12 @@ const timeline = [
 		margin-left: 3px;
 		vertical-align: -3px;
 		background: var(--pink);
-		animation: blink 1s steps(1) infinite;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.chat__cursor {
+			animation: blink 1s steps(1) infinite;
+		}
 	}
 
 	@keyframes blink {
@@ -653,7 +659,7 @@ const timeline = [
 	}
 
 	.strip__event {
-		font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+		font-size: clamp(1.75rem, 0.875rem + 1.82vw, 2.5rem);
 		line-height: 0.95;
 	}
 
@@ -714,7 +720,7 @@ const timeline = [
 	}
 
 	.stages-banner__title {
-		font-size: clamp(3rem, 6.7vw, 6rem);
+		font-size: clamp(3rem, 1.5rem + 5.025vw, 6rem);
 		line-height: 0.84;
 	}
 
@@ -759,20 +765,20 @@ const timeline = [
 	}
 
 	.lineup__row--1 .lineup__name {
-		font-size: clamp(3.5rem, 8.9vw, 8rem);
+		font-size: clamp(3.5rem, 1.75rem + 6.953vw, 8rem);
 	}
 
 	.lineup__row--2 .lineup__name {
-		font-size: clamp(2.75rem, 5.8vw, 5.25rem);
+		font-size: clamp(2.75rem, 1.375rem + 4.281vw, 5.25rem);
 		color: var(--blue);
 	}
 
 	.lineup__row--3 .lineup__name {
-		font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+		font-size: clamp(2.25rem, 1.125rem + 2.94vw, 3.75rem);
 	}
 
 	.lineup__row--4 .lineup__name {
-		font-size: clamp(1.75rem, 3vw, 2.75rem);
+		font-size: clamp(1.75rem, 0.875rem + 2.045vw, 2.75rem);
 		line-height: 0.9;
 	}
 
@@ -811,7 +817,7 @@ const timeline = [
 	}
 
 	.so-far__title {
-		font-size: clamp(4.5rem, 9.7vw, 8.75rem);
+		font-size: clamp(4.5rem, 2.25rem + 7.206vw, 8.75rem);
 		line-height: 0.8;
 	}
 
@@ -916,7 +922,7 @@ const timeline = [
 	}
 
 	.headline__title {
-		font-size: clamp(5rem, 11.7vw, 10.5rem);
+		font-size: clamp(5rem, 2.5rem + 8.914vw, 10.5rem);
 		line-height: 0.8;
 	}
 
@@ -1102,7 +1108,7 @@ const timeline = [
 	}
 
 	.closing__title {
-		font-size: clamp(3.5rem, 10vw, 9rem);
+		font-size: clamp(3.5rem, 1.75rem + 8.056vw, 9rem);
 		line-height: 0.8;
 	}
 
@@ -1150,7 +1156,7 @@ const timeline = [
 	}
 
 	/* ---- Responsive ---- */
-	@media (max-width: 1100px) {
+	@media (max-width: 68.75em) {
 		.strip {
 			grid-template-columns: repeat(3, 1fr);
 		}
@@ -1183,7 +1189,7 @@ const timeline = [
 		}
 	}
 
-	@media (max-width: 900px) {
+	@media (max-width: 56.25em) {
 		.hero {
 			grid-template-columns: 1fr;
 			min-height: 0;

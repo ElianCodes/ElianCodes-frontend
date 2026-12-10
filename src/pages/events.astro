@@ -99,7 +99,7 @@ const kindLabel: Record<string, string> = {
 	</section>
 
 	{next && (
-		<section class="next plane-ink" aria-labelledby="next-title">
+		<section class="next plane-ink">
 			<div class="next__copy">
 				<span class="mono next__label">● Up next</span>
 				<h2 id="next-title" class="display next__title">
@@ -121,38 +121,40 @@ const kindLabel: Record<string, string> = {
 		</section>
 	)}
 
-	<section class="wrap log" aria-labelledby="log-title">
+	<section class="wrap log">
 		<h2 id="log-title" class="visually-hidden">
 			All stages
 		</h2>
 		<div class="log__bar">
-			<div class="filters" role="group" aria-label="Filter the tour log" data-filters hidden>
-				<button type="button" class="filter" aria-pressed="true" data-filter="all">
-					All
-				</button>
-				<button type="button" class="filter" aria-pressed="false" data-filter="talk">
-					Talks
-				</button>
-				<button type="button" class="filter" aria-pressed="false" data-filter="keynote">
-					Keynotes
-				</button>
-				<button type="button" class="filter" aria-pressed="false" data-filter="panel">
-					Panels
-				</button>
-				<button type="button" class="filter" aria-pressed="false" data-filter="workshop">
-					Workshops
-				</button>
-				<button type="button" class="filter" aria-pressed="false" data-filter="replay">
-					With replay
-				</button>
-			</div>
+			<search data-filters hidden>
+				<div class="filters" role="group" aria-label="Filter the tour log">
+					<button type="button" class="filter" aria-pressed="true" data-filter="all">
+						All
+					</button>
+					<button type="button" class="filter" aria-pressed="false" data-filter="talk">
+						Talks
+					</button>
+					<button type="button" class="filter" aria-pressed="false" data-filter="keynote">
+						Keynotes
+					</button>
+					<button type="button" class="filter" aria-pressed="false" data-filter="panel">
+						Panels
+					</button>
+					<button type="button" class="filter" aria-pressed="false" data-filter="workshop">
+						Workshops
+					</button>
+					<button type="button" class="filter" aria-pressed="false" data-filter="replay">
+						With replay
+					</button>
+				</div>
+			</search>
 			<span class="mono log__source">
 				Sources: elian.codes/events + <a href={sessionize}>sessionize.com/eliancodes</a>
 			</span>
 		</div>
 
 		{years.map(({ year, stops, countries }) => (
-			<section class="year" data-year aria-labelledby={`tour-${year}`}>
+			<section class="year" data-year>
 				<div class="year__label">
 					<h3 id={`tour-${year}`} class="display year__heading">
 						{year}
@@ -162,7 +164,7 @@ const kindLabel: Record<string, string> = {
 						{countries === 1 ? "country" : "countries"}
 					</span>
 				</div>
-				<ol class="rows" role="list">
+				<ol class="rows">
 					{stops.map((stop) => (
 						<li
 							class="row"
@@ -210,7 +212,7 @@ const kindLabel: Record<string, string> = {
 		<p class="mono log__note">Online events count as shows, not countries.</p>
 	</section>
 
-	<section class="air plane-ink" aria-labelledby="air-title">
+	<section class="air plane-ink">
 		<div class="wrap air__inner">
 			<div class="air__head">
 				<span class="mono prompt">&gt; on air</span>
@@ -218,7 +220,7 @@ const kindLabel: Record<string, string> = {
 					Streams &amp; podcasts
 				</h2>
 			</div>
-			<ul class="air__list" role="list">
+			<ul class="air__list">
 				{broadcasts.map((show) => (
 					<li class="air__row">
 						<span class="mono">{monthYearLabel(show)}</span>
@@ -236,7 +238,7 @@ const kindLabel: Record<string, string> = {
 		</div>
 	</section>
 
-	<section id="stages" class="build plane-blue" aria-labelledby="build-title">
+	<section id="stages" class="build plane-blue">
 		<div class="wrap build__inner">
 			<div class="build__head">
 				<h2 id="build-title" class="display build__title">
@@ -244,7 +246,7 @@ const kindLabel: Record<string, string> = {
 				</h2>
 				<p>Other speakers tour through these. I co-organize them.</p>
 			</div>
-			<ul class="build__grid" role="list">
+			<ul class="build__grid">
 				{organizedStages.map((stage, i) => {
 					const Tag = stage.href ? "a" : "div";
 					return (
@@ -260,7 +262,7 @@ const kindLabel: Record<string, string> = {
 		</div>
 	</section>
 
-	<section id="kit" class="wrap kit" aria-labelledby="kit-title">
+	<section id="kit" class="wrap kit">
 		<div class="kit__intro">
 			<h2 id="kit-title" class="display kit__title">
 				Speaker
@@ -316,7 +318,7 @@ const kindLabel: Record<string, string> = {
 
 			<div class="kit__cell kit__talks">
 				<h3 class="mono kit__label">Talks you can book</h3>
-				<ul role="list">
+				<ul>
 					{talks.map((talk) => (
 						<li class="kit__talk">
 							<span>
@@ -408,7 +410,7 @@ const kindLabel: Record<string, string> = {
 	}
 
 	.hero__title {
-		font-size: clamp(4.5rem, 12.8vw, 11.5rem);
+		font-size: clamp(4.5rem, 2.25rem + 10.296vw, 11.5rem);
 		line-height: 0.8;
 	}
 
@@ -450,7 +452,7 @@ const kindLabel: Record<string, string> = {
 	}
 
 	.next__title {
-		font-size: clamp(2.5rem, 4.5vw, 4rem);
+		font-size: clamp(2.5rem, 1.25rem + 3.094vw, 4rem);
 		line-height: 0.9;
 	}
 
@@ -494,10 +496,6 @@ const kindLabel: Record<string, string> = {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px;
-	}
-
-	.filters[hidden] {
-		display: none;
 	}
 
 	.filter {
@@ -678,7 +676,7 @@ const kindLabel: Record<string, string> = {
 	}
 
 	.air__title {
-		font-size: clamp(3.5rem, 6.7vw, 6rem);
+		font-size: clamp(3.5rem, 1.75rem + 4.746vw, 6rem);
 		line-height: 0.82;
 	}
 
@@ -729,7 +727,7 @@ const kindLabel: Record<string, string> = {
 	}
 
 	.build__title {
-		font-size: clamp(3.5rem, 7.8vw, 7rem);
+		font-size: clamp(3.5rem, 1.75rem + 5.85vw, 7rem);
 		line-height: 0.82;
 	}
 
@@ -791,7 +789,7 @@ const kindLabel: Record<string, string> = {
 	}
 
 	.kit__title {
-		font-size: clamp(4rem, 7.8vw, 7rem);
+		font-size: clamp(4rem, 2rem + 5.571vw, 7rem);
 		line-height: 0.82;
 	}
 
@@ -923,7 +921,7 @@ const kindLabel: Record<string, string> = {
 		height: 96px;
 	}
 
-	@media (max-width: 1100px) {
+	@media (max-width: 68.75em) {
 		.row {
 			grid-template-columns: 56px 1fr 1fr;
 			grid-template-areas:
@@ -954,7 +952,7 @@ const kindLabel: Record<string, string> = {
 		}
 	}
 
-	@media (max-width: 900px) {
+	@media (max-width: 56.25em) {
 		.hero__inner,
 		.next,
 		.air__inner,
