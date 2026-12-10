@@ -1,6 +1,6 @@
 {
 	"name": "eliancodes-frontend",
-	"version": "0.9.132",
+	"version": "0.9.133",
 	"private": true,
 	"type": "module",
 	"scripts": {
