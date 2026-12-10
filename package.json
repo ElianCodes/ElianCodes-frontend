@@ -36,7 +36,7 @@
 		"topojson-client": "^3.1.0",
 		"typescript": "^6.0.3",
 		"vite-plus": "^1.6.0",
-		"void": "1.13.0",
+		"void": "1.14.0",
 		"world-atlas": "^2.0.2"
 	},
 	"engines": {
