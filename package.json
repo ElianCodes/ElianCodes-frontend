@@ -18,8 +18,8 @@
 	"dependencies": {
 		"@astrojs/markdown-satteri": "0.5.0",
 		"@astrojs/rss": "^4.0.19",
-		"@astrojs/sitemap": "^3.7.5",
-		"astro": "^7.4.12",
+		"@astrojs/sitemap": "^3.7.8",
+		"astro": "^7.5.1",
 		"invokers-polyfill": "^1.0.5"
 	},
 	"devDependencies": {
@@ -35,7 +35,7 @@
 		"takumi-js": "2.23.2",
 		"topojson-client": "^3.1.0",
 		"typescript": "^6.0.3",
-		"vite-plus": "^1.6.0",
+		"vite-plus": "^1.10.0",
 		"void": "1.15.0",
 		"world-atlas": "^2.0.2"
 	},

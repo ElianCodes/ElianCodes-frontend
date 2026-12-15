@@ -11,7 +11,7 @@ export const renderWithTakumi: ImageRenderer<never, Uint8Array> = async (
 			width,
 			height,
 			fonts,
-			emoji: "from-font",
+			emoji: false,
 			images: { allowUrl: (url) => url.startsWith("data:") },
 		}),
 	);
