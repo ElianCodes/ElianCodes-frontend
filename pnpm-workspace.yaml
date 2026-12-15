@@ -4,3 +4,7 @@ shamefullyHoist: true
 allowBuilds:
   esbuild: true
   workerd: true
+
+permissions:
+  void:
+    skills: true
