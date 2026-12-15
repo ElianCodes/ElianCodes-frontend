@@ -192,10 +192,10 @@ importers:
         specifier: ^4.0.19
         version: 4.0.20
       '@astrojs/sitemap':
-        specifier: ^3.7.5
+        specifier: ^3.7.8
         version: 3.7.8
       astro:
-        specifier: ^7.4.12
+        specifier: ^7.5.1
         version: 7.5.1(@types/node@26.6.6)(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
       invokers-polyfill:
         specifier: ^1.0.5
@@ -238,7 +238,7 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
       vite-plus:
-        specifier: ^1.6.0
+        specifier: ^1.10.0
         version: 1.10.0(@astrojs/compiler-rs@0.6.0)(@types/node@26.6.6)(@vitest/ui@5.1.2)(@volar/typescript@2.4.31(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
       void:
         specifier: 1.15.0
