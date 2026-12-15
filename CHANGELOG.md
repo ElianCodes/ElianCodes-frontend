@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.9.134](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.133...v0.9.134) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([#606](https://github.com/ElianCodes/ElianCodes-frontend/issues/606)) ([4daa292](https://github.com/ElianCodes/ElianCodes-frontend/commit/4daa292ef84617068236a7fd26b5ace177cce276))
+
 ### [0.9.133](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.132...v0.9.133) (2026-12-10)
 
 ### [0.9.132](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.131...v0.9.132) (2026-12-10)
