@@ -13,8 +13,6 @@ export default defineConfig({
 	},
 	fmt: {
 		useTabs: true,
-		// Formats .astro files via prettier-plugin-astro (needs @astrojs/compiler-rs installed).
-		astro: true,
 		ignorePatterns: [
 			"dist/**",
 			".astro/**",

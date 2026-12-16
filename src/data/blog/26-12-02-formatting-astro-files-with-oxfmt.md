@@ -1,7 +1,8 @@
 ---
 title: "Formatting .astro files with Oxfmt in Vite+"
-description: "Oxfmt can now format .astro files. It takes one line of config and one extra dependency that's easy to miss. Here's how I set it up on my website."
+description: "Vite+ 1.11.0 formats .astro files out of the box. Here's what changed and how I set it up before native support."
 pubDate: "2026-12-02T12:00:00+01:00"
+updatedDate: "2026-12-16T12:00:00+01:00"
 author: Elian Van Cutsem
 tags:
   - Astro
@@ -9,6 +10,8 @@ tags:
   - Web Development
 draft: false
 ---
+
+> **Update, December 16:** [Vite+ 1.11.0](https://github.com/voidzero-dev/vite-plus/releases/tag/v1.11.0) bundles [Oxfmt 0.83.0](https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.83.0), which formats standalone `.astro` files out of the box. You no longer need `astro: true` or `@astrojs/compiler-rs` for those files. The setup below still applies to Vite+ 1.10.0 and to [Astro code blocks in MDX](https://oxc.rs/docs/guide/usage/formatter/language-support). One catch: `astro: false` no longer skips `.astro` files, so list them in `fmt.ignorePatterns` if you want to leave them alone.
 
 Last week I wrote about [rebuilding my website with Astro, Vite+ and Void](/blog/26-11-25-rewriting-my-website-astro-vite-plus-void).
 
@@ -64,6 +67,8 @@ astro: true,
 
 Small detail. Annoying when you miss it.
 
+Since Vite+ 1.11.0, I've removed both the option and the dependency. My blog posts are plain Markdown, so nothing here needs `@astrojs/compiler-rs` anymore.
+
 ## What changed in my code
 
 Running `vp fmt` for the first time touched 19 `.astro` files: 833 lines added, 585 removed.
@@ -118,8 +123,8 @@ Oxfmt already understands the whole `.astro` file, so the formatter is a step ah
 
 ## Should you turn it on?
 
-If you're already using Vite+ or Oxfmt on an Astro project: yes. It's one line of config and one dev dependency, and you get one formatter for your whole project instead of a separate Prettier setup just for `.astro` files.
+If you're already using Vite+ or Oxfmt on an Astro project: yes. On Vite+ 1.11.0 or later, there's nothing to turn on. Before that, it was one line of config and one dev dependency. Either way, you get one formatter for your whole project instead of a separate Prettier setup just for `.astro` files.
 
 Expect one big formatting commit. Do it in its own pull request, away from real changes, so your future `git blame` stays readable.
 
-And install `@astrojs/compiler-rs`.
+And if you're still on Vite+ 1.10.0, or format Astro code blocks in MDX: install `@astrojs/compiler-rs`.
