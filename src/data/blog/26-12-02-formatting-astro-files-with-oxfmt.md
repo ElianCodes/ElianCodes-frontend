@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-> **Update, December 16:** [Vite+ 1.11.0](https://github.com/voidzero-dev/vite-plus/releases/tag/v1.11.0) bundles [Oxfmt 0.83.0](https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.83.0), which formats standalone `.astro` files out of the box. You no longer need `astro: true` or `@astrojs/compiler-rs` for those files. The setup below still applies to Vite+ 1.10.0 and to [Astro code blocks in MDX](https://oxc.rs/docs/guide/usage/formatter/language-support). One catch: `astro: false` no longer skips `.astro` files, so list them in `fmt.ignorePatterns` if you want to leave them alone.
+_**Update, December 16:** [Vite+ 1.11.0](https://github.com/voidzero-dev/vite-plus/releases/tag/v1.11.0) bundles [Oxfmt 0.83.0](https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.83.0), which formats `.astro` files out of the box. The setup below is now only needed on older versions and for [Astro code blocks in MDX](https://oxc.rs/docs/guide/usage/formatter/language-support)._
 
 Last week I wrote about [rebuilding my website with Astro, Vite+ and Void](/blog/26-11-25-rewriting-my-website-astro-vite-plus-void).
 
@@ -106,6 +106,8 @@ Instead of `true`, you can pass an object with some settings:
 - `astro.allowShorthand` normalizes attributes like `{href}` to shorthand or to the explicit form. When it's not set, whatever you wrote stays as-is.
 
 I'm using the defaults for now.
+
+Since Oxfmt 0.83.0, `astro: false` no longer skips `.astro` files. If you want to leave them alone, list them in `fmt.ignorePatterns`.
 
 ## What about linting?
 
