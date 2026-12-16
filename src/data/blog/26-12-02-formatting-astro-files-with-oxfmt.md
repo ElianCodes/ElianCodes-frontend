@@ -1,6 +1,6 @@
 ---
 title: "Formatting .astro files with Oxfmt in Vite+"
-description: "Oxfmt can now format .astro files. It takes one line of config and one extra dependency that's easy to miss. Here's how I set it up on my website."
+description: "Vite+ 1.11.0 formats .astro files out of the box. Here's what changed and how I set it up before native support."
 pubDate: "2026-12-02T12:00:00+01:00"
 author: Elian Van Cutsem
 tags:
@@ -9,6 +9,8 @@ tags:
   - Web Development
 draft: false
 ---
+
+> **Update, December 16:** [Vite+ 1.11.0](https://github.com/voidzero-dev/vite-plus/releases/tag/v1.11.0) bundles [Oxfmt 0.83.0](https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.83.0), which formats standalone `.astro` files out of the box. You no longer need `astro: true` or `@astrojs/compiler-rs` for those files. The setup below still applies to Vite+ 1.10.0 and to [Astro code blocks in MDX](https://oxc.rs/docs/guide/usage/formatter/language-support).
 
 Last week I wrote about [rebuilding my website with Astro, Vite+ and Void](/blog/26-11-25-rewriting-my-website-astro-vite-plus-void).
 
