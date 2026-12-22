@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.9.139](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.138...v0.9.139) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** repair pnpm lockfile after dependency merges ([#620](https://github.com/ElianCodes/ElianCodes-frontend/issues/620)) ([06dae99](https://github.com/ElianCodes/ElianCodes-frontend/commit/06dae99c67417cc64e7e6c48bd24f738dcda24db))
+
 ### [0.9.138](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.137...v0.9.138) (2026-12-16)
 
 ### [0.9.137](https://github.com/ElianCodes/ElianCodes-frontend/compare/v0.9.136...v0.9.137) (2026-12-15)
