@@ -16,7 +16,7 @@
 		"astro": "astro"
 	},
 	"dependencies": {
-		"@astrojs/markdown-satteri": "0.5.0",
+		"@astrojs/markdown-satteri": "0.5.1",
 		"@astrojs/rss": "^4.0.19",
 		"@astrojs/sitemap": "^3.7.8",
 		"astro": "^7.5.1",
