@@ -1,0 +1,41 @@
+:root {
+  --pine: #143d30;
+  --pear: #c5f47e;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--pine);
+  background: #f3f5ec;
+  font: 110%/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: auto; width: min(91%, 36rem); padding-block: 1.65rem; }
+a { color: inherit; text-underline-offset: .2em }
+:focus-visible { outline: 3px solid #0064c3; outline-offset: 3px }
+header, nav, aside { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem }
+header { font-size: .9rem; margin-bottom: clamp(2.4rem, 8vh, 5rem) }
+img { display: block }
+nav { width: fit-content; padding: .25rem; gap: .15rem; background: #dee7d8; border-radius: 2rem; font-size: .84rem; font-weight: 600 }
+nav a { padding: .5rem .85rem; text-decoration: none; border-radius: inherit }
+nav a:hover { text-decoration: underline }
+nav [aria-current="page"] { color: white; background: var(--pine) }
+h1 { margin: 1.25rem 0 1rem; font: 500 clamp(2.6rem,9vw,4.35rem)/1 Georgia,serif; letter-spacing: -.055em }
+details { border-block: 1px solid #abc2b4 }
+summary { padding: .9rem 0; cursor: pointer; font-weight: 600 }
+details p { margin: 0 0 1rem }
+section { margin-top: 1.5rem; display: grid; gap: 1.25rem }
+label { font-size: .9rem; font-weight: 600 }
+input { width: 100%; margin-top: .35rem; padding: .7rem .85rem; font: 1rem system-ui; color: inherit; background: white; border: 1px solid #718a7e; border-radius: .55rem }
+section p {
+  position: relative; margin: 0; padding: 2.8rem 1.3rem 1.2rem;
+  background: var(--pear); border-radius: 1.1rem; text-align: center;
+  font: 650 .85rem var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: 0 .45rem var(--pine);
+}
+section p::before { content: ""; position: absolute; top: .85rem; left: calc(50% - 1.65rem); width: 3.3rem; height: .55rem; background: var(--pine); border-radius: 1rem }
+output { display: block; min-height: 1.1em; margin: .55rem auto 1.4rem; overflow-wrap: anywhere; font: italic 550 clamp(2.5rem,10vw,4.7rem)/1.1 Georgia,serif; letter-spacing: -.05em; text-transform: none }
+section p::after { content: "Kiem   /   Gent"; display: block; border-top: 2px dashed #143d3066; padding-top: 1rem }
+aside { margin-top: 2.5rem; padding: 1.25rem; background: var(--pine); color: white; border-radius: .8rem; font-size: .9rem }
+h2, strong, code { margin: 0; font: 600 .82rem/1.5 var(--mono) }
+aside p { width: 100%; margin: 0 }
+strong { color: var(--pear) }
+code { color: var(--pear); overflow-wrap: anywhere }
+footer { margin-top: 1.2rem; font-size: .8rem; text-align: center }
