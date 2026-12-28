@@ -1,7 +1,7 @@
 ---
 title: "Introducing Kiem, a Static-First HTML Framework"
 description: "Meet Kiem, a static-first HTML framework that can tell you which component added JavaScript to a page. Here's why I built it and how to try it."
-pubDate: "2026-12-29T10:00:00+01:00"
+pubDate: "2026-12-29T01:00:00+01:00"
 author: Elian Van Cutsem
 tags:
   - Kiem
@@ -23,7 +23,7 @@ Yes, I'm aware we already have a couple of web frameworks.
 
 ## Why on earth would I build a web framework?
 
-One of the things I loved about working on the Astro core team was how much time we spent thinking about what actually ends up in the browser.
+One of the things I loved about working on the [Astro](https://astro.build/) core team was how much time we spent thinking about what actually ends up in the browser.
 
 There's a question I keep coming back to, regardless of what I'm building with.
 
@@ -39,7 +39,9 @@ Let me show you what I mean.
 
 ## One template, two meetups
 
-Since I [quite like developer meetups](/blog/26-12-15-why-developer-meetups-still-matter), I built a tiny meetup website for this post.
+I help organise [devs.gent](https://devs.gent/), a meetup for web developers in Ghent. If you read [my last blog post](/blog/26-12-15-why-developer-meetups-still-matter), you'll know I have a bit of a soft spot for meetups.
+
+So I built a tiny meetup website for this post. The programme is fictional. The badge works.
 
 [Open the next meetup](/demos/kiem-meetup/events/next/) and type your name on the badge. Now go to the [previous edition](/demos/kiem-meetup/events/previous/). You can still open the programme. The badge is gone.
 
@@ -56,7 +58,7 @@ Both pages came out of the same file, `src/pages/events/[edition].kiem`. Here's 
 </main>
 ```
 
-If you've used Vue, I suspect you can already guess what `data-if` does. And if you're wondering where I imported `Badge`, I didn't. It's a file called `Badge.kiem` in `src/components`.
+If you've used Vue, I suspect you can already guess what `data-if` does. Kiem only renders the badge when `upcoming` is true. And if you're wondering where I imported `Badge`, I didn't. It's a file called `Badge.kiem` in `src/components`.
 
 Next to the page, in `src/pages/events/[edition].page.ts`, I tell Kiem which pages to build and what to pass to each of them. I've left out the data for the navigation and the little box with the build results.
 
@@ -88,7 +90,7 @@ Here's the entire badge component.
 </section>
 ```
 
-Change the value of the input and the name on the badge changes. Put two badges on the page and I can give each one a different name.
+`data-state` gives this badge its own name. `data-model` keeps the input and that name in sync. `data-value` writes it to the output. Put two badges on the page and I can give each one a different name.
 
 As for that very sophisticated accordion I built to show you the programme, that's just an HTML `<details>` element.
 
@@ -155,6 +157,24 @@ There's a very real trade-off here. Local state in Kiem is a flat JSON object. Y
 
 ## The bit I care about most
 
+Two people who've influenced how I'm designing Kiem have both spoken at devs.gent. In fact, we managed to get them on the same evening.
+
+At [our March meetup](https://devs.gent/meetups/march-meetup-2026), Brecht De Ruyte ([@utilitybend](https://utilitybend.com/)) showed how much UI state you can work with in CSS. Bramus ([@bramus](https://www.bram.us/)) pushed View Transitions about as far as he could. Have a look at [his scroll-driven animation demos](https://scroll-driven-animations.style/) if you've got a few hours to spare.
+
+I love coming out of a talk thinking, “Wait, I can already do that in the browser?”
+
+Then there's the question of how to make that browser feature easy to use. One of my favourite examples is [how Astro handles View Transitions](https://docs.astro.build/en/guides/view-transitions/). With `<ClientRouter />` in my layout, I can put `transition:name="cover"` on a thumbnail and on the big cover image on the next page. I can explain how the two are related by pointing at the HTML.
+
+Sometimes the nicest thing I can do in Kiem is leave well enough alone. Go back to [the previous meetup](/demos/kiem-meetup/events/previous/), open the programme and watch the background change. Here's all I added for that.
+
+```css
+details[open] {
+  background: #e2f5cd;
+}
+```
+
+The browser already keeps track of whether the programme is open. It even gives me an attribute I can style. Imagine if I'd made you write `data-state='{"open":false}'` for that.
+
 There's a sentence in [Kiem's design principles](https://github.com/Kiemlabs/kiem/blob/main/docs/design-principles.md) that sums up where I'd like to take this.
 
 > After six months with Kiem, a developer should be better at building websites, including the ones they build without Kiem.
@@ -173,7 +193,7 @@ Kiem checks the HTML once those pieces come together.
 error[NESTED_CONTROL]  <button> cannot be inside <a>
 ```
 
-In this case, I'd get rid of the button and style the link. That's also what I'd do in Astro, Laravel or a plain HTML file.
+In this case, I'd get rid of the button and style the link. It takes me to another page, so I want a link. That's also what I'd do in Astro, Laravel or a plain HTML file.
 
 There's quite a bit of work left here. For example, that particular error currently points me to the generated HTML. I'd love for it to show me the line in each of the two files that caused it.
 
@@ -189,7 +209,7 @@ cd meetup
 npm run dev
 ```
 
-Pick **Minimal** and say yes when it asks to install dependencies. You can drop the three snippets above into the corresponding files, or [follow the meetup guide](https://kiem.build/guide/) to build a slightly more useful website.
+Pick **Minimal** and say yes when it asks to install dependencies. You can drop the first three snippets into the corresponding files, or [follow the meetup guide](https://kiem.build/guide/) to build a slightly more useful website.
 
 If you do give it a go, I'd love to know where you got stuck. Especially if you wrote something you were convinced was perfectly valid HTML and Kiem disagreed with you. [Please open an issue](https://github.com/Kiemlabs/kiem/issues).
 

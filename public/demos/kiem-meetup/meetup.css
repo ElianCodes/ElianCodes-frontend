@@ -18,7 +18,10 @@ nav a { padding: .5rem .85rem; text-decoration: none; border-radius: inherit }
 nav a:hover { text-decoration: underline }
 nav [aria-current="page"] { color: white; background: var(--pine) }
 h1 { margin: 1.25rem 0 1rem; font: 500 clamp(2.6rem,9vw,4.35rem)/1 Georgia,serif; letter-spacing: -.055em }
-details { border-block: 1px solid #abc2b4 }
+details { border-block: 1px solid #abc2b4; padding-inline: .75rem }
+details[open] {
+  background: #e2f5cd;
+}
 summary { padding: .9rem 0; cursor: pointer; font-weight: 600 }
 details p { margin: 0 0 1rem }
 section { margin-top: 1.5rem; display: grid; gap: 1.25rem }
@@ -32,7 +35,7 @@ section p {
 }
 section p::before { content: ""; position: absolute; top: .85rem; left: calc(50% - 1.65rem); width: 3.3rem; height: .55rem; background: var(--pine); border-radius: 1rem }
 output { display: block; min-height: 1.1em; margin: .55rem auto 1.4rem; overflow-wrap: anywhere; font: italic 550 clamp(2.5rem,10vw,4.7rem)/1.1 Georgia,serif; letter-spacing: -.05em; text-transform: none }
-section p::after { content: "Kiem   /   Gent"; display: block; border-top: 2px dashed #143d3066; padding-top: 1rem }
+section p::after { content: "Kiem   /   devs.gent"; display: block; border-top: 2px dashed #143d3066; padding-top: 1rem }
 aside { margin-top: 2.5rem; padding: 1.25rem; background: var(--pine); color: white; border-radius: .8rem; font-size: .9rem }
 h2, strong, code { margin: 0; font: 600 .82rem/1.5 var(--mono) }
 aside p { width: 100%; margin: 0 }
