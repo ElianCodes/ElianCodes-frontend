@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 720">
+<title>First light over the alpine pass</title>
+<defs>
+<linearGradient id="dawn-sky" x2="0" y2="1"><stop offset="0%" stop-color="#8679ab"/><stop offset="25%" stop-color="#ec9c8b"/><stop offset="50%" stop-color="#ffbd73"/><stop offset="75%" stop-color="#ffcc78"/><stop offset="100%" stop-color="#fb9e6d"/></linearGradient>
+<pattern id="dawn-light" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path fill="#f7f4e9" d="M0 0h1.8v7H0z"/></pattern>
+<pattern id="dawn-cut" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)"><path fill="#112e29" d="M0 0h1.6v6H0z"/></pattern>
+<pattern id="dawn-paper" width="71" height="67" patternUnits="userSpaceOnUse"><path fill="#fff" d="M3 9h3v1H3zM27 12l1 -3 1 4zM43 40l4 -1 -2 2zM65 19h2v1h-2zM30 50l-5 2 6 -1zM14 30h2v2h-2zM6 57l3 2 -4 -1zM52 5l1 3 -2 -1zM55 61h3v1h-3z"/><path fill="#102927" d="M19 11l1 2 -3 -1zM7 39h3v1H7zM29 27l5 -1 -4 2zM56 35h3v2h-3zM42 54l2 3 -4 -1zM6 21h2v2H6zM39 7l4 2 -5 -1zM64 46l1 3 -3 -2zM22 62h2v2h-2z"/></pattern>
+<path id="dawn-fir" d="M0 -100L7 -72 4 -74 11 -58 8 -59 15 -44 11 -46 19 -28 13 -30 23 -10 3 -13 2 0H-2L-3 -13 -22 -10 -15 -26 -20 -24 -11 -47 -15 -45 -8 -61 -12 -59 -5 -76 -7 -76Z"/>
+<path id="dawn-pine" d="M-1 0L-1 -18 -14 -15 -9 -19 -20 -18 -15 -21 -24 -20 -15 -25 -19 -25 -8 -31 -20 -28 -14 -32 -23 -30 -13 -36 -17 -36 -7 -41 -16 -39 -12 -42 -20 -40 -9 -48 -13 -47 -5 -54 -14 -51 -10 -55 -17 -53 -6 -61 -10 -61 -5 -67 -11 -65 -7 -69 -12 -68 -4 -77 -7 -77 -2 -86 -5 -84 0 -100 4 -85 2 -86 8 -75 4 -76 11 -67 4 -70 14 -59 9 -61 14 -55 6 -56 18 -48 12 -49 16 -45 6 -48 14 -41 11 -42 20 -36 14 -37 18 -34 7 -36 23 -25 15 -27 25 -19 14 -21 19 -17 1 -19 2 0Z"/>
+<path id="dawn-bird" d="M-51 -14Q-19 -16 0 -2Q14 -19 50 -18Q21 -12 4 5L-2 9Q-19 -8 -51 -14Z"/>
+</defs>
+<path fill="url(#dawn-sky)" d="M0 0h960v720H0Z"/>
+<circle fill="#ffd897" cx="596" cy="225" r="172" opacity="0.35"/>
+<circle fill="#fff2bf" cx="596" cy="225" r="135"/>
+<path fill="#f6c2a9" opacity="0.8" d="M0 94H153L188 87H272L299 93H390L317 99H0ZM738 132H831L882 126H960V134H751ZM0 182H86L148 176H231L202 181H329L160 190H0Z"/>
+<path fill="#ffb374" d="M442 184H641L590 189H375ZM483 259H641L729 251H863L836 258H960V265H524ZM0 237H284L312 241H0Z"/>
+<path fill="#a98ba5" d="M0 290L128 229 186 253 224 238 343 296 452 253 524 286 550 271 612 305 713 253 743 270 837 207 903 236 960 192V490H0Z"/>
+<path fill="#646197" d="M0 390L163 300 205 335 271 296 496 388 622 331 679 338 735 280 752 287 806 240 905 318 960 290V541H0Z"/>
+<path fill="#ec9284" d="M806 240L765 297 743 301 703 344 662 355 735 280 752 287ZM806 240L786 284 805 277 762 321 749 323Z"/>
+<path fill="url(#dawn-cut)" opacity="0.65" d="M806 240L905 318 960 290V346L768 385 845 321Z"/>
+<path fill="#2c376a" d="M0 313L106 253 159 280 203 227 223 239 327 94 360 134 389 148 455 233 481 222 553 301 628 352 685 367 443 510 0 488Z"/>
+<path fill="#656299" d="M327 94L304 218 290 237 265 306 288 287 207 387 225 304 203 318 244 246 220 278 223 239Z"/>
+<path fill="#ff915f" d="M327 94L360 134 389 148 455 233 481 222 553 301 628 352 520 311 486 262 501 307 444 270 403 220 413 266 380 234 362 186 344 185Z"/>
+<path fill="#fff1c8" d="M327 94L360 134 389 148 424 194 383 169 390 187 347 141 352 161 333 139 314 173 314 151 270 196ZM481 222L509 253 478 240 461 248Z"/>
+<path fill="url(#dawn-light)" opacity="0.44" d="M327 94L304 218 265 306 216 370 279 209ZM414 238L459 297 504 322 538 370 462 319Z"/>
+<path fill="#1f2c56" d="M0 333L107 256 73 332 99 316 73 392 199 337 158 401 295 335 386 374 503 431 0 535Z"/>
+<path fill="#424778" d="M960 294Q791 356 696 381L624 385 472 428 960 498Z"/>
+<path fill="#7870a0" d="M0 425Q371 441 496 422Q693 397 960 394V720H0Z"/>
+<path fill="#ffc58c" d="M527 422Q357 448 554 458T594 505Q451 534 643 570L727 631 303 602Q200 552 478 505T445 469Q346 439 527 422Z"/>
+<path fill="#fff0b9" d="M408 448Q417 436 472 431Q441 436 408 448ZM573 476Q646 485 461 524L368 554 508 506Q615 482 573 476Z"/>
+<path fill="#283256" d="M0 372Q181 434 235 446L396 480 158 527 0 509ZM960 380L815 401 677 438 518 445 692 468 960 511Z"/>
+<path fill="#122340" d="M960 463L819 483 592 543 730 546 535 608 960 671Z"/>
+<use xlink:href="#dawn-fir" fill="#122340" transform="translate(692 536) scale(0.65)"/>
+<use xlink:href="#dawn-fir" fill="#122340" transform="translate(764 523) scale(1.02)"/>
+<use xlink:href="#dawn-fir" fill="#122340" transform="translate(797 495) scale(0.82)"/>
+<use xlink:href="#dawn-fir" fill="#122340" transform="translate(851 488) scale(1.25)"/>
+<use xlink:href="#dawn-fir" fill="#122340" transform="translate(903 481) scale(1.06)"/>
+<use xlink:href="#dawn-fir" fill="#122340" transform="translate(938 489) scale(1.68)"/>
+<path fill="#0e2037" d="M0 435L189 500 399 624 544 646 820 574 960 572V720H0Z"/>
+<use xlink:href="#dawn-pine" fill="#0e2037" transform="translate(53 577) scale(3.84)"/>
+<use xlink:href="#dawn-pine" fill="#0e2037" transform="translate(132 588) scale(2.55)"/>
+<use xlink:href="#dawn-pine" fill="#0e2037" transform="translate(215 601) scale(1.6)"/>
+<use xlink:href="#dawn-pine" fill="#0e2037" transform="translate(253 612) scale(1.26)"/>
+<use xlink:href="#dawn-pine" fill="#0e2037" transform="translate(337 622) scale(0.82)"/>
+<use xlink:href="#dawn-pine" fill="#0e2037" transform="translate(494 668) scale(0.91)"/>
+<use xlink:href="#dawn-pine" fill="#0e2037" transform="translate(665 623) scale(1.09)"/>
+<use xlink:href="#dawn-pine" fill="#0e2037" transform="translate(790 606) scale(1.65)"/>
+<use xlink:href="#dawn-pine" fill="#0e2037" transform="translate(891 624) scale(3.43)"/>
+<use xlink:href="#dawn-pine" fill="#0e2037" transform="translate(962 642) scale(2.12)"/>
+<path fill="#112e29" d="M0 619L122 638 256 634 326 664 425 687 577 682 742 638 960 609V720H0Z"/>
+<use xlink:href="#dawn-bird" fill="#2c376a" transform="translate(499 121) rotate(9) scale(0.43)"/>
+<use xlink:href="#dawn-bird" fill="#2c376a" transform="translate(546 105) rotate(-14) scale(0.24)"/>
+<use xlink:href="#dawn-bird" fill="#2c376a" transform="translate(519 87) rotate(7) scale(0.23)"/>
+<path fill="url(#dawn-paper)" opacity="0.26" d="M0 0h960v720H0Z"/>
+</svg>

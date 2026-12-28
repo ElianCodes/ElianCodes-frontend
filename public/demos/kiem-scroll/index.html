@@ -1,0 +1,1971 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scroll studies · Kiem Motion</title>
+    <meta name="description" content="Field studies in native scroll-driven animation. Inspect the Kiem markup, the generated CSS and the layout behind each print.">
+    <link rel="stylesheet" href="/demos/kiem-scroll/gallery.css">
+    <meta name="generator" content="Kiem (experimental Motion prototype)">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to studies</a>
+    <div class="reading" data-scroll="progress" aria-hidden="true"></div>
+<header class="cover">
+  <img class="cover-view" src="/demos/kiem-scroll/prints/dawn.svg" alt="" width="960" height="720" fetchpriority="high">
+  <div class="mast-line">
+    <a class="wordmark" href="/blog/26-12-29-scroll-driven-animations-in-kiem" aria-label="Back to the blog post">← Blog</a>
+    <span>Motion / Experimental</span>
+    <a href="#index">Index ↓</a>
+  </div>
+  <div class="cover-title">
+    <p>Field notes on native CSS</p>
+    <h1>Scroll <em>studies</em></h1>
+    <div class="colophon">
+      <span>After Bramus Van Damme</span>
+      <span>Scroll to explore ↓</span>
+    </div>
+  </div>
+</header>
+
+
+    <main id="main">
+  <nav class="atlas" id="index" aria-label="Study index">
+    <div class="atlas-copy">
+      <p class="eyebrow">The collection / 01–10</p>
+      <h2>One scroll,<br><em>many rhythms.</em></h2>
+      <p>Fifteen ideas from <a href="https://scroll-driven-animations.style/">Bramus’ demos</a>, reworked as ten studies in Kiem. Try each one, then open its source to see which parts come from Kiem and which are written by hand.</p>
+      <p class="support">Scroll timelines are unavailable here. You can still browse the prints and inspect the code.</p>
+      <p class="less">Reduced motion is on. The prints stay still and all the source code remains available.</p>
+    </div>
+    <ol>
+      <li>
+        <a href="#opening"><span>01</span>From cover to header<b aria-hidden="true">↘</b></a>
+      </li><li>
+        <a href="#reveal"><span>02</span>Through the aperture<b aria-hidden="true">↘</b></a>
+      </li><li>
+        <a href="#directory"><span>03</span>In and out<b aria-hidden="true">↘</b></a>
+      </li><li>
+        <a href="#carousel"><span>04</span>A moving window<b aria-hidden="true">↘</b></a>
+      </li><li>
+        <a href="#flow"><span>05</span>On the shelf<b aria-hidden="true">↘</b></a>
+      </li><li>
+        <a href="#stack"><span>06</span>Six in a stack<b aria-hidden="true">↘</b></a>
+      </li><li>
+        <a href="#strip"><span>07</span>Across the landscape<b aria-hidden="true">↘</b></a>
+      </li><li>
+        <a href="#columns"><span>08</span>Against the current<b aria-hidden="true">↘</b></a>
+      </li><li>
+        <a href="#objects"><span>09</span>Turn the edition<b aria-hidden="true">↘</b></a>
+      </li><li>
+        <a href="#timeline"><span>10</span>A day in the field<b aria-hidden="true">↘</b></a>
+      </li>
+    </ol>
+  </nav>
+  <section class="study" id="opening" aria-labelledby="heading-opening">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 01 <span> / </span> 701 B Motion CSS</p>
+      <h2 id="heading-opening">From cover to header</h2>
+    </div>
+    <div class="instructions">
+      <p>Scroll back to the top and watch the cover fold into a narrow bar. The green line tracks your progress through the whole page.</p>
+      <a href="#reveal">Skip ahead ↓</a>
+    </div>
+  </div>
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>One attribute draws the reading line. The cover has its own timing, typography and shadow, so those stay in opening.css.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/progress-bar/css/">Reading progress ↗</a><a href="https://scroll-driven-animations.style/demos/cover-to-fixed-header/css/">Cover to header ↗</a><a href="https://scroll-driven-animations.style/demos/shrinking-header-shadow/css/">Shrinking header ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Opening.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;reading&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;progress&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;</span><span class="tok-tag">header</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;cover&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;cover-view&quot;</span> <span class="tok-attr">src</span><span class="tok-operator">=</span><span class="tok-string">&quot;/prints/dawn.svg&quot;</span> <span class="tok-attr">alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span> <span class="tok-attr">fetchpriority</span><span class="tok-operator">=</span><span class="tok-string">&quot;high&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;mast-line&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;wordmark&quot;</span> <span class="tok-attr">href</span><span class="tok-operator">=</span><span class="tok-string">&quot;#top&quot;</span><span class="tok-operator">&gt;</span>Kiem<span class="tok-operator">&lt;/</span><span class="tok-tag">a</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>Motion / Experimental<span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">data-bind-href</span><span class="tok-operator">=</span><span class="tok-string">&quot;props.guide&quot;</span><span class="tok-operator">&gt;</span>Index ↓<span class="tok-operator">&lt;/</span><span class="tok-tag">a</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;cover-title&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">p</span><span class="tok-operator">&gt;</span>Field notes on native CSS<span class="tok-operator">&lt;/</span><span class="tok-tag">p</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">h1</span><span class="tok-operator">&gt;</span>Scroll <span class="tok-operator">&lt;</span><span class="tok-tag">em</span><span class="tok-operator">&gt;</span>studies<span class="tok-operator">&lt;/</span><span class="tok-tag">em</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">h1</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;colophon&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>After Bramus Van Damme<span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>Scroll to explore ↓<span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">header</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+        <div>
+          <h3>Generated by Kiem · 701 B Motion CSS</h3>
+          <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block)) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-progress</span> {
+      <span class="tok-tag">to</span> { <span class="tok-attr">scale</span>: <span class="tok-number">1</span> <span class="tok-number">1</span>; }
+    }
+    [data-scroll=<span class="tok-string">&quot;progress&quot;</span>]::<span class="tok-tag">before</span> {
+      <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+      <span class="tok-attr">position</span>: fixed;
+      <span class="tok-attr">inset</span>: <span class="tok-number">0</span> <span class="tok-number">0</span> auto;
+      <span class="tok-attr">height</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-progress-size</span>, <span class="tok-number">4px</span>);
+      <span class="tok-attr">z-index</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-progress-layer</span>, <span class="tok-number">10</span>);
+      <span class="tok-attr">pointer-events</span>: none;
+      <span class="tok-attr">background</span>: currentColor;
+      <span class="tok-attr">transform-origin</span>: left;
+      <span class="tok-attr">scale</span>: <span class="tok-number">0</span> <span class="tok-number">1</span>;
+      <span class="tok-attr">animation</span>: kiem-scroll-progress auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block);
+    }
+    [data-scroll=<span class="tok-string">&quot;progress&quot;</span>]:<span class="tok-function">dir</span>(rtl)::<span class="tok-tag">before</span> { <span class="tok-attr">transform-origin</span>: right; }
+  }
+}
+}
+</code></pre>
+        </div>
+        <div>
+          <h3>opening.css · 2,103 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.reading</span> { <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>); <span class="tok-attr">--kiem-progress-layer</span>: <span class="tok-number">16</span> }
+<span class="tok-tag">.cover</span> {
+  <span class="tok-attr">position</span>: relative;
+  <span class="tok-attr">height</span>: <span class="tok-function">max</span>(<span class="tok-number">25rem</span>, <span class="tok-number">100svh</span>);
+  <span class="tok-attr">overflow</span>: clip;
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+}
+<span class="tok-tag">.cover-view</span>, <span class="tok-attr">.cover</span>::<span class="tok-tag">after</span> {
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">inset</span>: <span class="tok-number">0</span>;
+  <span class="tok-attr">width</span>: <span class="tok-number">100%</span>;
+  <span class="tok-attr">height</span>: <span class="tok-number">100%</span>;
+}
+<span class="tok-tag">.cover-view</span> { <span class="tok-attr">object-fit</span>: cover; <span class="tok-attr">object-position</span>: <span class="tok-number">50%</span> <span class="tok-number">43%</span> }
+<span class="tok-attr">.cover</span>::<span class="tok-tag">after</span> {
+  <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+  <span class="tok-attr">background</span>: <span class="tok-function">linear-gradient</span>(<span class="tok-number">#0e252ac4</span>, transparent <span class="tok-number">22%</span>, transparent <span class="tok-number">42%</span>, <span class="tok-number">#061f25db</span> <span class="tok-number">100%</span>);
+}
+<span class="tok-tag">.cover-title</span> { <span class="tok-attr">pointer-events</span>: none;
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">inset</span>: auto <span class="tok-number">4.5vw</span> <span class="tok-number">0</span>;
+  <span class="tok-attr">padding-bottom</span>: <span class="tok-number">5svh</span>;
+  <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+}
+<span class="tok-tag">.cover-title</span> <span class="tok-tag">p</span> { <span class="tok-attr">font</span>: .<span class="tok-number">8rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>); <span class="tok-attr">letter-spacing</span>: .<span class="tok-number">11em</span>; <span class="tok-attr">text-transform</span>: uppercase }
+<span class="tok-tag">.cover-title</span> <span class="tok-tag">h1</span> {
+  <span class="tok-attr">font-size</span>: <span class="tok-function">min</span>(<span class="tok-number">13.8vw</span>, <span class="tok-number">24svh</span>);
+  <span class="tok-attr">line-height</span>: <span class="tok-number">1</span>;
+  <span class="tok-attr">font-weight</span>: <span class="tok-number">500</span>;
+  <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">08em</span>;
+  <span class="tok-attr">margin</span>: .<span class="tok-number">05em</span> <span class="tok-number">0</span> .<span class="tok-number">24em</span> -.<span class="tok-number">045em</span>;
+}
+<span class="tok-tag">.cover-title</span> <span class="tok-tag">em</span> { <span class="tok-attr">font</span>: italic <span class="tok-number">400</span> <span class="tok-number">1.05em</span>/<span class="tok-number">1</span> Georgia, serif; <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">065em</span>; <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>) }
+<span class="tok-tag">.cover</span> <span class="tok-tag">.colophon</span> { <span class="tok-attr">padding</span>: <span class="tok-number">1.15rem</span> <span class="tok-number">0</span> <span class="tok-number">0</span>; <span class="tok-attr">border-top</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#f7f4e980</span> }
+<span class="tok-tag">.cover</span> <span class="tok-tag">.colophon</span> <span class="tok-attr">span</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">text-align</span>: right }
+<span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">39rem</span>) {
+  <span class="tok-tag">.cover-title</span> <span class="tok-tag">h1</span> { <span class="tok-attr">font-size</span>: <span class="tok-function">min</span>(<span class="tok-number">26vw</span>, <span class="tok-number">18svh</span>); <span class="tok-attr">line-height</span>: .<span class="tok-number">96</span>; <span class="tok-attr">margin-top</span>: .<span class="tok-number">16em</span> }
+  <span class="tok-tag">.cover-title</span> <span class="tok-tag">em</span> { <span class="tok-attr">display</span>: block }
+}
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) <span class="tok-function">and</span> (height &gt; <span class="tok-number">27rem</span>) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block)) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-function">calc</span>(<span class="tok-number">100svh</span> - <span class="tok-number">60px</span>)) {
+    <span class="tok-attr">body</span>:<span class="tok-function">has</span>(&gt; <span class="tok-tag">.cover</span>) { <span class="tok-attr">padding-top</span>: <span class="tok-number">100svh</span> }
+    <span class="tok-tag">.cover</span> {
+      <span class="tok-attr">position</span>: fixed;
+      <span class="tok-attr">z-index</span>: <span class="tok-number">12</span>;
+      <span class="tok-attr">inset</span>: <span class="tok-number">0</span> <span class="tok-number">0</span> auto;
+      <span class="tok-attr">animation</span>: cover-fold auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block);
+      <span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-function">calc</span>(<span class="tok-number">100svh</span> - <span class="tok-number">60px</span>);
+    }
+    <span class="tok-tag">.cover-title</span>, <span class="tok-tag">.cover-view</span> {
+      <span class="tok-attr">animation</span>: cover-away auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block);
+      <span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">42svh</span>;
+    }
+    <span class="tok-tag">.cover-view</span> { <span class="tok-attr">animation-range</span>: <span class="tok-number">50svh</span> <span class="tok-function">calc</span>(<span class="tok-number">100svh</span> - <span class="tok-number">60px</span>) }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">cover-fold</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">height</span>: <span class="tok-number">100svh</span>; <span class="tok-attr">box-shadow</span>: none }
+      <span class="tok-tag">to</span> { <span class="tok-attr">height</span>: <span class="tok-number">60px</span>; <span class="tok-attr">box-shadow</span>: <span class="tok-number">0</span> .<span class="tok-number">3rem</span> <span class="tok-number">1.5rem</span> <span class="tok-number">#091d242b</span> }
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">cover-away</span> { <span class="tok-tag">to</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">0</span> } }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="stage">
+
+
+
+
+
+  </div>
+
+
+
+
+</section><section class="study" id="reveal" aria-labelledby="heading-reveal">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 02 <span> / </span> 550 B Motion CSS</p>
+      <h2 id="heading-reveal">Through the aperture</h2>
+    </div>
+    <div class="instructions">
+      <p>Bring the print slowly into view. Pause as the opening widens, then scroll back to close it.</p>
+      <a href="#directory">Skip ahead ↓</a>
+    </div>
+  </div>
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>Only the image is clipped. The caption stays readable. Kiem ends the reveal during entry so a print close to the end of the page can fully open.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/image-reveal/css/">Image reveal ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Reveal.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;aperture&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;curtain&quot;</span> <span class="tok-attr">src</span><span class="tok-operator">=</span><span class="tok-string">&quot;/prints/marsh.svg&quot;</span> <span class="tok-attr">alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;A white heron among reeds and reflections in a teal marsh&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>Plate 02 <span class="tok-operator">&lt;</span><span class="tok-tag">i</span><span class="tok-operator">&gt;</span>Still water<span class="tok-operator">&lt;/</span><span class="tok-tag">i</span><span class="tok-operator">&gt;</span> Screen print<span class="tok-operator">&lt;/</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+        <div>
+          <h3>Generated by Kiem · 550 B Motion CSS</h3>
+          <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">90%</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-curtain</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">clip-path</span>: <span class="tok-function">inset</span>(<span class="tok-number">40%</span> <span class="tok-number">16%</span>); <span class="tok-attr">opacity</span>: .<span class="tok-number">6</span>; }
+      <span class="tok-tag">to</span> { <span class="tok-attr">clip-path</span>: <span class="tok-function">inset</span>(<span class="tok-number">0</span>); <span class="tok-attr">opacity</span>: <span class="tok-number">1</span>; }
+    }
+    img[data-scroll=<span class="tok-string">&quot;curtain&quot;</span>]:<span class="tok-function">not</span>(:target, :focus-within, :<span class="tok-attr">any-link</span>:focus-within img) {
+      <span class="tok-attr">animation</span>: kiem-scroll-curtain auto linear backwards;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+      <span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">90%</span>;
+    }
+  }
+}
+}
+</code></pre>
+        </div>
+        <div>
+          <h3>reveal.css · 323 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.aperture</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">100%</span>, <span class="tok-number">58rem</span>); <span class="tok-attr">margin-inline</span>: auto }
+<span class="tok-tag">.aperture</span> <span class="tok-tag">img</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto }
+<span class="tok-tag">.aperture</span> <span class="tok-tag">figcaption</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">justify-content</span>: space-between;
+  <span class="tok-attr">align-items</span>: baseline;
+  <span class="tok-attr">padding-block</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">font</span>: .<span class="tok-number">78rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+}
+<span class="tok-tag">.aperture</span> <span class="tok-tag">i</span> { <span class="tok-attr">font</span>: italic <span class="tok-number">1.35rem</span> Georgia, serif }
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="stage">
+    <figure class="aperture">
+  <img data-scroll="curtain" src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720">
+  <figcaption>Plate 02 <i>Still water</i> Screen print</figcaption>
+</figure>
+
+
+
+
+
+  </div>
+
+
+
+
+</section><section class="study" id="directory" aria-labelledby="heading-directory">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 03 <span> / </span> 554 B Motion CSS</p>
+      <h2 id="heading-directory">In and out</h2>
+    </div>
+    <div class="instructions">
+      <p>Scroll inside the field team list. Check the shadows at the edges when you reach the last name.</p>
+      <a href="#carousel">Skip ahead ↓</a>
+    </div>
+  </div>
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>The list is its own scroll container. Each row moves on entry and exit. The two shadows use the list’s scroll position and belong to its frame.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/contact-list/css/">Contact list ↗</a><a href="https://scroll-driven-animations.style/demos/scroll-shadows/css/">Scroll shadows ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Directory.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;directory&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span>Field team<span class="tok-operator">&lt;/</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">ol</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Field team, scroll for more names&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">li</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;member of props.team&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;fly-through&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.initials }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.name }}</span><span class="tok-operator">&lt;</span><span class="tok-tag">small</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.role }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">small</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">i</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.place }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">i</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">li</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">ol</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+        <div>
+          <h3>Generated by Kiem · 554 B Motion CSS</h3>
+          <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> exit <span class="tok-number">100%</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-fly-through</span> {
+      entry <span class="tok-number">0%</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">5</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">55%</span>; }
+      entry <span class="tok-number">100%</span>, exit <span class="tok-number">0%</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">1</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">0</span>; }
+      exit <span class="tok-number">100%</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">5</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">-55%</span>; }
+    }
+    li[data-scroll=<span class="tok-string">&quot;fly-through&quot;</span>]:<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">animation</span>: kiem-scroll-fly-through auto linear;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+    }
+  }
+}
+}
+</code></pre>
+        </div>
+        <div>
+          <h3>directory.css · 1,941 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.directory</span> {
+  <span class="tok-attr">margin</span>: auto;
+  <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">100%</span>, <span class="tok-number">38rem</span>);
+  <span class="tok-attr">border</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#112e292e</span>;
+  <span class="tok-attr">background</span>: <span class="tok-number">#fffcf4</span>;
+  <span class="tok-attr">border-radius</span>: <span class="tok-number">1.1rem</span>;
+  <span class="tok-attr">box-shadow</span>: <span class="tok-number">0</span> <span class="tok-number">1rem</span> <span class="tok-number">2rem</span> <span class="tok-number">#112e290a</span>;
+}
+<span class="tok-tag">.directory</span> <span class="tok-tag">h3</span> { <span class="tok-attr">font</span>: italic <span class="tok-number">2rem</span> Georgia, serif; <span class="tok-attr">padding</span>: <span class="tok-number">1.3rem</span> <span class="tok-number">1.5rem</span>; <span class="tok-attr">border-bottom</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#112e292e</span> }
+<span class="tok-tag">.directory</span> <span class="tok-tag">ol</span> { <span class="tok-attr">max-height</span>: <span class="tok-function">min</span>(<span class="tok-number">60svh</span>, <span class="tok-number">24rem</span>); <span class="tok-attr">overflow-y</span>: auto; <span class="tok-attr">list-style</span>: none }
+<span class="tok-tag">.directory</span> <span class="tok-tag">li</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">gap</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">align-items</span>: center;
+  <span class="tok-attr">margin-inline</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">8rem</span>, <span class="tok-number">3vw</span>, <span class="tok-number">1.5rem</span>);
+  <span class="tok-attr">padding-block</span>: .<span class="tok-number">9rem</span>;
+  <span class="tok-attr">font-weight</span>: <span class="tok-number">600</span>;
+}
+<span class="tok-tag">.directory</span> li + <span class="tok-tag">li</span> { <span class="tok-attr">border-top</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#112e2916</span> }
+<span class="tok-tag">.directory</span> li <span class="tok-tag">span</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">place-items</span>: center;
+  <span class="tok-attr">width</span>: <span class="tok-number">2.8rem</span>;
+  <span class="tok-attr">aspect-ratio</span>: <span class="tok-number">1</span>;
+  <span class="tok-attr">background</span>: <span class="tok-number">#ffaf8a</span>;
+  <span class="tok-attr">border-radius</span>: <span class="tok-number">50%</span>;
+  <span class="tok-attr">font</span>: .<span class="tok-number">86rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+}
+<span class="tok-tag">.directory</span> <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3n</span>) <span class="tok-tag">span</span> { <span class="tok-attr">background</span>: <span class="tok-number">#bcbbf2</span> }
+<span class="tok-tag">.directory</span> <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3n</span>+<span class="tok-number">1</span>) <span class="tok-tag">span</span> { <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>) }
+<span class="tok-tag">.directory</span> <span class="tok-tag">small</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">font-weight</span>: <span class="tok-number">400</span>; <span class="tok-attr">color</span>: <span class="tok-number">#536457</span> }
+<span class="tok-tag">.directory</span> <span class="tok-tag">i</span> { <span class="tok-attr">margin-left</span>: auto; <span class="tok-attr">font</span>: italic <span class="tok-number">1rem</span> Georgia, serif }
+<span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">29rem</span>) { <span class="tok-tag">.directory</span> <span class="tok-tag">i</span> { <span class="tok-attr">display</span>: none } }
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--rows</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">18px</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">directory-edge</span> { <span class="tok-tag">to</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">1</span> } }
+    <span class="tok-tag">.directory</span> <span class="tok-tag">ol</span> { <span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--rows</span> block }
+    <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::before, <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::<span class="tok-tag">after</span> {
+      <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+      <span class="tok-attr">display</span>: block;
+      <span class="tok-attr">position</span>: sticky;
+      <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+      <span class="tok-attr">height</span>: <span class="tok-number">1.2rem</span>;
+      <span class="tok-attr">background</span>: <span class="tok-function">linear-gradient</span>(<span class="tok-number">#112e293d</span>, transparent);
+      <span class="tok-attr">opacity</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">pointer-events</span>: none;
+      <span class="tok-attr">animation</span>: directory-edge auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--rows</span>;
+    }
+    <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::<span class="tok-tag">before</span> { <span class="tok-attr">top</span>: <span class="tok-number">0</span>; <span class="tok-attr">margin-bottom</span>: <span class="tok-number">-1.2rem</span>; <span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">18px</span> }
+    <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::<span class="tok-tag">after</span> {
+      <span class="tok-attr">bottom</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">margin-top</span>: <span class="tok-number">-1.2rem</span>;
+      <span class="tok-attr">rotate</span>: <span class="tok-number">180deg</span>;
+      <span class="tok-attr">animation-direction</span>: reverse;
+      <span class="tok-attr">animation-range</span>: <span class="tok-function">calc</span>(<span class="tok-number">100%</span> - <span class="tok-number">18px</span>) <span class="tok-number">100%</span>;
+    }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="stage">
+
+    <div class="directory">
+  <h3>Field team</h3>
+  <ol tabindex="0" aria-label="Field team, scroll for more names">
+    <li data-scroll="fly-through">
+      <span aria-hidden="true">AM</span>
+      <div>Ada Moss<small>Field guide</small></div>
+      <i>First light</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">ND</span>
+      <div>Noor De Wit<small>Illustrator</small></div>
+      <i>First light</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">FD</span>
+      <div>Flor Dale<small>Printmaker</small></div>
+      <i>Still water</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">SB</span>
+      <div>Sam Bell<small>Editor</small></div>
+      <i>Still water</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">IW</span>
+      <div>Iris Woods<small>Field guide</small></div>
+      <i>Wind lines</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">LP</span>
+      <div>Leo Park<small>Illustrator</small></div>
+      <i>Wind lines</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">NL</span>
+      <div>Nora Lee<small>Printmaker</small></div>
+      <i>In the pines</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">OR</span>
+      <div>Omar Reed<small>Editor</small></div>
+      <i>In the pines</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">AH</span>
+      <div>Ari Holm<small>Field guide</small></div>
+      <i>White water</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">LM</span>
+      <div>Lotte Maas<small>Illustrator</small></div>
+      <i>White water</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">KB</span>
+      <div>Kai Brook<small>Printmaker</small></div>
+      <i>The late tide</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">SL</span>
+      <div>Sofie Lynn<small>Editor</small></div>
+      <i>The late tide</i>
+    </li>
+  </ol>
+</div>
+
+
+
+
+  </div>
+
+
+
+
+</section><section class="study" id="carousel" aria-labelledby="heading-carousel">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 04 <span> / </span> Custom CSS</p>
+      <h2 id="heading-carousel">A moving window</h2>
+    </div>
+    <div class="instructions">
+      <p>Swipe across the prints, use the number links or focus the strip and press an arrow key. Watch the crop, the line and the selected number.</p>
+      <a href="#flow">Skip ahead ↓</a>
+    </div>
+  </div>
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>The step size depends on the number of slides. The moving crop follows each picture while the line and markers follow the entire track.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/horizontal-carousel/css/">Step indicator ↗</a><a href="https://scroll-driven-animations.style/demos/carousel-with-markers/css/">Markers ↗</a><a href="https://scroll-driven-animations.style/demos/parallax-carousel/css/">Window carousel ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Carousel.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__track&quot;</span> <span class="tok-attr">role</span><span class="tok-operator">=</span><span class="tok-string">&quot;region&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Landscape plates. Use the left and right arrow keys to browse.&quot;</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__plate&quot;</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">id</span><span class="tok-operator">=</span><span class="tok-string">&quot;carousel-</span><span class="tok-binding">{{ print.slug }}</span><span class="tok-string">&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__window&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__caption&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__number&quot;</span><span class="tok-operator">&gt;</span>Plate <span class="tok-binding">{{ print.no }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__title&quot;</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__inks&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;/</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">nav</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__markers&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Select a landscape plate&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">href</span><span class="tok-operator">=</span><span class="tok-string">&quot;#carousel-</span><span class="tok-binding">{{ print.slug }}</span><span class="tok-string">&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Plate </span><span class="tok-binding">{{ print.no }}</span><span class="tok-string">, </span><span class="tok-binding">{{ print.title }}</span><span class="tok-string">&quot;</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.no }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">a</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">nav</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+
+        <div>
+          <h3>carousel.css · 5,482 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.print-carousel</span> {
+  <span class="tok-attr">--plates</span>: <span class="tok-number">6</span>;
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">border</span>: <span class="tok-number">1px</span> solid currentColor;
+}
+
+<span class="tok-tag">.print-carousel__track</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">overflow-x</span>: auto;
+  <span class="tok-attr">overscroll-behavior-inline</span>: contain;
+  <span class="tok-attr">scroll-snap-type</span>: inline mandatory;
+  <span class="tok-attr">scrollbar-width</span>: thin;
+  <span class="tok-attr">scrollbar-color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>) <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+}
+
+<span class="tok-tag">.print-carousel__plate</span> {
+  <span class="tok-attr">flex</span>: <span class="tok-number">0</span> <span class="tok-number">0</span> <span class="tok-number">100%</span>;
+  <span class="tok-attr">min-width</span>: <span class="tok-number">0</span>;
+  <span class="tok-attr">margin</span>: <span class="tok-number">0</span>;
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">2fr</span>) <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>);
+  <span class="tok-attr">scroll-snap-align</span>: center;
+  <span class="tok-attr">scroll-margin-block-start</span>: <span class="tok-number">6rem</span>;
+}
+
+<span class="tok-tag">.print-carousel__window</span> {
+  <span class="tok-attr">position</span>: relative;
+  <span class="tok-attr">overflow</span>: hidden;
+  <span class="tok-attr">overflow</span>: clip;
+  <span class="tok-attr">aspect-ratio</span>: <span class="tok-number">7</span> / <span class="tok-number">5</span>;
+  <span class="tok-attr">align-self</span>: stretch;
+  <span class="tok-attr">width</span>: <span class="tok-number">100%</span>;
+}
+
+<span class="tok-tag">.print-carousel__window</span> <span class="tok-tag">img</span> {
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">inset</span>: <span class="tok-number">0</span>;
+  <span class="tok-attr">width</span>: <span class="tok-number">100%</span>;
+  <span class="tok-attr">height</span>: <span class="tok-number">100%</span>;
+  <span class="tok-attr">object-fit</span>: cover;
+}
+
+<span class="tok-tag">.print-carousel__caption</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">grid-template-rows</span>: auto <span class="tok-number">1fr</span> auto;
+  <span class="tok-attr">align-items</span>: center;
+  <span class="tok-attr">gap</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">padding</span>: <span class="tok-function">clamp</span>(<span class="tok-number">1.25rem</span>, <span class="tok-number">3.2vw</span>, <span class="tok-number">2.75rem</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--stock</span>);
+}
+
+<span class="tok-tag">.print-carousel__number</span> {
+  <span class="tok-attr">font</span>: .<span class="tok-number">8rem</span>/<span class="tok-number">1.3</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+  <span class="tok-attr">text-transform</span>: uppercase;
+  <span class="tok-attr">letter-spacing</span>: .<span class="tok-number">1em</span>;
+}
+
+<span class="tok-tag">.print-carousel__title</span> {
+  <span class="tok-attr">font</span>: italic <span class="tok-function">clamp</span>(<span class="tok-number">2.4rem</span>, <span class="tok-number">5vw</span>, <span class="tok-number">4.75rem</span>)/.<span class="tok-number">98</span> Georgia, serif;
+  <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">055em</span>;
+  <span class="tok-attr">overflow-wrap</span>: anywhere;
+  <span class="tok-attr">text-wrap</span>: balance;
+}
+
+<span class="tok-comment">/* A different strip of printer's inks accompanies each impression. */</span>
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">1</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#f6c2a9</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ff915f</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#646197</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">2</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#bee5ce</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ffae39</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#27847e</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#ffdeb0</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ffb049</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#c3432a</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">4</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#c8e3be</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#70a389</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#286253</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">5</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#b0e8d7</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#e4845f</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#145961</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#dcd9ef</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ec969e</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#453879</span> }
+
+<span class="tok-tag">.print-carousel__inks</span> {
+  <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">100%</span>, <span class="tok-number">10rem</span>);
+  <span class="tok-attr">aspect-ratio</span>: <span class="tok-number">6</span> / <span class="tok-number">1</span>;
+  <span class="tok-attr">background</span>: <span class="tok-function">linear-gradient</span>(<span class="tok-number">90deg</span>, <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>) <span class="tok-number">25%</span>, <span class="tok-function">var</span>(<span class="tok-attr">--mid</span>) <span class="tok-number">25%</span> <span class="tok-number">50%</span>, <span class="tok-function">var</span>(<span class="tok-attr">--dark</span>) <span class="tok-number">50%</span> <span class="tok-number">75%</span>, <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>) <span class="tok-number">75%</span>);
+}
+
+<span class="tok-tag">.print-carousel__markers</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">repeat</span>(<span class="tok-function">var</span>(<span class="tok-attr">--plates</span>), <span class="tok-number">1fr</span>);
+  <span class="tok-attr">position</span>: relative;
+  <span class="tok-attr">isolation</span>: isolate;
+  <span class="tok-attr">border-top</span>: <span class="tok-number">1px</span> solid currentColor;
+}
+
+<span class="tok-tag">.print-carousel__markers</span> <span class="tok-tag">a</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">place-items</span>: center;
+  <span class="tok-attr">min-height</span>: <span class="tok-number">3.25rem</span>;
+  <span class="tok-attr">color</span>: inherit;
+  <span class="tok-attr">font</span>: <span class="tok-number">600</span> .<span class="tok-number">9rem</span>/<span class="tok-number">1</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+  <span class="tok-attr">text-decoration</span>: none;
+}
+
+<span class="tok-tag">.print-carousel__markers</span> a + <span class="tok-tag">a</span> { <span class="tok-attr">border-inline-start</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#112e2940</span> }
+<span class="tok-tag">.print-carousel__markers</span> <span class="tok-attr">a</span>:<span class="tok-tag">hover</span> { <span class="tok-attr">text-decoration</span>: underline; <span class="tok-attr">text-underline-offset</span>: .<span class="tok-number">3em</span> }
+<span class="tok-tag">.print-carousel__markers</span> <span class="tok-attr">a</span>:<span class="tok-tag">focus-visible</span> { <span class="tok-attr">outline</span>: <span class="tok-number">3px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>); <span class="tok-attr">outline-offset</span>: <span class="tok-number">-5px</span> }
+<span class="tok-attr">.print-carousel__track</span>:<span class="tok-tag">focus-visible</span> { <span class="tok-attr">outline</span>: <span class="tok-number">3px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>); <span class="tok-attr">outline-offset</span>: <span class="tok-number">4px</span> }
+
+<span class="tok-keyword">@media</span> (<span class="tok-attr">max-width</span>: <span class="tok-number">42rem</span>) {
+  <span class="tok-tag">.print-carousel__plate</span> { <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>) }
+  <span class="tok-tag">.print-carousel__window</span> { <span class="tok-attr">aspect-ratio</span>: <span class="tok-number">4</span> / <span class="tok-number">3</span> }
+  <span class="tok-tag">.print-carousel__caption</span> {
+    <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>) auto;
+    <span class="tok-attr">grid-template-rows</span>: auto auto;
+    <span class="tok-attr">gap</span>: .<span class="tok-number">45rem</span> .<span class="tok-number">8rem</span>;
+    <span class="tok-attr">padding</span>: <span class="tok-number">1.15rem</span>;
+  }
+  <span class="tok-tag">.print-carousel__number</span> { <span class="tok-attr">font-size</span>: .<span class="tok-number">72rem</span> }
+  <span class="tok-tag">.print-carousel__title</span> { <span class="tok-attr">grid-row</span>: <span class="tok-number">2</span>; <span class="tok-attr">font-size</span>: <span class="tok-function">clamp</span>(<span class="tok-number">1.85rem</span>, <span class="tok-number">7vw</span>, <span class="tok-number">2.5rem</span>) }
+  <span class="tok-tag">.print-carousel__inks</span> { <span class="tok-attr">grid-row</span>: <span class="tok-number">1</span> / <span class="tok-number">3</span>; <span class="tok-attr">grid-column</span>: <span class="tok-number">2</span>; <span class="tok-attr">width</span>: <span class="tok-function">clamp</span>(<span class="tok-number">4rem</span>, <span class="tok-number">17vw</span>, <span class="tok-number">6rem</span>); <span class="tok-attr">aspect-ratio</span>: <span class="tok-number">4</span> }
+}
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-tag">.print-carousel__track</span> { <span class="tok-attr">scroll-behavior</span>: smooth }
+
+  <span class="tok-comment">/* Each print drifts inside its own aperture as the plate crosses the track. */</span>
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--plate</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--plate</span>) {
+    <span class="tok-tag">.print-carousel__plate</span> { <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--plate</span> inline }
+    <span class="tok-tag">.print-carousel__window</span> <span class="tok-tag">img</span> {
+      <span class="tok-attr">animation</span>: print-carousel-pan auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--plate</span>;
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">print-carousel-pan</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">-8%</span>) <span class="tok-function">scale</span>(<span class="tok-number">1.17</span>) }
+      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">8%</span>) <span class="tok-function">scale</span>(<span class="tok-number">1.17</span>) }
+    }
+  }
+
+  <span class="tok-comment">/* The marker strip is a sibling of the scroller. Both indicators use its
+     timeline. One follows the drag and the other picks the nearest plate. */</span>
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">timeline-scope</span>: <span class="tok-attr">--plates</span>) <span class="tok-function">and</span> (<span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--plates</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--plates</span>) {
+    <span class="tok-tag">.print-carousel</span> { <span class="tok-attr">timeline-scope</span>: <span class="tok-attr">--plates</span> }
+    <span class="tok-tag">.print-carousel__track</span> { <span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--plates</span> inline }
+    <span class="tok-attr">.print-carousel__markers</span>::before,
+    <span class="tok-attr">.print-carousel__markers</span>::<span class="tok-tag">after</span> {
+      <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+      <span class="tok-attr">position</span>: absolute;
+      <span class="tok-attr">inset-inline-start</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">inset-block-end</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">pointer-events</span>: none;
+      <span class="tok-attr">animation</span>: print-carousel-progress auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--plates</span>;
+    }
+    <span class="tok-attr">.print-carousel__markers</span>::<span class="tok-tag">before</span> {
+      <span class="tok-attr">width</span>: <span class="tok-number">100%</span>;
+      <span class="tok-attr">height</span>: <span class="tok-number">3px</span>;
+      <span class="tok-attr">background</span>: currentColor;
+      <span class="tok-attr">transform-origin</span>: left;
+    }
+    <span class="tok-attr">.print-carousel__markers</span>::<span class="tok-tag">after</span> {
+      <span class="tok-attr">z-index</span>: <span class="tok-number">-1</span>;
+      <span class="tok-attr">width</span>: <span class="tok-function">calc</span>(<span class="tok-number">100%</span> / <span class="tok-function">var</span>(<span class="tok-attr">--plates</span>));
+      <span class="tok-attr">height</span>: <span class="tok-number">100%</span>;
+      <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+      <span class="tok-attr">animation-name</span>: print-carousel-current;
+      <span class="tok-attr">animation-timing-function</span>: step-end;
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">print-carousel-progress</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">transform</span>: <span class="tok-function">scaleX</span>(<span class="tok-function">calc</span>(<span class="tok-number">1</span> / <span class="tok-function">var</span>(<span class="tok-attr">--plates</span>))) }
+      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">scaleX</span>(<span class="tok-number">1</span>) }
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">print-carousel-current</span> {
+      <span class="tok-number">0%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">0</span>) }
+      <span class="tok-number">10%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">100%</span>) }
+      <span class="tok-number">30%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">200%</span>) }
+      <span class="tok-number">50%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">300%</span>) }
+      <span class="tok-number">70%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">400%</span>) }
+      <span class="tok-number">90%</span>, <span class="tok-number">100%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">500%</span>) }
+    }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="stage">
+
+
+    <div class="print-carousel">
+  <div class="print-carousel__track" role="region" aria-label="Landscape plates. Use the left and right arrow keys to browse." tabindex="0">
+    <figure class="print-carousel__plate" id="carousel-dawn">
+      <div class="print-carousel__window">
+        <img src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720">
+      </div>
+      <figcaption class="print-carousel__caption">
+        <span class="print-carousel__number">Plate 01</span>
+        <span class="print-carousel__title">First light</span>
+        <span class="print-carousel__inks" aria-hidden="true"></span>
+      </figcaption>
+    </figure><figure class="print-carousel__plate" id="carousel-marsh">
+      <div class="print-carousel__window">
+        <img src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720">
+      </div>
+      <figcaption class="print-carousel__caption">
+        <span class="print-carousel__number">Plate 02</span>
+        <span class="print-carousel__title">Still water</span>
+        <span class="print-carousel__inks" aria-hidden="true"></span>
+      </figcaption>
+    </figure><figure class="print-carousel__plate" id="carousel-dunes">
+      <div class="print-carousel__window">
+        <img src="/demos/kiem-scroll/prints/dunes.svg" alt="Sunlit ridges of sand sweeping across the dunes" width="960" height="720">
+      </div>
+      <figcaption class="print-carousel__caption">
+        <span class="print-carousel__number">Plate 03</span>
+        <span class="print-carousel__title">Wind lines</span>
+        <span class="print-carousel__inks" aria-hidden="true"></span>
+      </figcaption>
+    </figure><figure class="print-carousel__plate" id="carousel-pines">
+      <div class="print-carousel__window">
+        <img src="/demos/kiem-scroll/prints/pines.svg" alt="Birds flying over misty layers of pine trees" width="960" height="720">
+      </div>
+      <figcaption class="print-carousel__caption">
+        <span class="print-carousel__number">Plate 04</span>
+        <span class="print-carousel__title">In the pines</span>
+        <span class="print-carousel__inks" aria-hidden="true"></span>
+      </figcaption>
+    </figure><figure class="print-carousel__plate" id="carousel-falls">
+      <div class="print-carousel__window">
+        <img src="/demos/kiem-scroll/prints/falls.svg" alt="A waterfall between sandstone cliffs" width="960" height="720">
+      </div>
+      <figcaption class="print-carousel__caption">
+        <span class="print-carousel__number">Plate 05</span>
+        <span class="print-carousel__title">White water</span>
+        <span class="print-carousel__inks" aria-hidden="true"></span>
+      </figcaption>
+    </figure><figure class="print-carousel__plate" id="carousel-dusk">
+      <div class="print-carousel__window">
+        <img src="/demos/kiem-scroll/prints/dusk.svg" alt="A sailboat below a full moon and a shooting star" width="960" height="720">
+      </div>
+      <figcaption class="print-carousel__caption">
+        <span class="print-carousel__number">Plate 06</span>
+        <span class="print-carousel__title">The late tide</span>
+        <span class="print-carousel__inks" aria-hidden="true"></span>
+      </figcaption>
+    </figure>
+  </div>
+  <nav class="print-carousel__markers" aria-label="Select a landscape plate">
+    <a href="#carousel-dawn" aria-label="Plate 01, First light">01</a><a href="#carousel-marsh" aria-label="Plate 02, Still water">02</a><a href="#carousel-dunes" aria-label="Plate 03, Wind lines">03</a><a href="#carousel-pines" aria-label="Plate 04, In the pines">04</a><a href="#carousel-falls" aria-label="Plate 05, White water">05</a><a href="#carousel-dusk" aria-label="Plate 06, The late tide">06</a>
+  </nav>
+</div>
+
+
+
+  </div>
+
+
+
+
+</section><section class="study" id="flow" aria-labelledby="heading-flow">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 05 <span> / </span> Custom CSS</p>
+      <h2 id="heading-flow">On the shelf</h2>
+    </div>
+    <div class="instructions">
+      <p>Slide the row sideways. A print faces you as it crosses the center and turns away as it leaves.</p>
+      <a href="#stack">Skip ahead ↓</a>
+    </div>
+  </div>
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>The width of a print, the overlap and the viewing angle work together. This component keeps its perspective and inline timeline in one stylesheet.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/cover-flow/css/">Cover Flow ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Flow.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__track&quot;</span> <span class="tok-attr">role</span><span class="tok-operator">=</span><span class="tok-string">&quot;region&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Print rack. Use the left and right arrow keys to center a print.&quot;</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__slot&quot;</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">id</span><span class="tok-operator">=</span><span class="tok-string">&quot;flow-</span><span class="tok-binding">{{ print.slug }}</span><span class="tok-string">&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__mount&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span> <span class="tok-attr">loading</span><span class="tok-operator">=</span><span class="tok-string">&quot;lazy&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+          <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+          <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.no }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;/</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">nav</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__index&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Choose a print to center&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">href</span><span class="tok-operator">=</span><span class="tok-string">&quot;#flow-</span><span class="tok-binding">{{ print.slug }}</span><span class="tok-string">&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Center print </span><span class="tok-binding">{{ print.no }}</span><span class="tok-string">, </span><span class="tok-binding">{{ print.title }}</span><span class="tok-string">&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-binding">{{ print.no }}</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">a</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">nav</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+
+        <div>
+          <h3>flow.css · 3,942 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.print-flow</span> {
+  <span class="tok-attr">position</span>: relative;
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">radial-gradient</span>(ellipse at <span class="tok-number">50%</span> <span class="tok-number">35%</span>, <span class="tok-number">#41615a</span>, <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>) <span class="tok-number">70%</span>);
+}
+
+<span class="tok-comment">/* The index mark stays still while the prints turn beneath it. */</span>
+<span class="tok-attr">.print-flow</span>::<span class="tok-tag">before</span> {
+  <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">inset</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">85rem</span>, <span class="tok-number">2.2vw</span>, <span class="tok-number">1.8rem</span>) <span class="tok-number">0</span> auto;
+  <span class="tok-attr">margin</span>: auto;
+  <span class="tok-attr">width</span>: <span class="tok-number">1.15rem</span>;
+  <span class="tok-attr">height</span>: .<span class="tok-number">65rem</span>;
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+  <span class="tok-attr">clip-path</span>: <span class="tok-function">polygon</span>(<span class="tok-number">0</span> <span class="tok-number">0</span>, <span class="tok-number">100%</span> <span class="tok-number">0</span>, <span class="tok-number">50%</span> <span class="tok-number">100%</span>);
+}
+
+<span class="tok-tag">.print-flow__track</span> {
+  <span class="tok-attr">--slot</span>: <span class="tok-number">43%</span>;
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">padding-block</span>: <span class="tok-function">clamp</span>(<span class="tok-number">2.7rem</span>, <span class="tok-number">6vw</span>, <span class="tok-number">5rem</span>) <span class="tok-function">clamp</span>(<span class="tok-number">2rem</span>, <span class="tok-number">4vw</span>, <span class="tok-number">3.5rem</span>);
+  <span class="tok-attr">overflow-x</span>: auto;
+  <span class="tok-attr">overflow-y</span>: hidden;
+  <span class="tok-attr">overscroll-behavior-inline</span>: contain;
+  <span class="tok-attr">scroll-snap-type</span>: inline mandatory;
+  <span class="tok-attr">scrollbar-color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>) transparent;
+  <span class="tok-attr">scrollbar-width</span>: thin;
+  <span class="tok-attr">isolation</span>: isolate;
+}
+
+<span class="tok-tag">.print-flow__slot</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">align-items</span>: center;
+  <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>);
+  <span class="tok-attr">flex</span>: <span class="tok-number">0</span> <span class="tok-number">0</span> <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>);
+  <span class="tok-attr">min-width</span>: <span class="tok-number">0</span>;
+  <span class="tok-attr">scroll-snap-align</span>: center;
+  <span class="tok-attr">scroll-margin-block-start</span>: <span class="tok-number">9rem</span>;
+}
+
+<span class="tok-attr">.print-flow__slot</span>:<span class="tok-tag">first-child</span> { <span class="tok-attr">margin-inline-start</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>)) / <span class="tok-number">2</span>) }
+<span class="tok-attr">.print-flow__slot</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">margin-inline-end</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>)) / <span class="tok-number">2</span>) }
+<span class="tok-attr">.print-flow__slot</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3</span>) { <span class="tok-attr">scroll-initial-target</span>: nearest }
+
+<span class="tok-tag">.print-flow__mount</span> {
+  <span class="tok-attr">position</span>: relative;
+  <span class="tok-attr">box-sizing</span>: border-box;
+  <span class="tok-attr">width</span>: <span class="tok-number">94%</span>;
+  <span class="tok-attr">margin</span>: <span class="tok-number">0</span> auto;
+  <span class="tok-attr">padding</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">65rem</span>, <span class="tok-number">1.45vw</span>, <span class="tok-number">1.25rem</span>);
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">box-shadow</span>: <span class="tok-number">0</span> <span class="tok-number">2px</span> <span class="tok-number">0</span> <span class="tok-number">#c4bdab</span>, <span class="tok-number">0</span> <span class="tok-number">1.25rem</span> <span class="tok-number">1.5rem</span> <span class="tok-number">-1rem</span> <span class="tok-number">#041a18bf</span>;
+}
+
+<span class="tok-tag">.print-flow__mount</span> <span class="tok-tag">img</span> {
+  <span class="tok-attr">display</span>: block;
+  <span class="tok-attr">width</span>: <span class="tok-number">100%</span>;
+  <span class="tok-attr">height</span>: auto;
+  <span class="tok-attr">aspect-ratio</span>: <span class="tok-number">4</span> / <span class="tok-number">3</span>;
+}
+
+<span class="tok-tag">.print-flow__mount</span> <span class="tok-tag">figcaption</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">align-items</span>: baseline;
+  <span class="tok-attr">justify-content</span>: space-between;
+  <span class="tok-attr">gap</span>: .<span class="tok-number">5rem</span>;
+  <span class="tok-attr">padding-top</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">75rem</span>, <span class="tok-number">1.7vw</span>, <span class="tok-number">1.5rem</span>);
+  <span class="tok-attr">font</span>: italic <span class="tok-function">clamp</span>(<span class="tok-number">1.25rem</span>, <span class="tok-number">2.75vw</span>, <span class="tok-number">2.2rem</span>)/<span class="tok-number">1</span> Georgia, serif;
+  <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">045em</span>;
+  <span class="tok-attr">overflow-wrap</span>: anywhere;
+}
+
+<span class="tok-tag">.print-flow__mount</span> figcaption <span class="tok-attr">span</span>:<span class="tok-tag">last-child</span> {
+  <span class="tok-attr">font</span>: .<span class="tok-number">8rem</span>/<span class="tok-number">1</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+  <span class="tok-attr">letter-spacing</span>: normal;
+}
+
+<span class="tok-tag">.print-flow__index</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">justify-content</span>: center;
+  <span class="tok-attr">padding</span>: .<span class="tok-number">5rem</span> <span class="tok-number">0</span> <span class="tok-number">1.25rem</span>;
+  <span class="tok-attr">gap</span>: <span class="tok-function">clamp</span>(<span class="tok-number">0rem</span>, <span class="tok-number">1vw</span>, <span class="tok-number">1rem</span>);
+}
+
+<span class="tok-tag">.print-flow__index</span> <span class="tok-tag">a</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">place-items</span>: center;
+  <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">14%</span>, <span class="tok-number">3rem</span>);
+  <span class="tok-attr">min-height</span>: <span class="tok-number">2.75rem</span>;
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">text-decoration</span>: none;
+  <span class="tok-attr">border-bottom</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#f7f4e980</span>;
+  <span class="tok-attr">font</span>: .<span class="tok-number">9rem</span>/<span class="tok-number">1</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+}
+
+<span class="tok-tag">.print-flow__index</span> <span class="tok-attr">a</span>:<span class="tok-function">is</span>(:hover, :focus-visible) {
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+  <span class="tok-attr">border-color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+}
+
+<span class="tok-attr">.print-flow__track</span>:<span class="tok-tag">focus-visible</span> { <span class="tok-attr">outline</span>: <span class="tok-number">3px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>); <span class="tok-attr">outline-offset</span>: <span class="tok-number">-5px</span> }
+<span class="tok-tag">.print-flow__index</span> <span class="tok-attr">a</span>:<span class="tok-tag">focus-visible</span> { <span class="tok-attr">outline</span>: <span class="tok-number">2px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>); <span class="tok-attr">outline-offset</span>: <span class="tok-number">3px</span> }
+
+<span class="tok-keyword">@media</span> (<span class="tok-attr">max-width</span>: <span class="tok-number">42rem</span>) {
+  <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">--slot</span>: <span class="tok-number">75%</span> }
+}
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">scroll-behavior</span>: smooth }
+
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--print-turn</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">view-timeline-inset</span>: <span class="tok-number">20%</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--print-turn</span>) {
+    <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">--slot</span>: <span class="tok-number">28%</span> }
+
+    <span class="tok-comment">/* Restrict the measured viewport to one slot in the center. Each print
+       turns over two snap intervals, regardless of the viewport width. */</span>
+    <span class="tok-tag">.print-flow__slot</span> {
+      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--print-turn</span> inline;
+      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>)) / <span class="tok-number">2</span>);
+    }
+
+    <span class="tok-comment">/* Transform the mount, leaving its measured snap target in place. */</span>
+    <span class="tok-tag">.print-flow__mount</span> {
+      <span class="tok-attr">width</span>: <span class="tok-number">150%</span>;
+      <span class="tok-attr">margin-inline</span>: <span class="tok-number">-25%</span>;
+      <span class="tok-attr">animation</span>: print-flow-turn auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--print-turn</span>;
+    }
+
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">print-flow-turn</span> {
+      <span class="tok-number">0%</span> {
+        <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">-55deg</span>) <span class="tok-function">scale</span>(.<span class="tok-number">8</span>);
+      }
+      <span class="tok-number">50%</span> {
+        <span class="tok-attr">z-index</span>: <span class="tok-number">10</span>;
+        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">0deg</span>) <span class="tok-function">scale</span>(<span class="tok-number">1</span>);
+      }
+      <span class="tok-number">100%</span> {
+        <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">55deg</span>) <span class="tok-function">scale</span>(.<span class="tok-number">8</span>);
+      }
+    }
+
+    <span class="tok-keyword">@media</span> (<span class="tok-attr">max-width</span>: <span class="tok-number">42rem</span>) {
+      <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">--slot</span>: <span class="tok-number">49%</span> }
+    }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="stage">
+
+
+
+    <div class="print-flow">
+  <div class="print-flow__track" role="region" aria-label="Print rack. Use the left and right arrow keys to center a print." tabindex="0">
+    <div class="print-flow__slot" id="flow-dawn">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>First light</span>
+          <span>01</span>
+        </figcaption>
+      </figure>
+    </div><div class="print-flow__slot" id="flow-marsh">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>Still water</span>
+          <span>02</span>
+        </figcaption>
+      </figure>
+    </div><div class="print-flow__slot" id="flow-dunes">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/dunes.svg" alt="Sunlit ridges of sand sweeping across the dunes" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>Wind lines</span>
+          <span>03</span>
+        </figcaption>
+      </figure>
+    </div><div class="print-flow__slot" id="flow-pines">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/pines.svg" alt="Birds flying over misty layers of pine trees" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>In the pines</span>
+          <span>04</span>
+        </figcaption>
+      </figure>
+    </div><div class="print-flow__slot" id="flow-falls">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/falls.svg" alt="A waterfall between sandstone cliffs" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>White water</span>
+          <span>05</span>
+        </figcaption>
+      </figure>
+    </div><div class="print-flow__slot" id="flow-dusk">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/dusk.svg" alt="A sailboat below a full moon and a shooting star" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>The late tide</span>
+          <span>06</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <nav class="print-flow__index" aria-label="Choose a print to center">
+    <a href="#flow-dawn" aria-label="Center print 01, First light">
+      01
+    </a><a href="#flow-marsh" aria-label="Center print 02, Still water">
+      02
+    </a><a href="#flow-dunes" aria-label="Center print 03, Wind lines">
+      03
+    </a><a href="#flow-pines" aria-label="Center print 04, In the pines">
+      04
+    </a><a href="#flow-falls" aria-label="Center print 05, White water">
+      05
+    </a><a href="#flow-dusk" aria-label="Center print 06, The late tide">
+      06
+    </a>
+  </nav>
+</div>
+
+
+  </div>
+
+
+
+
+</section><section class="study" id="stack" aria-labelledby="heading-stack">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 06 <span> / </span> Custom CSS</p>
+      <h2 id="heading-stack">Six in a stack</h2>
+    </div>
+    <div class="instructions">
+      <p>Scroll down slowly. Look for the top edge of each print as the next one settles over it.</p>
+      <a href="#strip">Skip ahead ↓</a>
+    </div>
+  </div>
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>Sticky positioning keeps the stack in place. The amount each card shrinks depends on how many cards still have to arrive.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/stacking-cards/css/">Stacking cards ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Stack.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">ol</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-stack&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Print collection&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">li</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>Plate <span class="tok-binding">{{ print.no }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">strong</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">strong</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span>4 × 3<span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;/</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">li</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">ol</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+
+        <div>
+          <h3>stack.css · 2,651 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.study-stack</span> {
+  <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">90%</span>, <span class="tok-number">72rem</span>);
+  <span class="tok-attr">margin-inline</span>: auto;
+  <span class="tok-attr">list-style</span>: none;
+}
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-tag">li</span> { <span class="tok-attr">padding-bottom</span>: <span class="tok-number">2rem</span>; <span class="tok-attr">--stock</span>: <span class="tok-number">#ffcd8b</span> }
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">2</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#bbdfd6</span>; <span class="tok-attr">--row</span>: <span class="tok-number">1</span> }
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#fed899</span>; <span class="tok-attr">--row</span>: <span class="tok-number">2</span> }
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">4</span>) { <span class="tok-attr">--stock</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>); <span class="tok-attr">--row</span>: <span class="tok-number">3</span> }
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">5</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#b7d6ef</span>; <span class="tok-attr">--row</span>: <span class="tok-number">4</span> }
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#d3c7f5</span>; <span class="tok-attr">--row</span>: <span class="tok-number">5</span> }
+<span class="tok-tag">.study-stack</span> <span class="tok-tag">figure</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">2fr</span>) <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">3fr</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--stock</span>);
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+  <span class="tok-attr">border</span>: <span class="tok-number">1px</span> solid currentColor;
+  <span class="tok-attr">border-radius</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">overflow</span>: clip;
+}
+<span class="tok-tag">.study-stack</span> <span class="tok-tag">figcaption</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">flex-direction</span>: column;
+  <span class="tok-attr">justify-content</span>: space-between;
+  <span class="tok-attr">align-items</span>: flex-start;
+  <span class="tok-attr">padding</span>: <span class="tok-function">clamp</span>(<span class="tok-number">1rem</span>, <span class="tok-number">3vw</span>, <span class="tok-number">3rem</span>);
+  <span class="tok-attr">font</span>: .<span class="tok-number">78rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+  <span class="tok-attr">text-transform</span>: uppercase;
+  <span class="tok-attr">letter-spacing</span>: .<span class="tok-number">07em</span>;
+}
+<span class="tok-tag">.study-stack</span> <span class="tok-tag">strong</span> {
+  <span class="tok-attr">font</span>: <span class="tok-number">500</span> <span class="tok-function">min</span>(<span class="tok-number">5vw</span>, <span class="tok-number">7svh</span>, <span class="tok-number">4rem</span>)/.<span class="tok-number">98</span> Helvetica, sans-serif;
+  <span class="tok-attr">text-transform</span>: none;
+  <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">06em</span>;
+  <span class="tok-attr">text-wrap</span>: balance;
+  <span class="tok-attr">overflow-wrap</span>: anywhere;
+}
+<span class="tok-tag">.study-stack</span> <span class="tok-tag">img</span> { <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto; <span class="tok-attr">display</span>: block; <span class="tok-attr">align-self</span>: stretch; <span class="tok-attr">object-fit</span>: cover }
+<span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">44rem</span>) {
+  <span class="tok-tag">.study-stack</span> <span class="tok-tag">figure</span> { <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>) }
+  <span class="tok-tag">.study-stack</span> <span class="tok-tag">figcaption</span> { <span class="tok-attr">flex-direction</span>: row; <span class="tok-attr">align-items</span>: center; <span class="tok-attr">gap</span>: .<span class="tok-number">75rem</span> }
+  <span class="tok-tag">.study-stack</span> <span class="tok-attr">span</span>:<span class="tok-tag">first-child</span> { <span class="tok-attr">white-space</span>: nowrap; <span class="tok-attr">font-size</span>: .<span class="tok-number">65rem</span> }
+  <span class="tok-tag">.study-stack</span> <span class="tok-attr">span</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">display</span>: none }
+  <span class="tok-tag">.study-stack</span> <span class="tok-tag">strong</span> { <span class="tok-attr">text-align</span>: right }
+}
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) <span class="tok-function">and</span> (<span class="tok-attr">min-height</span>: <span class="tok-number">32rem</span>) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--stack</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--stack</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: exit-crossing <span class="tok-number">0%</span> exit-crossing <span class="tok-number">100%</span>) {
+    <span class="tok-tag">.study-stack</span> {
+      <span class="tok-attr">--lead</span>: <span class="tok-function">max</span>(<span class="tok-number">5rem</span>, <span class="tok-number">14svh</span>);
+      <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">90%</span>, <span class="tok-number">72rem</span>, <span class="tok-number">123svh</span>);
+      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--stack</span> block;
+      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lead</span>) <span class="tok-number">0</span>;
+    }
+    <span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">44rem</span>) {
+      <span class="tok-tag">.study-stack</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">90%</span>, <span class="tok-number">54svh</span>) }
+    }
+    <span class="tok-tag">.study-stack</span> &gt; <span class="tok-tag">li</span> {
+      <span class="tok-attr">--row</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">position</span>: sticky;
+      <span class="tok-attr">top</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--lead</span>) + <span class="tok-function">var</span>(<span class="tok-attr">--row</span>) * <span class="tok-number">2.4svh</span>);
+      <span class="tok-attr">padding-bottom</span>: <span class="tok-number">12svh</span>;
+    }
+    <span class="tok-comment">/* Each of the six equal rows gets one sixth of the list's crossing. */</span>
+    <span class="tok-tag">.study-stack</span> <span class="tok-tag">figure</span> {
+      <span class="tok-attr">transform-origin</span>: <span class="tok-number">50%</span> <span class="tok-number">0</span>;
+      <span class="tok-attr">animation</span>: stack-recede <span class="tok-number">1ms</span> linear forwards;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--stack</span>;
+      <span class="tok-attr">animation-range</span>: exit-crossing <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--row</span>) * <span class="tok-number">100%</span> / <span class="tok-number">6</span>)
+                      exit-crossing <span class="tok-function">calc</span>((<span class="tok-function">var</span>(<span class="tok-attr">--row</span>) + <span class="tok-number">1</span>) * <span class="tok-number">100%</span> / <span class="tok-number">6</span>);
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">stack-recede</span> {
+      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">scale</span>(<span class="tok-function">calc</span>(.<span class="tok-number">80</span> + <span class="tok-function">var</span>(<span class="tok-attr">--row</span>) * .<span class="tok-number">04</span>)) }
+    }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="stage">
+
+
+
+
+
+  </div>
+  <ol class="study-stack" aria-label="Print collection">
+  <li>
+    <figure>
+      <figcaption>
+        <span>Plate 01</span>
+        <strong>First light</strong>
+        <span aria-hidden="true">4 × 3</span>
+      </figcaption>
+      <img src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720">
+    </figure>
+  </li><li>
+    <figure>
+      <figcaption>
+        <span>Plate 02</span>
+        <strong>Still water</strong>
+        <span aria-hidden="true">4 × 3</span>
+      </figcaption>
+      <img src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720">
+    </figure>
+  </li><li>
+    <figure>
+      <figcaption>
+        <span>Plate 03</span>
+        <strong>Wind lines</strong>
+        <span aria-hidden="true">4 × 3</span>
+      </figcaption>
+      <img src="/demos/kiem-scroll/prints/dunes.svg" alt="Sunlit ridges of sand sweeping across the dunes" width="960" height="720">
+    </figure>
+  </li><li>
+    <figure>
+      <figcaption>
+        <span>Plate 04</span>
+        <strong>In the pines</strong>
+        <span aria-hidden="true">4 × 3</span>
+      </figcaption>
+      <img src="/demos/kiem-scroll/prints/pines.svg" alt="Birds flying over misty layers of pine trees" width="960" height="720">
+    </figure>
+  </li><li>
+    <figure>
+      <figcaption>
+        <span>Plate 05</span>
+        <strong>White water</strong>
+        <span aria-hidden="true">4 × 3</span>
+      </figcaption>
+      <img src="/demos/kiem-scroll/prints/falls.svg" alt="A waterfall between sandstone cliffs" width="960" height="720">
+    </figure>
+  </li><li>
+    <figure>
+      <figcaption>
+        <span>Plate 06</span>
+        <strong>The late tide</strong>
+        <span aria-hidden="true">4 × 3</span>
+      </figcaption>
+      <img src="/demos/kiem-scroll/prints/dusk.svg" alt="A sailboat below a full moon and a shooting star" width="960" height="720">
+    </figure>
+  </li>
+</ol>
+
+
+
+
+</section><section class="study" id="strip" aria-labelledby="heading-strip">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 07 <span> / </span> Custom CSS</p>
+      <h2 id="heading-strip">Across the landscape</h2>
+    </div>
+    <div class="instructions">
+      <p>Keep scrolling down. The strip takes a sideways turn, then returns you to the page.</p>
+      <a href="#columns">Skip ahead ↓</a>
+    </div>
+  </div>
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>The travel distance comes from the width of the strip. A named view timeline limits the sideways movement to this part of the page.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/horizontal-section/css/">Horizontal section ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Strip.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-strip&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-strip-frame&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-strip-track&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.no }}</span> / 06<span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+
+        <div>
+          <h3>strip.css · 1,845 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.study-strip</span> {
+  <span class="tok-attr">--gutter</span>: <span class="tok-function">clamp</span>(<span class="tok-number">1rem</span>, <span class="tok-number">3vw</span>, <span class="tok-number">3rem</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+}
+<span class="tok-tag">.study-strip-track</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">repeat</span>(auto-fit, <span class="tok-function">minmax</span>(<span class="tok-function">min</span>(<span class="tok-number">100%</span>, <span class="tok-number">22rem</span>), <span class="tok-number">1fr</span>));
+  <span class="tok-attr">padding</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gutter</span>);
+  <span class="tok-attr">gap</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gutter</span>);
+}
+<span class="tok-tag">.study-strip</span> <span class="tok-tag">img</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto }
+<span class="tok-tag">.study-strip</span> <span class="tok-tag">figcaption</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">justify-content</span>: space-between;
+  <span class="tok-attr">align-items</span>: baseline;
+  <span class="tok-attr">gap</span>: .<span class="tok-number">75rem</span>;
+  <span class="tok-attr">padding-top</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">font-size</span>: <span class="tok-function">clamp</span>(<span class="tok-number">1.2rem</span>, <span class="tok-number">2.4vw</span>, <span class="tok-number">2rem</span>);
+  <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">04em</span>;
+}
+<span class="tok-tag">.study-strip</span> <span class="tok-tag">span</span> {
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+  <span class="tok-attr">white-space</span>: nowrap;
+  <span class="tok-attr">font</span>: .<span class="tok-number">75rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+  <span class="tok-attr">letter-spacing</span>: .<span class="tok-number">05em</span>;
+}
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) <span class="tok-function">and</span> (<span class="tok-attr">min-height</span>: <span class="tok-number">32rem</span>) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--strip</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--strip</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: contain) <span class="tok-function">and</span> (<span class="tok-attr">width</span>: <span class="tok-number">1cqw</span>) {
+    <span class="tok-tag">.study-strip</span> {
+      <span class="tok-attr">--print-width</span>: <span class="tok-function">max</span>(<span class="tok-number">18vw</span>, <span class="tok-function">min</span>(<span class="tok-number">78vw</span>, <span class="tok-number">74svh</span>, <span class="tok-number">49rem</span>));
+      <span class="tok-comment">/* Six prints, five gaps and two margins. Reserve a pixel per pixel of travel. */</span>
+      <span class="tok-attr">height</span>: <span class="tok-function">calc</span>(<span class="tok-number">100dvh</span> + <span class="tok-number">6</span> * <span class="tok-function">var</span>(<span class="tok-attr">--print-width</span>) + <span class="tok-number">7</span> * <span class="tok-function">var</span>(<span class="tok-attr">--gutter</span>) - <span class="tok-number">100vw</span>);
+      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--strip</span> block;
+      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-number">0</span>;
+    }
+    <span class="tok-tag">.study-strip-frame</span> {
+      <span class="tok-attr">position</span>: sticky;
+      <span class="tok-attr">top</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">height</span>: <span class="tok-number">100dvh</span>;
+      <span class="tok-attr">overflow</span>: clip;
+      <span class="tok-attr">display</span>: flex;
+      <span class="tok-attr">align-items</span>: center;
+      <span class="tok-attr">padding-top</span>: <span class="tok-number">4rem</span>;
+      <span class="tok-attr">container-type</span>: inline-size;
+    }
+    <span class="tok-tag">.study-strip-track</span> {
+      <span class="tok-attr">display</span>: flex;
+      <span class="tok-attr">flex</span>: none;
+      <span class="tok-attr">width</span>: max-content;
+      <span class="tok-attr">animation</span>: strip-pan <span class="tok-number">1ms</span> linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--strip</span>;
+      <span class="tok-attr">animation-range</span>: contain;
+    }
+    <span class="tok-tag">.study-strip</span> <span class="tok-tag">figure</span> { <span class="tok-attr">width</span>: <span class="tok-function">var</span>(<span class="tok-attr">--print-width</span>) }
+    <span class="tok-comment">/* The track's far edge finishes flush with the frame, including its gutter. */</span>
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">strip-pan</span> {
+      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-function">calc</span>(<span class="tok-number">100cqw</span> - <span class="tok-number">100%</span>)) }
+    }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="stage">
+
+
+
+
+
+  </div>
+
+  <div class="study-strip">
+  <div class="study-strip-frame">
+    <div class="study-strip-track">
+      <figure>
+        <img src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720">
+        <figcaption><span>01 / 06</span>First light</figcaption>
+      </figure><figure>
+        <img src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720">
+        <figcaption><span>02 / 06</span>Still water</figcaption>
+      </figure><figure>
+        <img src="/demos/kiem-scroll/prints/dunes.svg" alt="Sunlit ridges of sand sweeping across the dunes" width="960" height="720">
+        <figcaption><span>03 / 06</span>Wind lines</figcaption>
+      </figure><figure>
+        <img src="/demos/kiem-scroll/prints/pines.svg" alt="Birds flying over misty layers of pine trees" width="960" height="720">
+        <figcaption><span>04 / 06</span>In the pines</figcaption>
+      </figure><figure>
+        <img src="/demos/kiem-scroll/prints/falls.svg" alt="A waterfall between sandstone cliffs" width="960" height="720">
+        <figcaption><span>05 / 06</span>White water</figcaption>
+      </figure><figure>
+        <img src="/demos/kiem-scroll/prints/dusk.svg" alt="A sailboat below a full moon and a shooting star" width="960" height="720">
+        <figcaption><span>06 / 06</span>The late tide</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+
+
+</section><section class="study" id="columns" aria-labelledby="heading-columns">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 08 <span> / </span> Custom CSS</p>
+      <h2 id="heading-columns">Against the current</h2>
+    </div>
+    <div class="instructions">
+      <p>Follow the center column down the page. The two outer columns pass it in reverse.</p>
+      <a href="#objects">Skip ahead ↓</a>
+    </div>
+  </div>
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>This version tracks the section locally so it can sit anywhere in a longer story. The outer columns repeat the collection as decoration.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/reverse-scroll/css/">Reverse columns ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Columns.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-columns&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-columns-edge&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-columns-main&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.no }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-columns-edge&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+
+        <div>
+          <h3>columns.css · 2,166 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.study-columns</span> { <span class="tok-attr">--gap</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">5rem</span>, <span class="tok-number">1.6vw</span>, <span class="tok-number">1.5rem</span>) }
+<span class="tok-tag">.study-columns-main</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">repeat</span>(auto-fit, <span class="tok-function">minmax</span>(<span class="tok-function">min</span>(<span class="tok-number">100%</span>, <span class="tok-number">21rem</span>), <span class="tok-number">1fr</span>));
+  <span class="tok-attr">gap</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gap</span>);
+  <span class="tok-attr">padding-inline</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gap</span>);
+}
+<span class="tok-tag">.study-columns-edge</span> { <span class="tok-attr">display</span>: none }
+<span class="tok-tag">.study-columns</span> <span class="tok-tag">img</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto }
+<span class="tok-tag">.study-columns</span> <span class="tok-tag">figcaption</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">align-items</span>: baseline;
+  <span class="tok-attr">gap</span>: .<span class="tok-number">75rem</span>;
+  <span class="tok-attr">padding-block</span>: .<span class="tok-number">75rem</span>;
+  <span class="tok-attr">font-size</span>: <span class="tok-function">clamp</span>(<span class="tok-number">1rem</span>, <span class="tok-number">2vw</span>, <span class="tok-number">1.75rem</span>);
+  <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">035em</span>;
+}
+<span class="tok-tag">.study-columns</span> <span class="tok-tag">span</span> { <span class="tok-attr">font</span>: .<span class="tok-number">75rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>) }
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) <span class="tok-function">and</span> (<span class="tok-attr">min-height</span>: <span class="tok-number">32rem</span>) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--columns</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--columns</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: contain) {
+    <span class="tok-tag">.study-columns</span> {
+      <span class="tok-attr">display</span>: grid;
+      <span class="tok-attr">grid-template-columns</span>: <span class="tok-number">1fr</span> <span class="tok-number">2fr</span> <span class="tok-number">1fr</span>;
+      <span class="tok-attr">gap</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gap</span>);
+      <span class="tok-attr">overflow</span>: clip;
+      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--columns</span> block;
+      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-number">0</span>;
+    }
+    <span class="tok-tag">.study-columns</span> &gt; <span class="tok-tag">div</span> { <span class="tok-attr">min-width</span>: <span class="tok-number">0</span> }
+    <span class="tok-tag">.study-columns-main</span> {
+      <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>);
+      <span class="tok-attr">padding</span>: <span class="tok-number">0</span>;
+    }
+    <span class="tok-tag">.study-columns-edge</span> {
+      <span class="tok-comment">/* Only the decorative crops reverse. The labelled prints stay in reading order. */</span>
+      <span class="tok-attr">display</span>: flex;
+      <span class="tok-attr">flex-direction</span>: column-reverse;
+      <span class="tok-attr">gap</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gap</span>);
+      <span class="tok-attr">animation</span>: columns-counterflow <span class="tok-number">1ms</span> linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--columns</span>;
+      <span class="tok-attr">animation-range</span>: contain;
+    }
+    <span class="tok-tag">.study-columns-edge</span> <span class="tok-tag">img</span> {
+      <span class="tok-attr">flex</span>: <span class="tok-number">1</span> <span class="tok-number">1</span> <span class="tok-number">0</span>;
+      <span class="tok-attr">min-height</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">height</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">object-fit</span>: cover;
+      <span class="tok-attr">object-position</span>: <span class="tok-number">25%</span> <span class="tok-number">50%</span>;
+    }
+    <span class="tok-attr">.study-columns-edge</span>:last-child <span class="tok-tag">img</span> { <span class="tok-attr">object-position</span>: <span class="tok-number">75%</span> <span class="tok-number">50%</span> }
+    <span class="tok-attr">.study-columns-edge</span>:first-child <span class="tok-attr">img</span>:<span class="tok-tag">first-child</span> { <span class="tok-attr">order</span>: <span class="tok-number">1</span> }
+    <span class="tok-attr">.study-columns-edge</span>:last-child <span class="tok-attr">img</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">order</span>: <span class="tok-number">-1</span> }
+    <span class="tok-tag">.study-columns-main</span> <span class="tok-tag">img</span> { <span class="tok-attr">min-height</span>: <span class="tok-number">26svh</span>; <span class="tok-attr">object-fit</span>: cover }
+    <span class="tok-comment">/* Compensate for page travel, then move the same distance back down. */</span>
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">columns-counterflow</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateY</span>(<span class="tok-function">calc</span>(<span class="tok-number">100dvh</span> - <span class="tok-number">100%</span>)) }
+      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateY</span>(<span class="tok-function">calc</span>(<span class="tok-number">100%</span> - <span class="tok-number">100dvh</span>)) }
+    }
+    <span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">44rem</span>) {
+      <span class="tok-tag">.study-columns</span> { <span class="tok-attr">grid-template-columns</span>: <span class="tok-number">1fr</span> <span class="tok-number">4fr</span> <span class="tok-number">1fr</span> }
+    }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="stage">
+
+
+
+
+
+  </div>
+
+
+  <div class="study-columns">
+  <div class="study-columns-edge" aria-hidden="true">
+    <img src="/demos/kiem-scroll/prints/dawn.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/marsh.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/dunes.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/pines.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/falls.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/dusk.svg" alt="" width="960" height="720">
+  </div>
+  <div class="study-columns-main">
+    <figure>
+      <img src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720">
+      <figcaption><span>01</span>First light</figcaption>
+    </figure><figure>
+      <img src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720">
+      <figcaption><span>02</span>Still water</figcaption>
+    </figure><figure>
+      <img src="/demos/kiem-scroll/prints/dunes.svg" alt="Sunlit ridges of sand sweeping across the dunes" width="960" height="720">
+      <figcaption><span>03</span>Wind lines</figcaption>
+    </figure><figure>
+      <img src="/demos/kiem-scroll/prints/pines.svg" alt="Birds flying over misty layers of pine trees" width="960" height="720">
+      <figcaption><span>04</span>In the pines</figcaption>
+    </figure><figure>
+      <img src="/demos/kiem-scroll/prints/falls.svg" alt="A waterfall between sandstone cliffs" width="960" height="720">
+      <figcaption><span>05</span>White water</figcaption>
+    </figure><figure>
+      <img src="/demos/kiem-scroll/prints/dusk.svg" alt="A sailboat below a full moon and a shooting star" width="960" height="720">
+      <figcaption><span>06</span>The late tide</figcaption>
+    </figure>
+  </div>
+  <div class="study-columns-edge" aria-hidden="true">
+    <img src="/demos/kiem-scroll/prints/dawn.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/marsh.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/dunes.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/pines.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/falls.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/dusk.svg" alt="" width="960" height="720">
+  </div>
+</div>
+
+
+</section><section class="study" id="objects" aria-labelledby="heading-objects">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 09 <span> / </span> Custom CSS</p>
+      <h2 id="heading-objects">Turn the edition</h2>
+    </div>
+    <div class="instructions">
+      <p>Swipe sideways through the boxed editions. Each box rotates as it passes through the center.</p>
+      <a href="#timeline">Skip ahead ↓</a>
+    </div>
+  </div>
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>Bramus rotates a 3D shoe model using a script. Here the object is a six-sided CSS box. Its front, spine and back turn together on an inline view timeline.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/3d-shoe-explorer/css/">3D shoe explorer ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Objects.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;editions&quot;</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span> <span class="tok-attr">role</span><span class="tok-operator">=</span><span class="tok-string">&quot;region&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Boxed prints. Use left and right arrows to turn the editions.&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;edition&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;front&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;back&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span>Kiem<span class="tok-operator">&lt;</span><span class="tok-tag">i</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.no }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">i</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;spine&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span>Kiem · <span class="tok-binding">{{ print.no }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;edge&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;lid&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;base&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>Edition <span class="tok-binding">{{ print.no }}</span> / 06<span class="tok-operator">&lt;/</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+
+        <div>
+          <h3>objects.css · 2,346 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.editions</span> {
+  <span class="tok-attr">--w</span>: <span class="tok-function">min</span>(<span class="tok-number">45vw</span>, <span class="tok-number">48svh</span>, <span class="tok-number">18rem</span>);
+  <span class="tok-attr">--h</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) * <span class="tok-number">1.24</span>);
+  <span class="tok-attr">--d</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) * .<span class="tok-number">17</span>);
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">overflow-x</span>: auto;
+  <span class="tok-attr">padding-block</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) * .<span class="tok-number">3</span>) <span class="tok-number">2rem</span>;
+  <span class="tok-attr">padding-inline</span>: <span class="tok-function">max</span>(<span class="tok-number">0px</span>, <span class="tok-number">50%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--w</span>) * .<span class="tok-number">8</span>);
+  <span class="tok-attr">background</span>: <span class="tok-number">#dedbcc</span>;
+  <span class="tok-attr">scroll-snap-type</span>: x mandatory;
+}
+<span class="tok-tag">.editions</span> <span class="tok-tag">figure</span> {
+  <span class="tok-attr">flex</span>: none;
+  <span class="tok-attr">width</span>: <span class="tok-function">calc</span>(<span class="tok-number">1.6</span> * <span class="tok-function">var</span>(<span class="tok-attr">--w</span>));
+  <span class="tok-attr">perspective</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) * <span class="tok-number">5</span>);
+  <span class="tok-attr">scroll-snap-align</span>: center;
+  <span class="tok-attr">text-align</span>: center;
+}
+<span class="tok-tag">.editions</span> <span class="tok-tag">figcaption</span> { <span class="tok-attr">margin-top</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) * .<span class="tok-number">28</span>); <span class="tok-attr">font</span>: .<span class="tok-number">8rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>) }
+<span class="tok-tag">.edition</span> {
+  <span class="tok-attr">position</span>: relative;
+  <span class="tok-attr">margin-inline</span>: auto;
+  <span class="tok-attr">width</span>: <span class="tok-function">var</span>(<span class="tok-attr">--w</span>);
+  <span class="tok-attr">height</span>: <span class="tok-function">var</span>(<span class="tok-attr">--h</span>);
+  <span class="tok-attr">transform-style</span>: preserve-3d;
+  <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">-9deg</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">25deg</span>);
+  <span class="tok-attr">font</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) * .<span class="tok-number">09</span>)/<span class="tok-number">1.1</span> Georgia, serif;
+}
+<span class="tok-tag">.edition</span> &gt; <span class="tok-tag">div</span> {
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">inset</span>: <span class="tok-number">0</span>;
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">backface-visibility</span>: hidden;
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">place-items</span>: center;
+}
+<span class="tok-tag">.edition</span> <span class="tok-tag">.front</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateZ</span>(<span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--d</span>) / <span class="tok-number">2</span>)); <span class="tok-attr">padding</span>: <span class="tok-number">7%</span> <span class="tok-number">7%</span> <span class="tok-number">0</span>; <span class="tok-attr">grid-template-rows</span>: <span class="tok-number">76%</span> auto }
+<span class="tok-tag">.edition</span> <span class="tok-tag">.front</span> <span class="tok-tag">img</span> { <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: <span class="tok-number">100%</span>; <span class="tok-attr">object-fit</span>: cover; <span class="tok-attr">min-height</span>: <span class="tok-number">0</span> }
+<span class="tok-tag">.edition</span> <span class="tok-tag">.back</span> { <span class="tok-attr">transform</span>: <span class="tok-function">rotateY</span>(<span class="tok-number">180deg</span>) <span class="tok-function">translateZ</span>(<span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--d</span>) / <span class="tok-number">2</span>)); <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>); <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>) }
+<span class="tok-tag">.edition</span> <span class="tok-tag">.back</span> <span class="tok-tag">i</span> { <span class="tok-attr">font-size</span>: <span class="tok-number">3em</span> }
+<span class="tok-tag">.edition</span> <span class="tok-tag">.spine</span>, <span class="tok-tag">.edition</span> <span class="tok-tag">.edge</span> {
+  <span class="tok-attr">width</span>: <span class="tok-function">var</span>(<span class="tok-attr">--d</span>);
+  <span class="tok-attr">left</span>: <span class="tok-function">calc</span>(<span class="tok-number">50%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--d</span>) / <span class="tok-number">2</span>);
+  <span class="tok-attr">background</span>: <span class="tok-number">#a7a78e</span>;
+  <span class="tok-attr">writing-mode</span>: vertical-rl;
+  <span class="tok-attr">transform</span>: <span class="tok-function">rotateY</span>(<span class="tok-number">90deg</span>) <span class="tok-function">translateZ</span>(<span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) / <span class="tok-number">2</span>));
+}
+<span class="tok-tag">.edition</span> <span class="tok-tag">.spine</span> {
+  <span class="tok-attr">transform</span>: <span class="tok-function">rotateY</span>(<span class="tok-number">-90deg</span>) <span class="tok-function">translateZ</span>(<span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) / <span class="tok-number">2</span>));
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+  <span class="tok-attr">font</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) * .<span class="tok-number">06</span>) <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+}
+<span class="tok-tag">.edition</span> <span class="tok-tag">.lid</span>, <span class="tok-tag">.edition</span> <span class="tok-tag">.base</span> {
+  <span class="tok-attr">height</span>: <span class="tok-function">var</span>(<span class="tok-attr">--d</span>);
+  <span class="tok-attr">top</span>: <span class="tok-function">calc</span>(<span class="tok-number">50%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--d</span>) / <span class="tok-number">2</span>);
+  <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">90deg</span>) <span class="tok-function">translateZ</span>(<span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--h</span>) / <span class="tok-number">2</span>));
+}
+<span class="tok-tag">.edition</span> <span class="tok-tag">.base</span> { <span class="tok-attr">background</span>: <span class="tok-number">#777260</span>; <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">-90deg</span>) <span class="tok-function">translateZ</span>(<span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--h</span>) / <span class="tok-number">2</span>)) }
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--edition</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--edition</span>) {
+    <span class="tok-tag">.editions</span> <span class="tok-tag">figure</span> { <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--edition</span> inline }
+    <span class="tok-tag">.edition</span> { <span class="tok-attr">animation</span>: turn-edition auto linear both; <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--edition</span> }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">turn-edition</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">-9deg</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">205deg</span>) }
+      <span class="tok-number">50%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">-9deg</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">25deg</span>) }
+      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">-9deg</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">-155deg</span>) }
+    }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="stage">
+
+
+
+
+    <div class="editions" tabindex="0" role="region" aria-label="Boxed prints. Use left and right arrows to turn the editions.">
+  <figure>
+    <div class="edition">
+      <div class="front">
+        <img src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720">
+        <span>First light</span>
+      </div>
+      <div class="back" aria-hidden="true">Kiem<i>01</i></div>
+      <div class="spine" aria-hidden="true">Kiem · 01</div>
+      <div class="edge" aria-hidden="true"></div>
+      <div class="lid" aria-hidden="true"></div>
+      <div class="base" aria-hidden="true"></div>
+    </div>
+    <figcaption>Edition 01 / 06</figcaption>
+  </figure><figure>
+    <div class="edition">
+      <div class="front">
+        <img src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720">
+        <span>Still water</span>
+      </div>
+      <div class="back" aria-hidden="true">Kiem<i>02</i></div>
+      <div class="spine" aria-hidden="true">Kiem · 02</div>
+      <div class="edge" aria-hidden="true"></div>
+      <div class="lid" aria-hidden="true"></div>
+      <div class="base" aria-hidden="true"></div>
+    </div>
+    <figcaption>Edition 02 / 06</figcaption>
+  </figure><figure>
+    <div class="edition">
+      <div class="front">
+        <img src="/demos/kiem-scroll/prints/dunes.svg" alt="Sunlit ridges of sand sweeping across the dunes" width="960" height="720">
+        <span>Wind lines</span>
+      </div>
+      <div class="back" aria-hidden="true">Kiem<i>03</i></div>
+      <div class="spine" aria-hidden="true">Kiem · 03</div>
+      <div class="edge" aria-hidden="true"></div>
+      <div class="lid" aria-hidden="true"></div>
+      <div class="base" aria-hidden="true"></div>
+    </div>
+    <figcaption>Edition 03 / 06</figcaption>
+  </figure><figure>
+    <div class="edition">
+      <div class="front">
+        <img src="/demos/kiem-scroll/prints/pines.svg" alt="Birds flying over misty layers of pine trees" width="960" height="720">
+        <span>In the pines</span>
+      </div>
+      <div class="back" aria-hidden="true">Kiem<i>04</i></div>
+      <div class="spine" aria-hidden="true">Kiem · 04</div>
+      <div class="edge" aria-hidden="true"></div>
+      <div class="lid" aria-hidden="true"></div>
+      <div class="base" aria-hidden="true"></div>
+    </div>
+    <figcaption>Edition 04 / 06</figcaption>
+  </figure><figure>
+    <div class="edition">
+      <div class="front">
+        <img src="/demos/kiem-scroll/prints/falls.svg" alt="A waterfall between sandstone cliffs" width="960" height="720">
+        <span>White water</span>
+      </div>
+      <div class="back" aria-hidden="true">Kiem<i>05</i></div>
+      <div class="spine" aria-hidden="true">Kiem · 05</div>
+      <div class="edge" aria-hidden="true"></div>
+      <div class="lid" aria-hidden="true"></div>
+      <div class="base" aria-hidden="true"></div>
+    </div>
+    <figcaption>Edition 05 / 06</figcaption>
+  </figure><figure>
+    <div class="edition">
+      <div class="front">
+        <img src="/demos/kiem-scroll/prints/dusk.svg" alt="A sailboat below a full moon and a shooting star" width="960" height="720">
+        <span>The late tide</span>
+      </div>
+      <div class="back" aria-hidden="true">Kiem<i>06</i></div>
+      <div class="spine" aria-hidden="true">Kiem · 06</div>
+      <div class="edge" aria-hidden="true"></div>
+      <div class="lid" aria-hidden="true"></div>
+      <div class="base" aria-hidden="true"></div>
+    </div>
+    <figcaption>Edition 06 / 06</figcaption>
+  </figure>
+</div>
+
+  </div>
+
+
+
+
+</section><section class="study" id="timeline" aria-labelledby="heading-timeline">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 10 <span> / </span> 973 B Motion CSS</p>
+      <h2 id="heading-timeline">A day in the field</h2>
+    </div>
+    <div class="instructions">
+      <p>Follow the route from sunrise to the last light. Watch the marks appear as each entry crosses the page.</p>
+      <a href="#credits">Skip ahead ↓</a>
+    </div>
+  </div>
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>The two original Kiem presets handle the entries and final print. A separate range times each dot on the line.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/baseline-newly-available/css/">Road to Baseline ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Timeline.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">ol</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;field-notes&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">li</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;fade-up&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.time }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">p</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.note }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">p</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">li</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">ol</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;final-print&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;zoom-in&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">src</span><span class="tok-operator">=</span><span class="tok-string">&quot;/prints/dusk.svg&quot;</span> <span class="tok-attr">alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;The moonlit bay at the last stop of the day&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+        <div>
+          <h3>Generated by Kiem · 973 B Motion CSS</h3>
+          <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-fade-up</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">55</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">1rem</span>; }
+    }
+    [data-scroll=<span class="tok-string">&quot;fade-up&quot;</span>]:<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">animation</span>: kiem-scroll-fade-up linear backwards;
+      <span class="tok-attr">animation-duration</span>: auto;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+      <span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>;
+    }
+  }
+}
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-zoom-in</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">scale</span>: .<span class="tok-number">92</span>; }
+    }
+    [data-scroll=<span class="tok-string">&quot;zoom-in&quot;</span>]:<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">animation</span>: kiem-scroll-zoom-in linear backwards;
+      <span class="tok-attr">animation-duration</span>: auto;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+      <span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>;
+    }
+  }
+}
+}
+</code></pre>
+        </div>
+        <div>
+          <h3>timeline.css · 1,136 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.field-notes</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">91%</span>, <span class="tok-number">54rem</span>); <span class="tok-attr">margin</span>: <span class="tok-number">2rem</span> auto <span class="tok-number">0</span>; <span class="tok-attr">list-style</span>: none }
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">li</span> { <span class="tok-attr">position</span>: relative; <span class="tok-attr">border-left</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#6c8376</span>; <span class="tok-attr">padding</span>: .<span class="tok-number">5rem</span> <span class="tok-number">0</span> <span class="tok-number">4.5rem</span> <span class="tok-function">clamp</span>(<span class="tok-number">2rem</span>, <span class="tok-number">6vw</span>, <span class="tok-number">4rem</span>) }
+<span class="tok-tag">.field-notes</span> <span class="tok-attr">li</span>::<span class="tok-tag">before</span> {
+  <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">left</span>: -.<span class="tok-number">58rem</span>;
+  <span class="tok-attr">top</span>: .<span class="tok-number">7rem</span>;
+  <span class="tok-attr">width</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">height</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+  <span class="tok-attr">border</span>: <span class="tok-number">1px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+  <span class="tok-attr">border-radius</span>: <span class="tok-number">100%</span>;
+}
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">span</span> { <span class="tok-attr">font</span>: .<span class="tok-number">9rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>) }
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">h3</span> { <span class="tok-attr">font</span>: italic <span class="tok-function">clamp</span>(<span class="tok-number">2.2rem</span>, <span class="tok-number">5vw</span>, <span class="tok-number">4rem</span>)/<span class="tok-number">1.2</span> Georgia, serif; <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">04em</span> }
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">p</span> { <span class="tok-attr">max-width</span>: <span class="tok-number">36ch</span>; <span class="tok-attr">margin-top</span>: .<span class="tok-number">75rem</span> }
+<span class="tok-tag">.final-print</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">91%</span>, <span class="tok-number">54rem</span>); <span class="tok-attr">margin-inline</span>: auto }
+<span class="tok-tag">.final-print</span> <span class="tok-tag">img</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto }
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-range</span>: contain <span class="tok-number">10%</span> contain <span class="tok-number">45%</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) {
+    <span class="tok-tag">.field-notes</span> <span class="tok-attr">li</span>::<span class="tok-tag">before</span> {
+      <span class="tok-attr">animation</span>: note-arrive auto linear backwards;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+      <span class="tok-attr">animation-range</span>: contain <span class="tok-number">10%</span> contain <span class="tok-number">45%</span>;
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">note-arrive</span> { <span class="tok-tag">from</span> { <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>); <span class="tok-attr">scale</span>: .<span class="tok-number">65</span> } }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="stage">
+
+
+
+
+
+  </div>
+
+
+
+  <ol class="field-notes">
+  <li>
+    <div data-scroll="fade-up">
+      <span>05:35</span>
+      <h3>First light</h3>
+      <p>We took the high pass while the shadows still held a trace of blue.</p>
+    </div>
+  </li><li>
+    <div data-scroll="fade-up">
+      <span>07:10</span>
+      <h3>Still water</h3>
+      <p>A heron waded into the reeds. We watched the water smooth itself out behind it.</p>
+    </div>
+  </li><li>
+    <div data-scroll="fade-up">
+      <span>10:45</span>
+      <h3>Wind lines</h3>
+      <p>The wind erased our footprints almost as quickly as we left them.</p>
+    </div>
+  </li><li>
+    <div data-scroll="fade-up">
+      <span>13:20</span>
+      <h3>In the pines</h3>
+      <p>Mist settled between the trunks. Each ridge was one shade lighter than the last.</p>
+    </div>
+  </li><li>
+    <div data-scroll="fade-up">
+      <span>16:40</span>
+      <h3>White water</h3>
+      <p>At the foot of the falls, the spray caught the last direct light.</p>
+    </div>
+  </li><li>
+    <div data-scroll="fade-up">
+      <span>21:15</span>
+      <h3>The late tide</h3>
+      <p>We pulled the boat ashore. The tide left a silver line on the sand.</p>
+    </div>
+  </li>
+</ol>
+<figure class="final-print" data-scroll="zoom-in">
+  <img src="/demos/kiem-scroll/prints/dusk.svg" alt="The moonlit bay at the last stop of the day" width="960" height="720">
+</figure>
+
+</section>
+
+</main>
+    <footer id="credits" class="credits">
+      <h2>Made with <em>Kiem.</em></h2>
+      <div>
+        <p>Based on <a href="https://scroll-driven-animations.style/">Scroll-driven Animations by Bramus</a>. Reworked for Kiem with original landscape prints and no browser JavaScript.</p>
+        <details class="licence">
+          <summary>Source licence</summary>
+          <p>Original demonstrations by Bramus, licensed under Apache 2.0. Each study links to its references. The markup, CSS, artwork and layouts have been adapted for this collection.</p>
+          <pre tabindex="0">Apache License
+
+Version 2.0, January 2004
+
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+&quot;License&quot; shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+
+&quot;Licensor&quot; shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+
+&quot;Legal Entity&quot; shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, &quot;control&quot; means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+&quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+&quot;Source&quot; form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+&quot;Object&quot; form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+&quot;Work&quot; shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+
+&quot;Derivative Works&quot; shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+
+&quot;Contribution&quot; shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, &quot;submitted&quot; means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+&quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+If the Work includes a &quot;NOTICE&quot; text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License. You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+</pre>
+        </details>
+      </div>
+      <a href="#top">Back to the top ↑</a>
+    </footer>
+  </body>
+</html>
+
