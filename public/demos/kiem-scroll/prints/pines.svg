@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 720">
+<title>Drifting mist in a stand of silver firs</title>
+<defs>
+<linearGradient id="pines-sky" x2="0" y2="1"><stop offset="0%" stop-color="#9bc4aa"/><stop offset="25%" stop-color="#f9f2ba"/><stop offset="50%" stop-color="#e2f6d2"/><stop offset="75%" stop-color="#bbddd1"/><stop offset="100%" stop-color="#80b594"/></linearGradient>
+<pattern id="pines-ray" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(88)"><path fill="#f7f4e9" d="M0 0h1.6v7H0z"/></pattern>
+<pattern id="pines-paper" width="71" height="67" patternUnits="userSpaceOnUse"><path fill="#fff" d="M3 9h3v1H3zM27 12l1 -3 1 4zM43 40l4 -1 -2 2zM65 19h2v1h-2zM30 50l-5 2 6 -1zM14 30h2v2h-2zM6 57l3 2 -4 -1zM52 5l1 3 -2 -1zM55 61h3v1h-3z"/><path fill="#102927" d="M19 11l1 2 -3 -1zM7 39h3v1H7zM29 27l5 -1 -4 2zM56 35h3v2h-3zM42 54l2 3 -4 -1zM6 21h2v2H6zM39 7l4 2 -5 -1zM64 46l1 3 -3 -2zM22 62h2v2h-2z"/></pattern>
+<path id="pines-fir" d="M0 -100L7 -72 4 -74 11 -58 8 -59 15 -44 11 -46 19 -28 13 -30 23 -10 3 -13 2 0H-2L-3 -13 -22 -10 -15 -26 -20 -24 -11 -47 -15 -45 -8 -61 -12 -59 -5 -76 -7 -76Z"/>
+<path id="pines-pine" d="M-1 0L-1 -18 -14 -15 -9 -19 -20 -18 -15 -21 -24 -20 -15 -25 -19 -25 -8 -31 -20 -28 -14 -32 -23 -30 -13 -36 -17 -36 -7 -41 -16 -39 -12 -42 -20 -40 -9 -48 -13 -47 -5 -54 -14 -51 -10 -55 -17 -53 -6 -61 -10 -61 -5 -67 -11 -65 -7 -69 -12 -68 -4 -77 -7 -77 -2 -86 -5 -84 0 -100 4 -85 2 -86 8 -75 4 -76 11 -67 4 -70 14 -59 9 -61 14 -55 6 -56 18 -48 12 -49 16 -45 6 -48 14 -41 11 -42 20 -36 14 -37 18 -34 7 -36 23 -25 15 -27 25 -19 14 -21 19 -17 1 -19 2 0Z"/>
+<path id="pines-bird" d="M-51 -14Q-19 -16 0 -2Q14 -19 50 -18Q21 -12 4 5L-2 9Q-19 -8 -51 -14Z"/>
+</defs>
+<path fill="url(#pines-sky)" d="M0 0h960v720H0Z"/>
+<circle fill="#fbf8dc" cx="466" cy="225" r="164"/>
+<path fill="#96bf9b" d="M0 121Q196 128 331 224Q511 333 715 207Q837 139 960 171V539H0Z"/>
+<path fill="#70a389" d="M0 173Q166 153 311 303Q610 426 792 204L960 77V542H0Z"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(172 238) scale(0.64)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(222 257) scale(0.9)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(249 283) scale(0.66)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(266 299) scale(0.75)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(288 333) scale(0.92)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(342 348) scale(0.62)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(384 371) scale(0.74)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(426 381) scale(0.74)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(593 369) scale(0.75)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(632 310) scale(0.69)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(728 270) scale(0.85)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(751 258) scale(1.2)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(767 252) scale(0.95)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(861 176) scale(1.45)"/>
+<use xlink:href="#pines-fir" fill="#70a389" transform="translate(908 171) scale(1.72)"/>
+<path fill="#deefc6" d="M0 205Q115 326 297 318Q382 320 585 283Q704 264 802 280Q543 296 482 316L714 302Q523 332 641 362L0 446Z"/>
+<path fill="#f2f1d7" d="M0 202Q204 348 439 303Q293 352 0 256ZM283 375Q446 302 732 303L433 351 493 354Z"/>
+<path fill="url(#pines-ray)" opacity="0.6" d="M0 154L227 315 163 339 0 305Z"/>
+<path fill="#397967" d="M960 138L835 232Q745 295 596 341Q463 426 254 397L0 411V624H960Z"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(483 409) scale(1.09)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(511 401) scale(0.68)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(537 382) scale(0.62)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(552 379) scale(1.42)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(589 358) scale(1.17)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(614 354) scale(0.77)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(640 341) scale(1.47)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(667 339) scale(1.1)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(705 331) scale(1.51)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(732 315) scale(1.7)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(773 307) scale(1.57)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(797 291) scale(1.9)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(837 265) scale(2.15)"/>
+<use xlink:href="#pines-fir" fill="#397967" transform="translate(920 235) scale(1.14)"/>
+<use xlink:href="#pines-pine" fill="#397967" transform="translate(868 283) scale(2.42)"/>
+<use xlink:href="#pines-pine" fill="#397967" transform="translate(965 208) scale(2.07)"/>
+<path fill="#aedabc" d="M960 266Q872 361 480 385Q216 346 0 405V651H960Z"/>
+<path fill="#e4edc5" d="M960 264Q837 407 388 387Q630 399 727 392L584 420Q808 409 960 328ZM834 404L446 476 556 422Z"/>
+<path fill="#215448" d="M0 204Q88 264 196 329Q264 377 444 423L542 483 0 601Z"/>
+<use xlink:href="#pines-pine" fill="#215448" transform="translate(43 373) scale(3.22)"/>
+<use xlink:href="#pines-pine" fill="#215448" transform="translate(105 346) scale(1.75)"/>
+<use xlink:href="#pines-pine" fill="#215448" transform="translate(153 344) scale(2.31)"/>
+<use xlink:href="#pines-pine" fill="#215448" transform="translate(211 381) scale(2.48)"/>
+<use xlink:href="#pines-pine" fill="#215448" transform="translate(264 394) scale(1.54)"/>
+<use xlink:href="#pines-pine" fill="#215448" transform="translate(308 406) scale(2.25)"/>
+<use xlink:href="#pines-pine" fill="#215448" transform="translate(373 445) scale(1.8)"/>
+<use xlink:href="#pines-pine" fill="#215448" transform="translate(429 447) scale(1.45)"/>
+<use xlink:href="#pines-pine" fill="#215448" transform="translate(488 487) scale(1.1)"/>
+<path fill="#81b9a0" d="M0 454C162 362 523 513 960 383V720H0Z"/>
+<path fill="#c8e3be" d="M0 448Q147 394 416 453L211 444 450 491Q274 486 188 462L0 479ZM188 506Q442 488 660 522L401 510 269 536Z"/>
+<path fill="#286253" d="M960 377L818 405Q686 451 624 512L329 606 0 635V720H960Z"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(382 609) scale(1)"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(443 578) scale(1.38)"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(517 556) scale(1.49)"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(553 548) scale(1.66)"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(611 524) scale(1.89)"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(675 500) scale(1.65)"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(702 500) scale(2.33)"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(767 469) scale(1.96)"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(781 445) scale(1.49)"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(820 435) scale(1.31)"/>
+<use xlink:href="#pines-pine" fill="#286253" transform="translate(869 436) scale(2.23)"/>
+<path fill="#a9d9b8" d="M960 433Q900 512 680 542L794 555Q697 600 323 605L543 562 330 570 0 526V720H960Z"/>
+<path fill="#e1efc9" d="M409 612Q568 587 815 562Q700 592 575 598L650 601Z"/>
+<path fill="url(#pines-ray)" opacity="0.6" d="M480 581Q750 578 960 494V526L756 591 550 611Z"/>
+<path fill="#123f37" d="M0 380L115 436 224 532Q431 617 662 654L960 645V720H0Z"/>
+<use xlink:href="#pines-pine" fill="#123f37" transform="translate(32 532) scale(4.65)"/>
+<use xlink:href="#pines-pine" fill="#123f37" transform="translate(84 513) scale(3.06)"/>
+<use xlink:href="#pines-pine" fill="#123f37" transform="translate(163 548) scale(3.83)"/>
+<use xlink:href="#pines-pine" fill="#123f37" transform="translate(204 588) scale(2.85)"/>
+<use xlink:href="#pines-pine" fill="#123f37" transform="translate(279 595) scale(3.21)"/>
+<use xlink:href="#pines-pine" fill="#123f37" transform="translate(339 625) scale(1.98)"/>
+<use xlink:href="#pines-pine" fill="#123f37" transform="translate(409 639) scale(2.15)"/>
+<use xlink:href="#pines-pine" fill="#123f37" transform="translate(445 664) scale(1.39)"/>
+<use xlink:href="#pines-pine" fill="#123f37" transform="translate(511 665) scale(1.67)"/>
+<use xlink:href="#pines-pine" fill="#123f37" transform="translate(566 688) scale(1.26)"/>
+<path fill="#0c302a" d="M960 468L799 548 660 638 539 658 375 694 302 665 130 624 0 565V720H960Z"/>
+<use xlink:href="#pines-pine" fill="#0c302a" transform="translate(51 638) scale(6.45)"/>
+<use xlink:href="#pines-pine" fill="#0c302a" transform="translate(137 675) scale(2.32)"/>
+<use xlink:href="#pines-pine" fill="#0c302a" transform="translate(225 701) scale(2.99)"/>
+<use xlink:href="#pines-pine" fill="#0c302a" transform="translate(330 700) scale(1.6)"/>
+<use xlink:href="#pines-pine" fill="#0c302a" transform="translate(618 679) scale(2.03)"/>
+<use xlink:href="#pines-pine" fill="#0c302a" transform="translate(685 661) scale(2.46)"/>
+<use xlink:href="#pines-pine" fill="#0c302a" transform="translate(745 605) scale(4.01)"/>
+<use xlink:href="#pines-pine" fill="#0c302a" transform="translate(830 623) scale(5.55)"/>
+<use xlink:href="#pines-pine" fill="#0c302a" transform="translate(932 563) scale(4.85)"/>
+<use xlink:href="#pines-bird" fill="#143b35" transform="translate(413 171) rotate(-9) scale(0.71)"/>
+<use xlink:href="#pines-bird" fill="#143b35" transform="translate(477 137) rotate(11) scale(0.38)"/>
+<use xlink:href="#pines-bird" fill="#143b35" transform="translate(540 191) rotate(-19) scale(0.83)"/>
+<use xlink:href="#pines-bird" fill="#143b35" transform="translate(603 138) rotate(10) scale(0.29)"/>
+<path fill="url(#pines-paper)" opacity="0.26" d="M0 0h960v720H0Z"/>
+</svg>

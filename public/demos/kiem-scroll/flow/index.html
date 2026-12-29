@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cover Flow in CSS · Kiem Motion</title>
+    <meta name="description" content="Scroll sideways to rotate the prints. See why each snap target stays still while the print inside it moves.">
+    <link rel="canonical" href="https://www.elian.codes/demos/kiem-scroll/flow/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Elian Codes">
+    <meta property="og:title" content="Cover Flow in CSS · Kiem Motion">
+    <meta property="og:description" content="Scroll sideways to rotate the prints. See why each snap target stays still while the print inside it moves.">
+    <meta property="og:url" content="https://www.elian.codes/demos/kiem-scroll/flow/">
+    <meta property="og:image" content="https://www.elian.codes/v1/generate/og/kiem-scroll/flow.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cover Flow in CSS · A Kiem scroll study by Elian Van Cutsem">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.elian.codes/v1/generate/og/kiem-scroll/flow.png">
+    <link rel="stylesheet" href="/demos/kiem-scroll/demo.css">
+    <style>
+.print-flow {
+  position: relative;
+  color: var(--paper);
+  background: radial-gradient(ellipse at 50% 35%, #41615a, var(--ink) 70%);
+}
+
+/* The index mark stays still while the prints turn beneath it. */
+.print-flow::before {
+  content: "";
+  position: absolute;
+  inset: clamp(.85rem, 2.2vw, 1.8rem) 0 auto;
+  margin: auto;
+  width: 1.15rem;
+  height: .65rem;
+  background: var(--lime);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.print-flow__track {
+  --slot: 43%;
+  display: flex;
+  padding-block: clamp(2.7rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scrollbar-color: var(--lime) transparent;
+  scrollbar-width: thin;
+  isolation: isolate;
+}
+
+.print-flow__slot {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 0 0 var(--slot);
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-margin-block-start: 9rem;
+}
+
+.print-flow__slot:first-child { margin-inline-start: calc((100% - var(--slot)) / 2) }
+.print-flow__slot:last-child { margin-inline-end: calc((100% - var(--slot)) / 2) }
+.print-flow__slot:nth-child(3) { scroll-initial-target: nearest }
+
+.print-flow__mount {
+  position: relative;
+  box-sizing: border-box;
+  width: 94%;
+  margin: 0 auto;
+  padding: clamp(.65rem, 1.45vw, 1.25rem);
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 2px 0 #c4bdab, 0 1.25rem 1.5rem -1rem #041a18bf;
+}
+
+.print-flow__mount img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.print-flow__mount figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-top: clamp(.75rem, 1.7vw, 1.5rem);
+  font: italic clamp(1.25rem, 2.75vw, 2.2rem)/1 Georgia, serif;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.print-flow__mount figcaption span:last-child {
+  font: .8rem/1 var(--mono);
+  letter-spacing: normal;
+}
+
+.print-flow__index {
+  display: flex;
+  justify-content: center;
+  padding: .5rem 0 1.25rem;
+  gap: clamp(0rem, 1vw, 1rem);
+}
+
+.print-flow__index a {
+  display: grid;
+  place-items: center;
+  width: min(14%, 3rem);
+  min-height: 2.75rem;
+  color: var(--paper);
+  text-decoration: none;
+  border-bottom: 1px solid #f7f4e980;
+  font: .9rem/1 var(--mono);
+}
+
+.print-flow__index a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--lime);
+  border-color: var(--lime);
+}
+
+.print-flow__track:focus-visible { outline: 3px solid var(--lime); outline-offset: -5px }
+.print-flow__index a:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px }
+
+@media (max-width: 42rem) {
+  .print-flow__track { --slot: 75% }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .print-flow__track { scroll-behavior: smooth }
+
+  @supports (view-timeline: --print-turn inline) and (view-timeline-inset: 20%) and (animation-timeline: --print-turn) {
+    .print-flow__track { --slot: 28% }
+
+    /* Restrict the measured viewport to one slot in the center. Each print
+       turns over two snap intervals, regardless of the viewport width. */
+    .print-flow__slot {
+      view-timeline: --print-turn inline;
+      view-timeline-inset: calc((100% - var(--slot)) / 2);
+    }
+
+    /* Transform the mount, leaving its measured snap target in place. */
+    .print-flow__mount {
+      width: 150%;
+      margin-inline: -25%;
+      animation: print-flow-turn auto linear both;
+      animation-timeline: --print-turn;
+    }
+
+    @keyframes print-flow-turn {
+      0% {
+        z-index: 1;
+        transform: perspective(65rem) rotateY(-55deg) scale(.8);
+      }
+      50% {
+        z-index: 10;
+        transform: perspective(65rem) rotateY(0deg) scale(1);
+      }
+      100% {
+        z-index: 1;
+        transform: perspective(65rem) rotateY(55deg) scale(.8);
+      }
+    }
+
+    @media (max-width: 42rem) {
+      .print-flow__track { --slot: 49% }
+    }
+  }
+}
+</style>
+  <meta name="generator" content="Kiem (experimental Motion prototype)">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to demo</a>
+
+    <header class="single mast-line">
+      <a class="wordmark" href="/blog/26-12-29-scroll-driven-animations-in-kiem">← Blog</a>
+      <h1>Kiem Motion / Experimental</h1>
+      <a href="/demos/kiem-scroll/#index">All demos ↗</a>
+    </header>
+    <main id="main">
+  <section class="study" id="flow" aria-labelledby="heading-flow">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 05 <span> / </span> Custom CSS</p>
+      <h2 id="heading-flow">On the shelf</h2>
+    </div>
+    <div class="instructions">
+      <p>Slide the row sideways. A print faces you as it crosses the center and turns away as it leaves.</p>
+      <p class="support">Your browser may only show the static version. You can still inspect the source.</p>
+      <p class="less">Reduced motion is on. The source is still available.</p>
+
+    </div>
+  </div>
+  <div class="actions source">
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>The width of a print, the overlap and the viewing angle work together. This component keeps its perspective and inline timeline in one stylesheet.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/cover-flow/css/">Cover Flow ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Flow.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__track&quot;</span> <span class="tok-attr">role</span><span class="tok-operator">=</span><span class="tok-string">&quot;region&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Print rack. Use the left and right arrow keys to center a print.&quot;</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__slot&quot;</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">id</span><span class="tok-operator">=</span><span class="tok-string">&quot;flow-</span><span class="tok-binding">{{ print.slug }}</span><span class="tok-string">&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__mount&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span> <span class="tok-attr">loading</span><span class="tok-operator">=</span><span class="tok-string">&quot;lazy&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+          <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+          <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.no }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;/</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">nav</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__index&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Choose a print to center&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">href</span><span class="tok-operator">=</span><span class="tok-string">&quot;#flow-</span><span class="tok-binding">{{ print.slug }}</span><span class="tok-string">&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Center print </span><span class="tok-binding">{{ print.no }}</span><span class="tok-string">, </span><span class="tok-binding">{{ print.title }}</span><span class="tok-string">&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-binding">{{ print.no }}</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">a</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">nav</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+
+        <div>
+          <h3>flow.css · 3,942 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.print-flow</span> {
+  <span class="tok-attr">position</span>: relative;
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">radial-gradient</span>(ellipse at <span class="tok-number">50%</span> <span class="tok-number">35%</span>, <span class="tok-number">#41615a</span>, <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>) <span class="tok-number">70%</span>);
+}
+
+<span class="tok-comment">/* The index mark stays still while the prints turn beneath it. */</span>
+<span class="tok-attr">.print-flow</span>::<span class="tok-tag">before</span> {
+  <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">inset</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">85rem</span>, <span class="tok-number">2.2vw</span>, <span class="tok-number">1.8rem</span>) <span class="tok-number">0</span> auto;
+  <span class="tok-attr">margin</span>: auto;
+  <span class="tok-attr">width</span>: <span class="tok-number">1.15rem</span>;
+  <span class="tok-attr">height</span>: .<span class="tok-number">65rem</span>;
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+  <span class="tok-attr">clip-path</span>: <span class="tok-function">polygon</span>(<span class="tok-number">0</span> <span class="tok-number">0</span>, <span class="tok-number">100%</span> <span class="tok-number">0</span>, <span class="tok-number">50%</span> <span class="tok-number">100%</span>);
+}
+
+<span class="tok-tag">.print-flow__track</span> {
+  <span class="tok-attr">--slot</span>: <span class="tok-number">43%</span>;
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">padding-block</span>: <span class="tok-function">clamp</span>(<span class="tok-number">2.7rem</span>, <span class="tok-number">6vw</span>, <span class="tok-number">5rem</span>) <span class="tok-function">clamp</span>(<span class="tok-number">2rem</span>, <span class="tok-number">4vw</span>, <span class="tok-number">3.5rem</span>);
+  <span class="tok-attr">overflow-x</span>: auto;
+  <span class="tok-attr">overflow-y</span>: hidden;
+  <span class="tok-attr">overscroll-behavior-inline</span>: contain;
+  <span class="tok-attr">scroll-snap-type</span>: inline mandatory;
+  <span class="tok-attr">scrollbar-color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>) transparent;
+  <span class="tok-attr">scrollbar-width</span>: thin;
+  <span class="tok-attr">isolation</span>: isolate;
+}
+
+<span class="tok-tag">.print-flow__slot</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">align-items</span>: center;
+  <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>);
+  <span class="tok-attr">flex</span>: <span class="tok-number">0</span> <span class="tok-number">0</span> <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>);
+  <span class="tok-attr">min-width</span>: <span class="tok-number">0</span>;
+  <span class="tok-attr">scroll-snap-align</span>: center;
+  <span class="tok-attr">scroll-margin-block-start</span>: <span class="tok-number">9rem</span>;
+}
+
+<span class="tok-attr">.print-flow__slot</span>:<span class="tok-tag">first-child</span> { <span class="tok-attr">margin-inline-start</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>)) / <span class="tok-number">2</span>) }
+<span class="tok-attr">.print-flow__slot</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">margin-inline-end</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>)) / <span class="tok-number">2</span>) }
+<span class="tok-attr">.print-flow__slot</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3</span>) { <span class="tok-attr">scroll-initial-target</span>: nearest }
+
+<span class="tok-tag">.print-flow__mount</span> {
+  <span class="tok-attr">position</span>: relative;
+  <span class="tok-attr">box-sizing</span>: border-box;
+  <span class="tok-attr">width</span>: <span class="tok-number">94%</span>;
+  <span class="tok-attr">margin</span>: <span class="tok-number">0</span> auto;
+  <span class="tok-attr">padding</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">65rem</span>, <span class="tok-number">1.45vw</span>, <span class="tok-number">1.25rem</span>);
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">box-shadow</span>: <span class="tok-number">0</span> <span class="tok-number">2px</span> <span class="tok-number">0</span> <span class="tok-number">#c4bdab</span>, <span class="tok-number">0</span> <span class="tok-number">1.25rem</span> <span class="tok-number">1.5rem</span> <span class="tok-number">-1rem</span> <span class="tok-number">#041a18bf</span>;
+}
+
+<span class="tok-tag">.print-flow__mount</span> <span class="tok-tag">img</span> {
+  <span class="tok-attr">display</span>: block;
+  <span class="tok-attr">width</span>: <span class="tok-number">100%</span>;
+  <span class="tok-attr">height</span>: auto;
+  <span class="tok-attr">aspect-ratio</span>: <span class="tok-number">4</span> / <span class="tok-number">3</span>;
+}
+
+<span class="tok-tag">.print-flow__mount</span> <span class="tok-tag">figcaption</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">align-items</span>: baseline;
+  <span class="tok-attr">justify-content</span>: space-between;
+  <span class="tok-attr">gap</span>: .<span class="tok-number">5rem</span>;
+  <span class="tok-attr">padding-top</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">75rem</span>, <span class="tok-number">1.7vw</span>, <span class="tok-number">1.5rem</span>);
+  <span class="tok-attr">font</span>: italic <span class="tok-function">clamp</span>(<span class="tok-number">1.25rem</span>, <span class="tok-number">2.75vw</span>, <span class="tok-number">2.2rem</span>)/<span class="tok-number">1</span> Georgia, serif;
+  <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">045em</span>;
+  <span class="tok-attr">overflow-wrap</span>: anywhere;
+}
+
+<span class="tok-tag">.print-flow__mount</span> figcaption <span class="tok-attr">span</span>:<span class="tok-tag">last-child</span> {
+  <span class="tok-attr">font</span>: .<span class="tok-number">8rem</span>/<span class="tok-number">1</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+  <span class="tok-attr">letter-spacing</span>: normal;
+}
+
+<span class="tok-tag">.print-flow__index</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">justify-content</span>: center;
+  <span class="tok-attr">padding</span>: .<span class="tok-number">5rem</span> <span class="tok-number">0</span> <span class="tok-number">1.25rem</span>;
+  <span class="tok-attr">gap</span>: <span class="tok-function">clamp</span>(<span class="tok-number">0rem</span>, <span class="tok-number">1vw</span>, <span class="tok-number">1rem</span>);
+}
+
+<span class="tok-tag">.print-flow__index</span> <span class="tok-tag">a</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">place-items</span>: center;
+  <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">14%</span>, <span class="tok-number">3rem</span>);
+  <span class="tok-attr">min-height</span>: <span class="tok-number">2.75rem</span>;
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">text-decoration</span>: none;
+  <span class="tok-attr">border-bottom</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#f7f4e980</span>;
+  <span class="tok-attr">font</span>: .<span class="tok-number">9rem</span>/<span class="tok-number">1</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+}
+
+<span class="tok-tag">.print-flow__index</span> <span class="tok-attr">a</span>:<span class="tok-function">is</span>(:hover, :focus-visible) {
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+  <span class="tok-attr">border-color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+}
+
+<span class="tok-attr">.print-flow__track</span>:<span class="tok-tag">focus-visible</span> { <span class="tok-attr">outline</span>: <span class="tok-number">3px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>); <span class="tok-attr">outline-offset</span>: <span class="tok-number">-5px</span> }
+<span class="tok-tag">.print-flow__index</span> <span class="tok-attr">a</span>:<span class="tok-tag">focus-visible</span> { <span class="tok-attr">outline</span>: <span class="tok-number">2px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>); <span class="tok-attr">outline-offset</span>: <span class="tok-number">3px</span> }
+
+<span class="tok-keyword">@media</span> (<span class="tok-attr">max-width</span>: <span class="tok-number">42rem</span>) {
+  <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">--slot</span>: <span class="tok-number">75%</span> }
+}
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">scroll-behavior</span>: smooth }
+
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--print-turn</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">view-timeline-inset</span>: <span class="tok-number">20%</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--print-turn</span>) {
+    <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">--slot</span>: <span class="tok-number">28%</span> }
+
+    <span class="tok-comment">/* Restrict the measured viewport to one slot in the center. Each print
+       turns over two snap intervals, regardless of the viewport width. */</span>
+    <span class="tok-tag">.print-flow__slot</span> {
+      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--print-turn</span> inline;
+      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>)) / <span class="tok-number">2</span>);
+    }
+
+    <span class="tok-comment">/* Transform the mount, leaving its measured snap target in place. */</span>
+    <span class="tok-tag">.print-flow__mount</span> {
+      <span class="tok-attr">width</span>: <span class="tok-number">150%</span>;
+      <span class="tok-attr">margin-inline</span>: <span class="tok-number">-25%</span>;
+      <span class="tok-attr">animation</span>: print-flow-turn auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--print-turn</span>;
+    }
+
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">print-flow-turn</span> {
+      <span class="tok-number">0%</span> {
+        <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">-55deg</span>) <span class="tok-function">scale</span>(.<span class="tok-number">8</span>);
+      }
+      <span class="tok-number">50%</span> {
+        <span class="tok-attr">z-index</span>: <span class="tok-number">10</span>;
+        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">0deg</span>) <span class="tok-function">scale</span>(<span class="tok-number">1</span>);
+      }
+      <span class="tok-number">100%</span> {
+        <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">55deg</span>) <span class="tok-function">scale</span>(.<span class="tok-number">8</span>);
+      }
+    }
+
+    <span class="tok-keyword">@media</span> (<span class="tok-attr">max-width</span>: <span class="tok-number">42rem</span>) {
+      <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">--slot</span>: <span class="tok-number">49%</span> }
+    }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBzaWRld2F5cyBvciBjaG9vc2UgYSBwcmludCBiZWxvdy48L3A-XG48ZGl2IGNsYXNzPVwicHJpbnQtZmxvd1wiPlxuICA8ZGl2IGNsYXNzPVwicHJpbnQtZmxvd19fdHJhY2tcIiByb2xlPVwicmVnaW9uXCIgYXJpYS1sYWJlbD1cIlByaW50IHJhY2suIFVzZSB0aGUgbGVmdCBhbmQgcmlnaHQgYXJyb3cga2V5cyB0byBjZW50ZXIgYSBwcmludC5cIiB0YWJpbmRleD1cIjBcIj5cbiAgICA8ZGl2IGNsYXNzPVwicHJpbnQtZmxvd19fc2xvdFwiIGRhdGEtZWFjaD1cInByaW50IG9mIHByaW50c1wiIGlkPVwiZmxvdy17eyBwcmludC5zbHVnIH19XCI-XG4gICAgICA8ZmlndXJlIGNsYXNzPVwicHJpbnQtZmxvd19fbW91bnRcIj5cbiAgICAgICAgPGltZyBjbGFzcz1cInt7IHByaW50LnNsdWcgfX1cIiBzcmM9XCJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzQnIGhlaWdodD0nMycvJTNFXCIgYWx0PVwiXCIgd2lkdGg9XCI5NjBcIiBoZWlnaHQ9XCI3MjBcIiBsb2FkaW5nPVwibGF6eVwiPlxuICAgICAgICA8ZmlnY2FwdGlvbj5cbiAgICAgICAgICA8c3Bhbj57eyBwcmludC50aXRsZSB9fTwvc3Bhbj5cbiAgICAgICAgICA8c3Bhbj57eyBwcmludC5ubyB9fTwvc3Bhbj5cbiAgICAgICAgPC9maWdjYXB0aW9uPlxuICAgICAgPC9maWd1cmU-XG4gICAgPC9kaXY-XG4gIDwvZGl2PlxuICA8bmF2IGNsYXNzPVwicHJpbnQtZmxvd19faW5kZXhcIiBhcmlhLWxhYmVsPVwiQ2hvb3NlIGEgcHJpbnQgdG8gY2VudGVyXCI-XG4gICAgPGEgZGF0YS1lYWNoPVwicHJpbnQgb2YgcHJpbnRzXCIgaHJlZj1cIiNmbG93LXt7IHByaW50LnNsdWcgfX1cIiBhcmlhLWxhYmVsPVwiQ2VudGVyIHByaW50IHt7IHByaW50Lm5vIH19LCB7eyBwcmludC50aXRsZSB9fVwiPlxuICAgICAge3sgcHJpbnQubm8gfX1cbiAgICA8L2E-XG4gIDwvbmF2PlxuPC9kaXY-XG4iLCJkYXRhIjoie1xuICBcInByaW50c1wiOiBbXG4gICAge1xuICAgICAgXCJub1wiOiBcIjAxXCIsXG4gICAgICBcInNsdWdcIjogXCJkYXduXCIsXG4gICAgICBcInRpdGxlXCI6IFwiRmlyc3QgbGlnaHRcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjAyXCIsXG4gICAgICBcInNsdWdcIjogXCJtYXJzaFwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIlN0aWxsIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwM1wiLFxuICAgICAgXCJzbHVnXCI6IFwiZHVuZXNcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaW5kIGxpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNFwiLFxuICAgICAgXCJzbHVnXCI6IFwicGluZXNcIixcbiAgICAgIFwidGl0bGVcIjogXCJJbiB0aGUgcGluZXNcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjA1XCIsXG4gICAgICBcInNsdWdcIjogXCJmYWxsc1wiLFxuICAgICAgXCJ0aXRsZVwiOiBcIldoaXRlIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNlwiLFxuICAgICAgXCJzbHVnXCI6IFwiZHVza1wiLFxuICAgICAgXCJ0aXRsZVwiOiBcIlRoZSBsYXRlIHRpZGVcIlxuICAgIH1cbiAgXVxufSIsImNzcyI6Ii5wcmludC1mbG93IHtcbiAgcG9zaXRpb246IHJlbGF0aXZlO1xuICBjb2xvcjogdmFyKC0tcGFwZXIpO1xuICBiYWNrZ3JvdW5kOiByYWRpYWwtZ3JhZGllbnQoZWxsaXBzZSBhdCA1MCUgMzUlLCAjNDE2MTVhLCB2YXIoLS1pbmspIDcwJSk7XG59XG5cbi8qIFRoZSBpbmRleCBtYXJrIHN0YXlzIHN0aWxsIHdoaWxlIHRoZSBwcmludHMgdHVybiBiZW5lYXRoIGl0LiAqL1xuLnByaW50LWZsb3c6OmJlZm9yZSB7XG4gIGNvbnRlbnQ6IFwiXCI7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgaW5zZXQ6IGNsYW1wKC44NXJlbSwgMi4ydncsIDEuOHJlbSkgMCBhdXRvO1xuICBtYXJnaW46IGF1dG87XG4gIHdpZHRoOiAxLjE1cmVtO1xuICBoZWlnaHQ6IC42NXJlbTtcbiAgYmFja2dyb3VuZDogdmFyKC0tbGltZSk7XG4gIGNsaXAtcGF0aDogcG9seWdvbigwIDAsIDEwMCUgMCwgNTAlIDEwMCUpO1xufVxuXG4ucHJpbnQtZmxvd19fdHJhY2sge1xuICAtLXNsb3Q6IDQzJTtcbiAgZGlzcGxheTogZmxleDtcbiAgcGFkZGluZy1ibG9jazogY2xhbXAoMi43cmVtLCA2dncsIDVyZW0pIGNsYW1wKDJyZW0sIDR2dywgMy41cmVtKTtcbiAgb3ZlcmZsb3cteDogYXV0bztcbiAgb3ZlcmZsb3cteTogaGlkZGVuO1xuICBvdmVyc2Nyb2xsLWJlaGF2aW9yLWlubGluZTogY29udGFpbjtcbiAgc2Nyb2xsLXNuYXAtdHlwZTogaW5saW5lIG1hbmRhdG9yeTtcbiAgc2Nyb2xsYmFyLWNvbG9yOiB2YXIoLS1saW1lKSB0cmFuc3BhcmVudDtcbiAgc2Nyb2xsYmFyLXdpZHRoOiB0aGluO1xuICBpc29sYXRpb246IGlzb2xhdGU7XG59XG5cbi5wcmludC1mbG93X19zbG90IHtcbiAgZGlzcGxheTogZ3JpZDtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiBtaW5tYXgoMCwgMWZyKTtcbiAgZmxleDogMCAwIHZhcigtLXNsb3QpO1xuICBtaW4td2lkdGg6IDA7XG4gIHNjcm9sbC1zbmFwLWFsaWduOiBjZW50ZXI7XG4gIHNjcm9sbC1tYXJnaW4tYmxvY2stc3RhcnQ6IDlyZW07XG59XG5cbi5wcmludC1mbG93X19zbG90OmZpcnN0LWNoaWxkIHsgbWFyZ2luLWlubGluZS1zdGFydDogY2FsYygoMTAwJSAtIHZhcigtLXNsb3QpKSAvIDIpIH1cbi5wcmludC1mbG93X19zbG90Omxhc3QtY2hpbGQgeyBtYXJnaW4taW5saW5lLWVuZDogY2FsYygoMTAwJSAtIHZhcigtLXNsb3QpKSAvIDIpIH1cbi5wcmludC1mbG93X19zbG90Om50aC1jaGlsZCgzKSB7IHNjcm9sbC1pbml0aWFsLXRhcmdldDogbmVhcmVzdCB9XG5cbi5wcmludC1mbG93X19tb3VudCB7XG4gIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgYm94LXNpemluZzogYm9yZGVyLWJveDtcbiAgd2lkdGg6IDk0JTtcbiAgbWFyZ2luOiAwIGF1dG87XG4gIHBhZGRpbmc6IGNsYW1wKC42NXJlbSwgMS40NXZ3LCAxLjI1cmVtKTtcbiAgY29sb3I6IHZhcigtLWluayk7XG4gIGJhY2tncm91bmQ6IHZhcigtLXBhcGVyKTtcbiAgYm94LXNoYWRvdzogMCAycHggMCAjYzRiZGFiLCAwIDEuMjVyZW0gMS41cmVtIC0xcmVtICMwNDFhMThiZjtcbn1cblxuLnByaW50LWZsb3dfX21vdW50IGltZyB7XG4gIGRpc3BsYXk6IGJsb2NrO1xuICB3aWR0aDogMTAwJTtcbiAgaGVpZ2h0OiBhdXRvO1xuICBhc3BlY3QtcmF0aW86IDQgLyAzO1xufVxuXG4ucHJpbnQtZmxvd19fbW91bnQgZmlnY2FwdGlvbiB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGFsaWduLWl0ZW1zOiBiYXNlbGluZTtcbiAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuO1xuICBnYXA6IC41cmVtO1xuICBwYWRkaW5nLXRvcDogY2xhbXAoLjc1cmVtLCAxLjd2dywgMS41cmVtKTtcbiAgZm9udDogaXRhbGljIGNsYW1wKDEuMjVyZW0sIDIuNzV2dywgMi4ycmVtKS8xIEdlb3JnaWEsIHNlcmlmO1xuICBsZXR0ZXItc3BhY2luZzogLS4wNDVlbTtcbiAgb3ZlcmZsb3ctd3JhcDogYW55d2hlcmU7XG59XG5cbi5wcmludC1mbG93X19tb3VudCBmaWdjYXB0aW9uIHNwYW46bGFzdC1jaGlsZCB7XG4gIGZvbnQ6IC44cmVtLzEgdmFyKC0tbW9ubyk7XG4gIGxldHRlci1zcGFjaW5nOiBub3JtYWw7XG59XG5cbi5wcmludC1mbG93X19pbmRleCB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICBwYWRkaW5nOiAuNXJlbSAwIDEuMjVyZW07XG4gIGdhcDogY2xhbXAoMHJlbSwgMXZ3LCAxcmVtKTtcbn1cblxuLnByaW50LWZsb3dfX2luZGV4IGEge1xuICBkaXNwbGF5OiBncmlkO1xuICBwbGFjZS1pdGVtczogY2VudGVyO1xuICB3aWR0aDogbWluKDE0JSwgM3JlbSk7XG4gIG1pbi1oZWlnaHQ6IDIuNzVyZW07XG4gIGNvbG9yOiB2YXIoLS1wYXBlcik7XG4gIHRleHQtZGVjb3JhdGlvbjogbm9uZTtcbiAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICNmN2Y0ZTk4MDtcbiAgZm9udDogLjlyZW0vMSB2YXIoLS1tb25vKTtcbn1cblxuLnByaW50LWZsb3dfX2luZGV4IGE6aXMoOmhvdmVyLCA6Zm9jdXMtdmlzaWJsZSkge1xuICBjb2xvcjogdmFyKC0taW5rKTtcbiAgYmFja2dyb3VuZDogdmFyKC0tbGltZSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tbGltZSk7XG59XG5cbi5wcmludC1mbG93X190cmFjazpmb2N1cy12aXNpYmxlIHsgb3V0bGluZTogM3B4IHNvbGlkIHZhcigtLWxpbWUpOyBvdXRsaW5lLW9mZnNldDogLTVweCB9XG4ucHJpbnQtZmxvd19faW5kZXggYTpmb2N1cy12aXNpYmxlIHsgb3V0bGluZTogMnB4IHNvbGlkIHZhcigtLXBhcGVyKTsgb3V0bGluZS1vZmZzZXQ6IDNweCB9XG5cbkBtZWRpYSAobWF4LXdpZHRoOiA0MnJlbSkge1xuICAucHJpbnQtZmxvd19fdHJhY2sgeyAtLXNsb3Q6IDc1JSB9XG59XG5cbkBtZWRpYSBzY3JlZW4gYW5kIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7XG4gIC5wcmludC1mbG93X190cmFjayB7IHNjcm9sbC1iZWhhdmlvcjogc21vb3RoIH1cblxuICBAc3VwcG9ydHMgKHZpZXctdGltZWxpbmU6IC0tcHJpbnQtdHVybiBpbmxpbmUpIGFuZCAodmlldy10aW1lbGluZS1pbnNldDogMjAlKSBhbmQgKGFuaW1hdGlvbi10aW1lbGluZTogLS1wcmludC10dXJuKSB7XG4gICAgLnByaW50LWZsb3dfX3RyYWNrIHsgLS1zbG90OiAyOCUgfVxuXG4gICAgLyogUmVzdHJpY3QgdGhlIG1lYXN1cmVkIHZpZXdwb3J0IHRvIG9uZSBzbG90IGluIHRoZSBjZW50ZXIuIEVhY2ggcHJpbnRcbiAgICAgICB0dXJucyBvdmVyIHR3byBzbmFwIGludGVydmFscywgcmVnYXJkbGVzcyBvZiB0aGUgdmlld3BvcnQgd2lkdGguICovXG4gICAgLnByaW50LWZsb3dfX3Nsb3Qge1xuICAgICAgdmlldy10aW1lbGluZTogLS1wcmludC10dXJuIGlubGluZTtcbiAgICAgIHZpZXctdGltZWxpbmUtaW5zZXQ6IGNhbGMoKDEwMCUgLSB2YXIoLS1zbG90KSkgLyAyKTtcbiAgICB9XG5cbiAgICAvKiBUcmFuc2Zvcm0gdGhlIG1vdW50LCBsZWF2aW5nIGl0cyBtZWFzdXJlZCBzbmFwIHRhcmdldCBpbiBwbGFjZS4gKi9cbiAgICAucHJpbnQtZmxvd19fbW91bnQge1xuICAgICAgd2lkdGg6IDE1MCU7XG4gICAgICBtYXJnaW4taW5saW5lOiAtMjUlO1xuICAgICAgYW5pbWF0aW9uOiBwcmludC1mbG93LXR1cm4gYXV0byBsaW5lYXIgYm90aDtcbiAgICAgIGFuaW1hdGlvbi10aW1lbGluZTogLS1wcmludC10dXJuO1xuICAgIH1cblxuICAgIEBrZXlmcmFtZXMgcHJpbnQtZmxvdy10dXJuIHtcbiAgICAgIDAlIHtcbiAgICAgICAgei1pbmRleDogMTtcbiAgICAgICAgdHJhbnNmb3JtOiBwZXJzcGVjdGl2ZSg2NXJlbSkgcm90YXRlWSgtNTVkZWcpIHNjYWxlKC44KTtcbiAgICAgIH1cbiAgICAgIDUwJSB7XG4gICAgICAgIHotaW5kZXg6IDEwO1xuICAgICAgICB0cmFuc2Zvcm06IHBlcnNwZWN0aXZlKDY1cmVtKSByb3RhdGVZKDBkZWcpIHNjYWxlKDEpO1xuICAgICAgfVxuICAgICAgMTAwJSB7XG4gICAgICAgIHotaW5kZXg6IDE7XG4gICAgICAgIHRyYW5zZm9ybTogcGVyc3BlY3RpdmUoNjVyZW0pIHJvdGF0ZVkoNTVkZWcpIHNjYWxlKC44KTtcbiAgICAgIH1cbiAgICB9XG5cbiAgICBAbWVkaWEgKG1heC13aWR0aDogNDJyZW0pIHtcbiAgICAgIC5wcmludC1mbG93X190cmFjayB7IC0tc2xvdDogNDklIH1cbiAgICB9XG4gIH1cbn1cblxuLyogUHJldmlldyBsYXlvdXQgKi9cbiogeyBib3gtc2l6aW5nOiBib3JkZXItYm94IH1cbjpyb290IHsgLS1pbms6ICMxMTJlMjk7IC0tcGFwZXI6ICNmN2Y0ZTk7IC0tbGltZTogI2M3Zjg3OTsgLS1tb25vOiBtb25vc3BhY2UgfVxuYm9keSB7IGNvbG9yOiB2YXIoLS1pbmspOyBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcikgfVxuaDEsIGgzLCBmaWd1cmUsIHAsIG9sIHsgbWFyZ2luOiAwOyBwYWRkaW5nOiAwIH1cbi5oaW50IHsgcGFkZGluZzogMXJlbTsgdGV4dC1hbGlnbjogY2VudGVyIH1cblxuLyogVGhlIGNvbXBhY3QgZWRpdG9yIHVzZXMgQ1NTIGxhbmRzY2FwZXMgaW4gcGxhY2Ugb2YgZXh0ZXJuYWwgYXJ0d29yay4gKi9cbmltZyB7XG4gIGJhY2tncm91bmQ6XG4gICAgbGluZWFyLWdyYWRpZW50KDE4ZGVnLCAjMTYzYzM3IDI4JSwgdHJhbnNwYXJlbnQgMjguMiUpLFxuICAgIGxpbmVhci1ncmFkaWVudCgtMzRkZWcsIHZhcigtLXJpZGdlLCAjNDA4MTdiKSAzOSUsIHRyYW5zcGFyZW50IDM5LjIlKSxcbiAgICByYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDM0JSA0MSUsICNmZmViYWMgMCAxMyUsIHRyYW5zcGFyZW50IDEzLjMlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQodmFyKC0tc2t5LCAjZWY5ODkzKSwgI2ZmYzM4MiA2NiUsICMzMjZiNzcgNjYlKTtcbn1cbltkYXRhLXByaW50PVwibWFyc2hcIl0sIC5tYXJzaCB7IC0tc2t5OiAjODBjNGI4OyAtLXJpZGdlOiAjMmY4ODgwIH1cbi5kdW5lcyB7IC0tc2t5OiAjZWI5MjYzOyAtLXJpZGdlOiAjYzM2MjM5IH1cbi5waW5lcyB7IC0tc2t5OiAjZDNkZDk0OyAtLXJpZGdlOiAjNTQ4MDU0IH1cbi5mYWxscyB7IC0tc2t5OiAjYTdkOGY4OyAtLXJpZGdlOiAjNTI3M2E1IH1cbltkYXRhLXByaW50PVwiZHVza1wiXSwgLmR1c2sgeyAtLXNreTogIzZiNjE5OTsgLS1yaWRnZTogIzU0NDc3NiB9XG4ifQ" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">The editor uses simplified artwork. Use <strong>Copy link</strong> there to share your edits.</p>
+  </div>
+  <div class="stage">
+
+
+
+    <div class="print-flow">
+  <div class="print-flow__track" role="region" aria-label="Print rack. Use the left and right arrow keys to center a print." tabindex="0">
+    <div class="print-flow__slot" id="flow-dawn">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>First light</span>
+          <span>01</span>
+        </figcaption>
+      </figure>
+    </div><div class="print-flow__slot" id="flow-marsh">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>Still water</span>
+          <span>02</span>
+        </figcaption>
+      </figure>
+    </div><div class="print-flow__slot" id="flow-dunes">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/dunes.svg" alt="Sunlit ridges of sand sweeping across the dunes" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>Wind lines</span>
+          <span>03</span>
+        </figcaption>
+      </figure>
+    </div><div class="print-flow__slot" id="flow-pines">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/pines.svg" alt="Birds flying over misty layers of pine trees" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>In the pines</span>
+          <span>04</span>
+        </figcaption>
+      </figure>
+    </div><div class="print-flow__slot" id="flow-falls">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/falls.svg" alt="A waterfall between sandstone cliffs" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>White water</span>
+          <span>05</span>
+        </figcaption>
+      </figure>
+    </div><div class="print-flow__slot" id="flow-dusk">
+      <figure class="print-flow__mount">
+        <img src="/demos/kiem-scroll/prints/dusk.svg" alt="A sailboat below a full moon and a shooting star" width="960" height="720" loading="lazy">
+        <figcaption>
+          <span>The late tide</span>
+          <span>06</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <nav class="print-flow__index" aria-label="Choose a print to center">
+    <a href="#flow-dawn" aria-label="Center print 01, First light">
+      01
+    </a><a href="#flow-marsh" aria-label="Center print 02, Still water">
+      02
+    </a><a href="#flow-dunes" aria-label="Center print 03, Wind lines">
+      03
+    </a><a href="#flow-pines" aria-label="Center print 04, In the pines">
+      04
+    </a><a href="#flow-falls" aria-label="Center print 05, White water">
+      05
+    </a><a href="#flow-dusk" aria-label="Center print 06, The late tide">
+      06
+    </a>
+  </nav>
+</div>
+
+
+  </div>
+
+
+
+
+</section>
+
+<nav class="study-nav" aria-label="More studies"><a href="/demos/kiem-scroll/#index">All ten demos</a><a href="/demos/kiem-scroll/stack/">Next · Stacking cards in CSS →</a></nav>
+</main>
+    <footer id="credits" class="credits">
+      <h2>Made with <em>Kiem.</em></h2>
+      <div>
+        <p>Based on <a href="https://scroll-driven-animations.style/">Scroll-driven Animations by Bramus</a>. Reworked for Kiem with original landscape prints and no browser JavaScript.</p>
+        <details class="licence">
+          <summary>Source licence</summary>
+          <p>Original demonstrations by Bramus, licensed under Apache 2.0. Each study links to its references. The markup, CSS, artwork and layouts have been adapted for this collection.</p>
+          <pre tabindex="0">Apache License
+
+Version 2.0, January 2004
+
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+&quot;License&quot; shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+
+&quot;Licensor&quot; shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+
+&quot;Legal Entity&quot; shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, &quot;control&quot; means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+&quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+&quot;Source&quot; form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+&quot;Object&quot; form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+&quot;Work&quot; shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+
+&quot;Derivative Works&quot; shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+
+&quot;Contribution&quot; shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, &quot;submitted&quot; means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+&quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+If the Work includes a &quot;NOTICE&quot; text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License. You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+</pre>
+        </details>
+      </div>
+      <a href="#top">Back to the top ↑</a>
+    </footer>
+  </body>
+</html>

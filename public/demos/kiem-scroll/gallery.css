@@ -1,0 +1,976 @@
+:root {
+  --ink: #112e29;
+  --paper: #f7f4e9;
+  --lime: #c7f879;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --rule: #112e2945;
+  --measure: min(91%, 72rem);
+  color: var(--ink);
+  background: var(--paper);
+  font: 100%/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  scroll-padding-top: 4.5rem;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure, ul, ol, pre { margin: 0; padding: 0 }
+a { color: inherit; text-underline-offset: .23em }
+a:hover { text-decoration-thickness: .14em }
+:focus-visible { outline: 3px solid #3884d3; outline-offset: 4px }
+::selection { color: var(--ink); background: var(--lime) }
+.skip { position: fixed; top: -8rem; left: 1rem; z-index: 20; padding: .75rem; background: white }
+.skip:focus { top: .8rem }
+.mast-line, .colophon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.15rem;
+  padding-inline: 4.5vw;
+  font: .78rem/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.mast-line { height: 60px; position: relative; z-index: 1 }
+.mast-line a { text-decoration: none }
+.mast-line a:hover { color: var(--lime) }
+.wordmark { font: 650 2rem/1 Helvetica, sans-serif; letter-spacing: -.08em; text-transform: none }
+.single { background: var(--ink); color: var(--paper) }
+.single h1 { font: inherit }
+.eyebrow, .source summary, .source h3, .references, .instructions a, .atlas li span, .credits > a:last-child {
+  font: .78rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+.eyebrow { color: #476254 }
+.eyebrow span { margin-inline: .5em }
+.atlas, .legend, .source, .stage, .credits { width: var(--measure); margin-inline: auto }
+.atlas, .legend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: min(8vw, 8rem);
+}
+.atlas { padding-block: clamp(4rem, 11vw, 10rem) }
+.atlas-copy h2, .credits h2, .legend h2 {
+  font-weight: 500;
+  letter-spacing: -.06em;
+  font-size: clamp(2.5rem, 5vw, 4.8rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+.atlas-copy h2, .legend h2 { margin-top: 1.1rem }
+.atlas em, .credits em { font: italic 400 1.06em/1.05 Georgia, serif; color: #35674f }
+.atlas h2 ~ p { margin-top: 1.5rem; max-width: 38ch; font-size: 1.12rem }
+.support, .less { color: #8b4219 }
+.less { display: none }
+@supports (animation-timeline: scroll()) and (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+  .support { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .support { display: none }
+  .less { display: block }
+}
+.atlas ol { list-style: none }
+.atlas li a {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding: .63rem .4rem;
+  text-decoration: none;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  letter-spacing: -.035em;
+}
+.atlas li b { font-weight: 400 }
+.atlas li:last-child { border-bottom: 1px solid var(--rule) }
+.atlas li a:hover { background: var(--lime) }
+.study { padding-bottom: clamp(5rem, 10vw, 10rem) }
+.legend { border-top: 1px solid var(--rule); padding-top: 2.8rem; align-items: end }
+.legend h2 { font-size: clamp(2.3rem, 4.2vw, 3.8rem) }
+.instructions { font-size: 1.1rem; max-width: 42ch }
+.instructions a { display: inline-block; margin-top: .65rem }
+.source { margin-block: 1.7rem 2.5rem }
+.source summary {
+  display: block;
+  width: fit-content;
+  cursor: pointer;
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+  padding: .65rem 1.15rem;
+}
+.source summary::-webkit-details-marker { display: none }
+.source summary::after { content: "  +"; white-space: pre }
+.source[open] summary::after { content: "  −" }
+.source[open] summary, .source summary:hover { background: var(--ink); color: var(--lime) }
+.source-body { padding-block: 1.5rem }
+.source-body p { max-width: 66ch }
+.references { display: flex; flex-wrap: wrap; gap: .75rem 1.3rem; padding-block: 1.1rem }
+.source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem }
+.source-grid > div { min-width: 0 }
+.source-grid h3 { margin-block: .6rem }
+.source pre {
+  padding: 1rem;
+  max-height: 58svh;
+  overflow: auto;
+  color: var(--paper);
+  background: #102e25;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.source code { font: .86rem/1.55 var(--mono) }
+.tok-tag, .tok-keyword { color: #ffb083 }
+.tok-attr, .tok-property { color: #9adaf4 }
+.tok-string, .tok-number { color: var(--lime) }
+.credits {
+  border-top: 1px solid;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  padding-block: 4rem 8rem;
+}
+.credits h2 { font-size: clamp(2.5rem, 4.5vw, 4rem) }
+.credits p { max-width: 42ch }
+.licence { margin-top: 1rem; font-size: .9rem }
+.licence summary { cursor: pointer; margin-bottom: .6rem }
+.licence pre { margin-top: 1rem; font: .78rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 45vh; overflow: auto }
+@media (width < 48rem) {
+  .atlas, .legend, .credits { grid-template-columns: 1fr; gap: 1.6rem }
+  .mast-line span, .single h1 { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  .source { margin-block: 1.3rem 2rem }
+  .colophon { font-size: .67rem }
+}
+.reading { color: var(--lime); --kiem-progress-layer: 16 }
+.cover {
+  position: relative;
+  height: max(25rem, 100svh);
+  overflow: clip;
+  color: var(--paper);
+  background: var(--ink);
+}
+.cover-view, .cover::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cover-view { object-fit: cover; object-position: 50% 43% }
+.cover::after {
+  content: "";
+  background: linear-gradient(#0e252ac4, transparent 22%, transparent 42%, #061f25db 100%);
+}
+.cover-title { pointer-events: none;
+  position: absolute;
+  inset: auto 4.5vw 0;
+  padding-bottom: 5svh;
+  z-index: 1;
+}
+.cover-title p { font: .8rem var(--mono); letter-spacing: .11em; text-transform: uppercase }
+.cover-title h1 {
+  font-size: min(13.8vw, 24svh);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -.08em;
+  margin: .05em 0 .24em -.045em;
+}
+.cover-title em { font: italic 400 1.05em/1 Georgia, serif; letter-spacing: -.065em; color: var(--lime) }
+.cover .colophon { padding: 1.15rem 0 0; border-top: 1px solid #f7f4e980 }
+.cover .colophon span:last-child { text-align: right }
+@media (width < 39rem) {
+  .cover-title h1 { font-size: min(26vw, 18svh); line-height: .96; margin-top: .16em }
+  .cover-title em { display: block }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (height > 27rem) {
+  @supports (animation-timeline: scroll(root block)) and (animation-range: 0px calc(100svh - 60px)) {
+    body:has(> .cover) { padding-top: 100svh }
+    .cover {
+      position: fixed;
+      z-index: 12;
+      inset: 0 0 auto;
+      animation: cover-fold auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px calc(100svh - 60px);
+    }
+    .cover-title, .cover-view {
+      animation: cover-away auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 42svh;
+    }
+    .cover-view { animation-range: 50svh calc(100svh - 60px) }
+    @keyframes cover-fold {
+      from { height: 100svh; box-shadow: none }
+      to { height: 60px; box-shadow: 0 .3rem 1.5rem #091d242b }
+    }
+    @keyframes cover-away { to { opacity: 0 } }
+  }
+}
+.aperture { width: min(100%, 58rem); margin-inline: auto }
+.aperture img { display: block; width: 100%; height: auto }
+.aperture figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 1rem;
+  font: .78rem var(--mono);
+}
+.aperture i { font: italic 1.35rem Georgia, serif }
+.directory {
+  margin: auto;
+  width: min(100%, 38rem);
+  border: 1px solid #112e292e;
+  background: #fffcf4;
+  border-radius: 1.1rem;
+  box-shadow: 0 1rem 2rem #112e290a;
+}
+.directory h3 { font: italic 2rem Georgia, serif; padding: 1.3rem 1.5rem; border-bottom: 1px solid #112e292e }
+.directory ol { max-height: min(60svh, 24rem); overflow-y: auto; list-style: none }
+.directory li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-inline: clamp(.8rem, 3vw, 1.5rem);
+  padding-block: .9rem;
+  font-weight: 600;
+}
+.directory li + li { border-top: 1px solid #112e2916 }
+.directory li span {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  aspect-ratio: 1;
+  background: #ffaf8a;
+  border-radius: 50%;
+  font: .86rem var(--mono);
+}
+.directory li:nth-child(3n) span { background: #bcbbf2 }
+.directory li:nth-child(3n+1) span { background: var(--lime) }
+.directory small { display: block; font-weight: 400; color: #536457 }
+.directory i { margin-left: auto; font: italic 1rem Georgia, serif }
+@media (width < 29rem) { .directory i { display: none } }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (scroll-timeline: --rows block) and (animation-range: 0px 18px) {
+    @keyframes directory-edge { to { opacity: 1 } }
+    .directory ol { scroll-timeline: --rows block }
+    .directory ol::before, .directory ol::after {
+      content: "";
+      display: block;
+      position: sticky;
+      z-index: 1;
+      height: 1.2rem;
+      background: linear-gradient(#112e293d, transparent);
+      opacity: 0;
+      pointer-events: none;
+      animation: directory-edge auto linear both;
+      animation-timeline: --rows;
+    }
+    .directory ol::before { top: 0; margin-bottom: -1.2rem; animation-range: 0px 18px }
+    .directory ol::after {
+      bottom: 0;
+      margin-top: -1.2rem;
+      rotate: 180deg;
+      animation-direction: reverse;
+      animation-range: calc(100% - 18px) 100%;
+    }
+  }
+}
+.print-carousel {
+  --plates: 6;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid currentColor;
+}
+
+.print-carousel__track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) var(--paper);
+}
+
+.print-carousel__plate {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  scroll-snap-align: center;
+  scroll-margin-block-start: 6rem;
+}
+
+.print-carousel__window {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  aspect-ratio: 7 / 5;
+  align-self: stretch;
+  width: 100%;
+}
+
+.print-carousel__window img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.print-carousel__caption {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3.2vw, 2.75rem);
+  background: var(--stock);
+}
+
+.print-carousel__number {
+  font: .8rem/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.print-carousel__title {
+  font: italic clamp(2.4rem, 5vw, 4.75rem)/.98 Georgia, serif;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* A different strip of printer's inks accompanies each impression. */
+.print-carousel__plate:nth-child(1) { --stock: #f6c2a9; --mid: #ff915f; --dark: #646197 }
+.print-carousel__plate:nth-child(2) { --stock: #bee5ce; --mid: #ffae39; --dark: #27847e }
+.print-carousel__plate:nth-child(3) { --stock: #ffdeb0; --mid: #ffb049; --dark: #c3432a }
+.print-carousel__plate:nth-child(4) { --stock: #c8e3be; --mid: #70a389; --dark: #286253 }
+.print-carousel__plate:nth-child(5) { --stock: #b0e8d7; --mid: #e4845f; --dark: #145961 }
+.print-carousel__plate:nth-child(6) { --stock: #dcd9ef; --mid: #ec969e; --dark: #453879 }
+
+.print-carousel__inks {
+  width: min(100%, 10rem);
+  aspect-ratio: 6 / 1;
+  background: linear-gradient(90deg, var(--paper) 25%, var(--mid) 25% 50%, var(--dark) 50% 75%, var(--ink) 75%);
+}
+
+.print-carousel__markers {
+  display: grid;
+  grid-template-columns: repeat(var(--plates), 1fr);
+  position: relative;
+  isolation: isolate;
+  border-top: 1px solid currentColor;
+}
+
+.print-carousel__markers a {
+  display: grid;
+  place-items: center;
+  min-height: 3.25rem;
+  color: inherit;
+  font: 600 .9rem/1 var(--mono);
+  text-decoration: none;
+}
+
+.print-carousel__markers a + a { border-inline-start: 1px solid #112e2940 }
+.print-carousel__markers a:hover { text-decoration: underline; text-underline-offset: .3em }
+.print-carousel__markers a:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px }
+.print-carousel__track:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
+
+@media (max-width: 42rem) {
+  .print-carousel__plate { grid-template-columns: minmax(0, 1fr) }
+  .print-carousel__window { aspect-ratio: 4 / 3 }
+  .print-carousel__caption {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: .45rem .8rem;
+    padding: 1.15rem;
+  }
+  .print-carousel__number { font-size: .72rem }
+  .print-carousel__title { grid-row: 2; font-size: clamp(1.85rem, 7vw, 2.5rem) }
+  .print-carousel__inks { grid-row: 1 / 3; grid-column: 2; width: clamp(4rem, 17vw, 6rem); aspect-ratio: 4 }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .print-carousel__track { scroll-behavior: smooth }
+
+  /* Each print drifts inside its own aperture as the plate crosses the track. */
+  @supports (view-timeline: --plate inline) and (animation-timeline: --plate) {
+    .print-carousel__plate { view-timeline: --plate inline }
+    .print-carousel__window img {
+      animation: print-carousel-pan auto linear both;
+      animation-timeline: --plate;
+    }
+    @keyframes print-carousel-pan {
+      from { transform: translateX(-8%) scale(1.17) }
+      to { transform: translateX(8%) scale(1.17) }
+    }
+  }
+
+  /* The marker strip is a sibling of the scroller. Both indicators use its
+     timeline. One follows the drag and the other picks the nearest plate. */
+  @supports (timeline-scope: --plates) and (scroll-timeline: --plates inline) and (animation-timeline: --plates) {
+    .print-carousel { timeline-scope: --plates }
+    .print-carousel__track { scroll-timeline: --plates inline }
+    .print-carousel__markers::before,
+    .print-carousel__markers::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-end: 0;
+      pointer-events: none;
+      animation: print-carousel-progress auto linear both;
+      animation-timeline: --plates;
+    }
+    .print-carousel__markers::before {
+      width: 100%;
+      height: 3px;
+      background: currentColor;
+      transform-origin: left;
+    }
+    .print-carousel__markers::after {
+      z-index: -1;
+      width: calc(100% / var(--plates));
+      height: 100%;
+      background: var(--lime);
+      animation-name: print-carousel-current;
+      animation-timing-function: step-end;
+    }
+    @keyframes print-carousel-progress {
+      from { transform: scaleX(calc(1 / var(--plates))) }
+      to { transform: scaleX(1) }
+    }
+    @keyframes print-carousel-current {
+      0% { transform: translateX(0) }
+      10% { transform: translateX(100%) }
+      30% { transform: translateX(200%) }
+      50% { transform: translateX(300%) }
+      70% { transform: translateX(400%) }
+      90%, 100% { transform: translateX(500%) }
+    }
+  }
+}
+.print-flow {
+  position: relative;
+  color: var(--paper);
+  background: radial-gradient(ellipse at 50% 35%, #41615a, var(--ink) 70%);
+}
+
+/* The index mark stays still while the prints turn beneath it. */
+.print-flow::before {
+  content: "";
+  position: absolute;
+  inset: clamp(.85rem, 2.2vw, 1.8rem) 0 auto;
+  margin: auto;
+  width: 1.15rem;
+  height: .65rem;
+  background: var(--lime);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.print-flow__track {
+  --slot: 43%;
+  display: flex;
+  padding-block: clamp(2.7rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scrollbar-color: var(--lime) transparent;
+  scrollbar-width: thin;
+  isolation: isolate;
+}
+
+.print-flow__slot {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 0 0 var(--slot);
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-margin-block-start: 9rem;
+}
+
+.print-flow__slot:first-child { margin-inline-start: calc((100% - var(--slot)) / 2) }
+.print-flow__slot:last-child { margin-inline-end: calc((100% - var(--slot)) / 2) }
+.print-flow__slot:nth-child(3) { scroll-initial-target: nearest }
+
+.print-flow__mount {
+  position: relative;
+  box-sizing: border-box;
+  width: 94%;
+  margin: 0 auto;
+  padding: clamp(.65rem, 1.45vw, 1.25rem);
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 2px 0 #c4bdab, 0 1.25rem 1.5rem -1rem #041a18bf;
+}
+
+.print-flow__mount img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.print-flow__mount figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-top: clamp(.75rem, 1.7vw, 1.5rem);
+  font: italic clamp(1.25rem, 2.75vw, 2.2rem)/1 Georgia, serif;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.print-flow__mount figcaption span:last-child {
+  font: .8rem/1 var(--mono);
+  letter-spacing: normal;
+}
+
+.print-flow__index {
+  display: flex;
+  justify-content: center;
+  padding: .5rem 0 1.25rem;
+  gap: clamp(0rem, 1vw, 1rem);
+}
+
+.print-flow__index a {
+  display: grid;
+  place-items: center;
+  width: min(14%, 3rem);
+  min-height: 2.75rem;
+  color: var(--paper);
+  text-decoration: none;
+  border-bottom: 1px solid #f7f4e980;
+  font: .9rem/1 var(--mono);
+}
+
+.print-flow__index a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--lime);
+  border-color: var(--lime);
+}
+
+.print-flow__track:focus-visible { outline: 3px solid var(--lime); outline-offset: -5px }
+.print-flow__index a:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px }
+
+@media (max-width: 42rem) {
+  .print-flow__track { --slot: 75% }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .print-flow__track { scroll-behavior: smooth }
+
+  @supports (view-timeline: --print-turn inline) and (view-timeline-inset: 20%) and (animation-timeline: --print-turn) {
+    .print-flow__track { --slot: 28% }
+
+    /* Restrict the measured viewport to one slot in the center. Each print
+       turns over two snap intervals, regardless of the viewport width. */
+    .print-flow__slot {
+      view-timeline: --print-turn inline;
+      view-timeline-inset: calc((100% - var(--slot)) / 2);
+    }
+
+    /* Transform the mount, leaving its measured snap target in place. */
+    .print-flow__mount {
+      width: 150%;
+      margin-inline: -25%;
+      animation: print-flow-turn auto linear both;
+      animation-timeline: --print-turn;
+    }
+
+    @keyframes print-flow-turn {
+      0% {
+        z-index: 1;
+        transform: perspective(65rem) rotateY(-55deg) scale(.8);
+      }
+      50% {
+        z-index: 10;
+        transform: perspective(65rem) rotateY(0deg) scale(1);
+      }
+      100% {
+        z-index: 1;
+        transform: perspective(65rem) rotateY(55deg) scale(.8);
+      }
+    }
+
+    @media (max-width: 42rem) {
+      .print-flow__track { --slot: 49% }
+    }
+  }
+}
+.study-stack {
+  width: min(90%, 72rem);
+  margin-inline: auto;
+  list-style: none;
+}
+.study-stack > li { padding-bottom: 2rem; --stock: #ffcd8b }
+.study-stack > li:nth-child(2) { --stock: #bbdfd6; --row: 1 }
+.study-stack > li:nth-child(3) { --stock: #fed899; --row: 2 }
+.study-stack > li:nth-child(4) { --stock: var(--lime); --row: 3 }
+.study-stack > li:nth-child(5) { --stock: #b7d6ef; --row: 4 }
+.study-stack > li:nth-child(6) { --stock: #d3c7f5; --row: 5 }
+.study-stack figure {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  background: var(--stock);
+  color: var(--ink);
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  overflow: clip;
+}
+.study-stack figcaption {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: clamp(1rem, 3vw, 3rem);
+  font: .78rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.study-stack strong {
+  font: 500 min(5vw, 7svh, 4rem)/.98 Helvetica, sans-serif;
+  text-transform: none;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.study-stack img { width: 100%; height: auto; display: block; align-self: stretch; object-fit: cover }
+@media (width < 44rem) {
+  .study-stack figure { grid-template-columns: minmax(0, 1fr) }
+  .study-stack figcaption { flex-direction: row; align-items: center; gap: .75rem }
+  .study-stack span:first-child { white-space: nowrap; font-size: .65rem }
+  .study-stack span:last-child { display: none }
+  .study-stack strong { text-align: right }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 32rem) {
+  @supports (view-timeline: --stack block) and (animation-timeline: --stack) and (animation-range: exit-crossing 0% exit-crossing 100%) {
+    .study-stack {
+      --lead: max(5rem, 14svh);
+      width: min(90%, 72rem, 123svh);
+      view-timeline: --stack block;
+      view-timeline-inset: var(--lead) 0;
+    }
+    @media (width < 44rem) {
+      .study-stack { width: min(90%, 54svh) }
+    }
+    .study-stack > li {
+      --row: 0;
+      position: sticky;
+      top: calc(var(--lead) + var(--row) * 2.4svh);
+      padding-bottom: 12svh;
+    }
+    /* Each of the six equal rows gets one sixth of the list's crossing. */
+    .study-stack figure {
+      transform-origin: 50% 0;
+      animation: stack-recede 1ms linear forwards;
+      animation-timeline: --stack;
+      animation-range: exit-crossing calc(var(--row) * 100% / 6)
+                      exit-crossing calc((var(--row) + 1) * 100% / 6);
+    }
+    @keyframes stack-recede {
+      to { transform: scale(calc(.80 + var(--row) * .04)) }
+    }
+  }
+}
+.study-strip {
+  --gutter: clamp(1rem, 3vw, 3rem);
+  background: var(--ink);
+  color: var(--paper);
+}
+.study-strip-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  padding: var(--gutter);
+  gap: var(--gutter);
+}
+.study-strip img { display: block; width: 100%; height: auto }
+.study-strip figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+  padding-top: 1rem;
+  font-size: clamp(1.2rem, 2.4vw, 2rem);
+  letter-spacing: -.04em;
+}
+.study-strip span {
+  color: var(--lime);
+  white-space: nowrap;
+  font: .75rem var(--mono);
+  letter-spacing: .05em;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 32rem) {
+  @supports (view-timeline: --strip block) and (animation-timeline: --strip) and (animation-range: contain) and (width: 1cqw) {
+    .study-strip {
+      --print-width: max(18vw, min(78vw, 74svh, 49rem));
+      /* Six prints, five gaps and two margins. Reserve a pixel per pixel of travel. */
+      height: calc(100dvh + 6 * var(--print-width) + 7 * var(--gutter) - 100vw);
+      view-timeline: --strip block;
+      view-timeline-inset: 0;
+    }
+    .study-strip-frame {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow: clip;
+      display: flex;
+      align-items: center;
+      padding-top: 4rem;
+      container-type: inline-size;
+    }
+    .study-strip-track {
+      display: flex;
+      flex: none;
+      width: max-content;
+      animation: strip-pan 1ms linear both;
+      animation-timeline: --strip;
+      animation-range: contain;
+    }
+    .study-strip figure { width: var(--print-width) }
+    /* The track's far edge finishes flush with the frame, including its gutter. */
+    @keyframes strip-pan {
+      to { transform: translateX(calc(100cqw - 100%)) }
+    }
+  }
+}
+.study-columns { --gap: clamp(.5rem, 1.6vw, 1.5rem) }
+.study-columns-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: var(--gap);
+  padding-inline: var(--gap);
+}
+.study-columns-edge { display: none }
+.study-columns img { display: block; width: 100%; height: auto }
+.study-columns figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  padding-block: .75rem;
+  font-size: clamp(1rem, 2vw, 1.75rem);
+  letter-spacing: -.035em;
+}
+.study-columns span { font: .75rem var(--mono) }
+
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 32rem) {
+  @supports (view-timeline: --columns block) and (animation-timeline: --columns) and (animation-range: contain) {
+    .study-columns {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: var(--gap);
+      overflow: clip;
+      view-timeline: --columns block;
+      view-timeline-inset: 0;
+    }
+    .study-columns > div { min-width: 0 }
+    .study-columns-main {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0;
+    }
+    .study-columns-edge {
+      /* Only the decorative crops reverse. The labelled prints stay in reading order. */
+      display: flex;
+      flex-direction: column-reverse;
+      gap: var(--gap);
+      animation: columns-counterflow 1ms linear both;
+      animation-timeline: --columns;
+      animation-range: contain;
+    }
+    .study-columns-edge img {
+      flex: 1 1 0;
+      min-height: 0;
+      height: 0;
+      object-fit: cover;
+      object-position: 25% 50%;
+    }
+    .study-columns-edge:last-child img { object-position: 75% 50% }
+    .study-columns-edge:first-child img:first-child { order: 1 }
+    .study-columns-edge:last-child img:last-child { order: -1 }
+    .study-columns-main img { min-height: 26svh; object-fit: cover }
+    /* Compensate for page travel, then move the same distance back down. */
+    @keyframes columns-counterflow {
+      from { transform: translateY(calc(100dvh - 100%)) }
+      to { transform: translateY(calc(100% - 100dvh)) }
+    }
+    @media (width < 44rem) {
+      .study-columns { grid-template-columns: 1fr 4fr 1fr }
+    }
+  }
+}
+.editions {
+  --w: min(45vw, 48svh, 18rem);
+  --h: calc(var(--w) * 1.24);
+  --d: calc(var(--w) * .17);
+  display: flex;
+  overflow-x: auto;
+  padding-block: calc(var(--w) * .3) 2rem;
+  padding-inline: max(0px, 50% - var(--w) * .8);
+  background: #dedbcc;
+  scroll-snap-type: x mandatory;
+}
+.editions figure {
+  flex: none;
+  width: calc(1.6 * var(--w));
+  perspective: calc(var(--w) * 5);
+  scroll-snap-align: center;
+  text-align: center;
+}
+.editions figcaption { margin-top: calc(var(--w) * .28); font: .8rem var(--mono) }
+.edition {
+  position: relative;
+  margin-inline: auto;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: rotateX(-9deg) rotateY(25deg);
+  font: calc(var(--w) * .09)/1.1 Georgia, serif;
+}
+.edition > div {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  backface-visibility: hidden;
+  display: grid;
+  place-items: center;
+}
+.edition .front { transform: translateZ(calc(var(--d) / 2)); padding: 7% 7% 0; grid-template-rows: 76% auto }
+.edition .front img { width: 100%; height: 100%; object-fit: cover; min-height: 0 }
+.edition .back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); background: var(--ink); color: var(--lime) }
+.edition .back i { font-size: 3em }
+.edition .spine, .edition .edge {
+  width: var(--d);
+  left: calc(50% - var(--d) / 2);
+  background: #a7a78e;
+  writing-mode: vertical-rl;
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+.edition .spine {
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  background: var(--lime);
+  font: calc(var(--w) * .06) var(--mono);
+}
+.edition .lid, .edition .base {
+  height: var(--d);
+  top: calc(50% - var(--d) / 2);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
+.edition .base { background: #777260; transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)) }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline: --edition inline) and (animation-timeline: --edition) {
+    .editions figure { view-timeline: --edition inline }
+    .edition { animation: turn-edition auto linear both; animation-timeline: --edition }
+    @keyframes turn-edition {
+      from { transform: rotateX(-9deg) rotateY(205deg) }
+      50% { transform: rotateX(-9deg) rotateY(25deg) }
+      to { transform: rotateX(-9deg) rotateY(-155deg) }
+    }
+  }
+}
+.field-notes { width: min(91%, 54rem); margin: 2rem auto 0; list-style: none }
+.field-notes li { position: relative; border-left: 1px solid #6c8376; padding: .5rem 0 4.5rem clamp(2rem, 6vw, 4rem) }
+.field-notes li::before {
+  content: "";
+  position: absolute;
+  left: -.58rem;
+  top: .7rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--lime);
+  border: 1px solid var(--ink);
+  border-radius: 100%;
+}
+.field-notes span { font: .9rem var(--mono) }
+.field-notes h3 { font: italic clamp(2.2rem, 5vw, 4rem)/1.2 Georgia, serif; letter-spacing: -.04em }
+.field-notes p { max-width: 36ch; margin-top: .75rem }
+.final-print { width: min(91%, 54rem); margin-inline: auto }
+.final-print img { display: block; width: 100%; height: auto }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-range: contain 10% contain 45%) and (animation-timeline: view()) {
+    .field-notes li::before {
+      animation: note-arrive auto linear backwards;
+      animation-timeline: view();
+      animation-range: contain 10% contain 45%;
+    }
+    @keyframes note-arrive { from { background: var(--paper); scale: .65 } }
+  }
+}
+@layer kiem-motion {
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+    @keyframes kiem-scroll-curtain {
+      from { clip-path: inset(40% 16%); opacity: .6; }
+      to { clip-path: inset(0); opacity: 1; }
+    }
+    img[data-scroll="curtain"]:not(:target, :focus-within, :any-link:focus-within img) {
+      animation: kiem-scroll-curtain auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 65%) {
+    @keyframes kiem-scroll-fade-up {
+      from { opacity: .55; translate: 0 1rem; }
+    }
+    [data-scroll="fade-up"]:not(:focus-within, :target, :has(:target)) {
+      animation: kiem-scroll-fade-up linear backwards;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+    @keyframes kiem-scroll-fly-through {
+      entry 0% { opacity: .5; translate: 0 55%; }
+      entry 100%, exit 0% { opacity: 1; translate: 0 0; }
+      exit 100% { opacity: .5; translate: 0 -55%; }
+    }
+    li[data-scroll="fly-through"]:not(:focus-within, :target, :has(:target)) {
+      animation: kiem-scroll-fly-through auto linear;
+      animation-timeline: view();
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root block)) {
+    @keyframes kiem-scroll-progress {
+      to { scale: 1 1; }
+    }
+    [data-scroll="progress"]::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: var(--kiem-progress-size, 4px);
+      z-index: var(--kiem-progress-layer, 10);
+      pointer-events: none;
+      background: currentColor;
+      transform-origin: left;
+      scale: 0 1;
+      animation: kiem-scroll-progress auto linear both;
+      animation-timeline: scroll(root block);
+    }
+    [data-scroll="progress"]:dir(rtl)::before { transform-origin: right; }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 65%) {
+    @keyframes kiem-scroll-zoom-in {
+      from { scale: .92; }
+    }
+    [data-scroll="zoom-in"]:not(:focus-within, :target, :has(:target)) {
+      animation: kiem-scroll-zoom-in linear backwards;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+}

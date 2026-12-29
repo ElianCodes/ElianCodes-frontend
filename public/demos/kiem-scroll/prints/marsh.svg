@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 720">
+<title>A white heron at the reed beds</title>
+<defs>
+<linearGradient id="marsh-sky" x2="0" y2="1"><stop offset="0%" stop-color="#84cabb"/><stop offset="25%" stop-color="#e0efd3"/><stop offset="50%" stop-color="#fcedbc"/><stop offset="75%" stop-color="#f2cf89"/><stop offset="100%" stop-color="#abe4cd"/></linearGradient>
+<pattern id="marsh-light" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path fill="#f7f4e9" d="M0 0h1.8v7H0z"/></pattern>
+<pattern id="marsh-paper" width="71" height="67" patternUnits="userSpaceOnUse"><path fill="#fff" d="M3 9h3v1H3zM27 12l1 -3 1 4zM43 40l4 -1 -2 2zM65 19h2v1h-2zM30 50l-5 2 6 -1zM14 30h2v2h-2zM6 57l3 2 -4 -1zM52 5l1 3 -2 -1zM55 61h3v1h-3z"/><path fill="#102927" d="M19 11l1 2 -3 -1zM7 39h3v1H7zM29 27l5 -1 -4 2zM56 35h3v2h-3zM42 54l2 3 -4 -1zM6 21h2v2H6zM39 7l4 2 -5 -1zM64 46l1 3 -3 -2zM22 62h2v2h-2z"/></pattern>
+<path id="marsh-reed" d="M-2 0Q-3 -36 -23 -79Q-9 -63 0 -24L-1 -100Q5 -80 2 -23Q11 -69 27 -78Q10 -46 4 0Z"/>
+<path id="marsh-bird" d="M-51 -14Q-19 -16 0 -2Q14 -19 50 -18Q21 -12 4 5L-2 9Q-19 -8 -51 -14Z"/>
+<linearGradient id="marsh-water" x2="0" y2="1"><stop offset="0%" stop-color="#a8d7af"/><stop offset="50%" stop-color="#5bafa3"/><stop offset="100%" stop-color="#27847e"/></linearGradient>
+</defs>
+<path fill="url(#marsh-sky)" d="M0 0h960v720H0Z"/>
+<circle fill="#fff8cf" cx="355" cy="218" r="122"/>
+<path fill="#e2f1d0" opacity="0.78" d="M0 120Q161 114 210 137H407L325 145H0ZM622 119L960 104V123H473ZM566 191Q710 183 776 196H950L827 205H513Z"/>
+<path fill="#71b29e" d="M0 252Q92 194 178 252T393 277T617 223T851 232L960 176V377H0Z"/>
+<path fill="#428c82" d="M0 239Q101 299 177 290Q196 268 241 300Q393 338 564 300T732 276Q774 246 823 255L960 204V406H0Z"/>
+<path fill="#246861" d="M0 291L166 330 388 344 275 365H0ZM960 254L800 290 747 324 442 346 836 366 960 375Z"/>
+<use xlink:href="#marsh-reed" fill="#246861" transform="translate(13 302) scale(0.86)"/>
+<use xlink:href="#marsh-reed" fill="#246861" transform="translate(78 319) scale(0.69)"/>
+<use xlink:href="#marsh-reed" fill="#246861" transform="translate(915 276) scale(0.88)"/>
+<use xlink:href="#marsh-reed" fill="#246861" transform="translate(855 310) scale(0.69)"/>
+<use xlink:href="#marsh-reed" fill="#246861" transform="translate(798 314) scale(0.63)"/>
+<path fill="url(#marsh-water)" d="M0 349h960v371H0Z"/>
+<path fill="#4b9784" d="M0 349H298L328 360H128L237 378 144 399 170 424 0 403ZM960 349H684L737 367H585L804 402 738 437H960Z"/>
+<path fill="#f9eaaa" opacity="0.87" d="M262 350H424L398 358 461 371H320L458 391 381 411 500 424 377 428 446 445 296 441 370 424 241 413 305 387 207 367Z"/>
+<path fill="#f7f4e9" opacity="0.92" d="M408 425l49 -1 -12 3zM335 447l96 -1 -45 3zM318 372l80 -1 -26 2zM275 385l52 -1 -18 5zM319 427l68 -1 -26 4zM355 420l9 -1 -4 4zM293 378l40 -1 -9 3zM187 396l91 -1 -28 5zM443 440l33 -1 -12 4zM250 371l14 -1 -5 3zM349 351l51 -1 -9 5zM219 401l10 -1 -3 4zM415 359l12 -1 -5 5zM326 440l61 -1 -25 4zM389 438l13 -1 -3 3zM417 430l30 -1 -12 4zM261 413l72 -1 -32 5zM287 357l32 -1 -7 5zM321 362l16 -1 -7 4zM284 441l92 -1 -23 3zM391 402l80 -1 -21 4zM318 362l11 -1 -3 4zM403 441l23 -1 -7 3zM226 407l65 -1 -31 4zM328 459l58 -1 -7 5zM310 412l45 -1 -4 4zM316 364l26 -1 -8 5z"/>
+<path fill="#ffdd9b" d="M510 516l27 -1 -10 5zM380 628l40 -1 -14 4zM346 514l36 -1 -7 3zM228 624l36 -1 -8 5zM434 612l86 -1 -40 2zM204 523l102 -1 -19 2zM317 482l114 -1 -27 2zM215 520l69 -1 -11 3zM156 602l112 -1 -22 3zM520 616l20 -1 -4 4zM221 543l29 -1 -3 3zM184 521l91 -1 -24 2zM375 534l76 -1 -11 2zM397 630l117 -1 -6 3zM187 590l130 -1 -18 5zM323 614l103 -1 -47 4zM166 614l103 -1 -37 4zM401 586l118 -1 -2 4zM281 583l127 -1 -30 5zM272 482l20 -1 -5 3zM145 602l102 -1 -4 2zM329 547l105 -1 -25 2zM230 573l80 -1 -7 5zM414 577l58 -1 -4 3zM330 582l33 -1 -3 3zM395 535l138 -1 -24 4zM427 491l15 -1 -3 5zM374 588l86 -1 -15 3z"/>
+<path fill="#285950" opacity="0.75" d="M367 522l90 -1 -18 3zM704 427l76 -1 -36 4zM134 511l24 -1 -2 3zM553 650l99 -1 -4 5zM710 535l92 -1 -22 3zM613 617l179 -1 -70 5zM561 563l21 -1 -9 4zM590 646l26 -1 -12 2zM388 420l27 -1 -4 2zM644 484l112 -1 -27 5zM699 556l116 -1 -44 2zM136 652l111 -1 -16 5zM689 459l17 -1 -6 5zM441 651l67 -1 -10 5zM613 425l104 -1 -37 4zM147 644l121 -1 -10 4zM387 473l85 -1 -27 3zM473 460l170 -1 -83 4zM423 469l127 -1 -52 4zM261 448l101 -1 -40 4zM14 562l135 -1 -30 3zM32 585l139 -1 -29 2zM877 450l31 -1 -2 3zM607 582l31 -1 -6 2zM587 560l99 -1 -18 3zM752 524l123 -1 -16 4zM588 508l171 -1 -4 2zM668 459l107 -1 -22 3zM745 461l97 -1 -45 4zM750 585l71 -1 -14 4zM746 625l63 -1 -18 5zM285 626l100 -1 -10 3zM808 468l130 -1 -57 3zM570 496l128 -1 -64 4zM473 654l116 -1 -20 3zM389 467l100 -1 -34 5zM102 565l84 -1 -3 2z"/>
+<path fill="#164f47" d="M0 386Q123 390 201 439L121 446 272 462H0ZM960 433L837 451 706 462 678 471H938L867 481 960 479Z"/>
+<use xlink:href="#marsh-reed" fill="#164f47" transform="translate(12 427) scale(1.85)"/>
+<use xlink:href="#marsh-reed" fill="#164f47" transform="translate(54 421) scale(1.17)"/>
+<use xlink:href="#marsh-reed" fill="#164f47" transform="translate(94 429) rotate(-12) scale(1.72)"/>
+<use xlink:href="#marsh-reed" fill="#164f47" transform="translate(139 432) scale(0.77)"/>
+<use xlink:href="#marsh-reed" fill="#164f47" transform="translate(196 456) scale(0.92)"/>
+<use xlink:href="#marsh-reed" fill="#164f47" transform="translate(854 459) rotate(12) scale(1.1)"/>
+<use xlink:href="#marsh-reed" fill="#164f47" transform="translate(920 442) scale(1.68)"/>
+<use xlink:href="#marsh-reed" fill="#164f47" transform="translate(957 441) scale(2.08)"/>
+<path fill="#21665b" opacity="0.54" d="M517 526H705L613 549 660 556 529 579 576 584 525 626 493 629 542 595 481 590 582 561 548 557 583 533Z"/>
+<path fill="#153c36" d="M564 352L576 454 561 517 565 518 582 458 584 450 574 351ZM608 389L604 486 556 538 565 537 611 492 616 389Z"/>
+<path fill="#fba063" d="M460 206L306 237 447 226 468 217Z"/>
+<path fill="#112e29" d="M310 237L443 220 455 225 394 230Z"/>
+<path fill="#f7f4e9" d="M420 218Q446 183 469 195Q504 201 520 233Q544 276 503 298Q490 316 536 303Q603 287 670 357L747 432 672 407 706 432Q534 416 473 359Q435 327 478 283Q514 255 484 234Q464 217 439 226Z"/>
+<path fill="#bee5ce" d="M477 233Q511 250 481 280Q499 245 463 236L445 227Q466 225 477 233ZM494 311Q480 337 586 361L686 417Q461 399 494 311Z"/>
+<path fill="#7dbbab" d="M530 328Q569 286 641 344L747 432 675 415 611 383 651 406 603 392 554 370 594 396 542 374Q510 359 530 328Z"/>
+<path fill="url(#marsh-light)" opacity="0.9" d="M546 340Q596 284 747 432L675 415 611 383 651 406Q574 381 546 340Z"/>
+<path fill="#fff9dd" d="M530 328Q573 278 648 342L694 391 643 357 659 377Q578 317 530 328Z"/>
+<path fill="#112e29" d="M433 204Q451 185 474 194L541 190 489 202 517 207 464 204Z"/>
+<circle fill="#ffae39" cx="451" cy="210" r="7"/>
+<circle fill="#112e29" cx="451" cy="210" r="3.8"/>
+<path fill="#f2edbf" d="M512 529L614 526 659 532ZM495 539L594 538 610 542ZM531 549L709 548 578 553Z"/>
+<use xlink:href="#marsh-bird" fill="#164f47" transform="translate(229 165) rotate(-9) scale(0.73)"/>
+<use xlink:href="#marsh-bird" fill="#164f47" transform="translate(164 205) rotate(11) scale(0.49)"/>
+<use xlink:href="#marsh-bird" fill="#164f47" transform="translate(307 120) rotate(-7) scale(0.54)"/>
+<use xlink:href="#marsh-bird" fill="#164f47" transform="translate(669 154) rotate(15) scale(0.37)"/>
+<use xlink:href="#marsh-bird" fill="#164f47" transform="translate(754 169) rotate(-8) scale(0.5)"/>
+<path fill="#112e29" d="M0 497L53 577 262 664 420 691 635 685 828 613 960 586V720H0Z"/>
+<use xlink:href="#marsh-reed" fill="#112e29" transform="translate(24 666) scale(3.14)"/>
+<use xlink:href="#marsh-reed" fill="#112e29" transform="translate(83 627) rotate(-17) scale(2.15)"/>
+<use xlink:href="#marsh-reed" fill="#112e29" transform="translate(158 676) rotate(14) scale(2.64)"/>
+<use xlink:href="#marsh-reed" fill="#112e29" transform="translate(205 714) rotate(23) scale(2.19)"/>
+<use xlink:href="#marsh-reed" fill="#112e29" transform="translate(273 699) scale(1.24)"/>
+<use xlink:href="#marsh-reed" fill="#112e29" transform="translate(360 724) rotate(14) scale(1)"/>
+<use xlink:href="#marsh-reed" fill="#112e29" transform="translate(764 712) rotate(-11) scale(2.03)"/>
+<use xlink:href="#marsh-reed" fill="#112e29" transform="translate(819 704) rotate(20) scale(2.91)"/>
+<use xlink:href="#marsh-reed" fill="#112e29" transform="translate(900 674) scale(2.29)"/>
+<use xlink:href="#marsh-reed" fill="#112e29" transform="translate(941 700) rotate(-9) scale(3.9)"/>
+<path fill="#163c33" d="M42 678Q149 658 255 615Q193 658 106 689ZM718 709Q877 583 967 571Q856 604 795 704Z"/>
+<path fill="url(#marsh-paper)" opacity="0.26" d="M0 0h960v720H0Z"/>
+</svg>

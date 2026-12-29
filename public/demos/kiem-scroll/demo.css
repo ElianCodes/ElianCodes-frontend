@@ -1,0 +1,164 @@
+:root {
+  --ink: #112e29;
+  --paper: #f7f4e9;
+  --lime: #c7f879;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --rule: #112e2945;
+  --measure: min(91%, 72rem);
+  color: var(--ink);
+  background: var(--paper);
+  font: 100%/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  scroll-padding-top: 4.5rem;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure, ul, ol, pre { margin: 0; padding: 0 }
+a { color: inherit; text-underline-offset: .23em }
+a:hover { text-decoration-thickness: .14em }
+:focus-visible { outline: 3px solid #3884d3; outline-offset: 4px }
+::selection { color: var(--ink); background: var(--lime) }
+.skip { position: fixed; top: -8rem; left: 1rem; z-index: 20; padding: .75rem; background: white }
+.skip:focus { top: .8rem }
+.mast-line, .colophon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.15rem;
+  padding-inline: 4.5vw;
+  font: .78rem/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.mast-line { height: 60px; position: relative; z-index: 1 }
+.mast-line a { text-decoration: none }
+.mast-line a:hover { color: var(--lime) }
+.wordmark { font: 650 2rem/1 Helvetica, sans-serif; letter-spacing: -.08em; text-transform: none }
+.single { background: var(--ink); color: var(--paper) }
+.single h1 { font: inherit }
+.eyebrow, .source summary, .source h3, .references, .instructions a, .atlas li span, .credits > a:last-child {
+  font: .78rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+.eyebrow { color: #476254 }
+.eyebrow span { margin-inline: .5em }
+.atlas, .legend, .source, .stage, .credits { width: var(--measure); margin-inline: auto }
+.atlas, .legend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: min(8vw, 8rem);
+}
+.atlas { padding-block: clamp(4rem, 11vw, 10rem) }
+.atlas-copy h2, .credits h2, .legend h2 {
+  font-weight: 500;
+  letter-spacing: -.06em;
+  font-size: clamp(2.5rem, 5vw, 4.8rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+.atlas-copy h2, .legend h2 { margin-top: 1.1rem }
+.atlas em, .credits em { font: italic 400 1.06em/1.05 Georgia, serif; color: #35674f }
+.atlas h2 ~ p { margin-top: 1.5rem; max-width: 38ch; font-size: 1.12rem }
+.support, .less { color: #8b4219 }
+.less { display: none }
+@supports (animation-timeline: scroll()) and (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+  .support { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .support { display: none }
+  .less { display: block }
+}
+.atlas ol { list-style: none }
+.atlas li a {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding: .63rem .4rem;
+  text-decoration: none;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  letter-spacing: -.035em;
+}
+.atlas li b { font-weight: 400 }
+.atlas li:last-child { border-bottom: 1px solid var(--rule) }
+.atlas li a:hover { background: var(--lime) }
+.study { padding-bottom: clamp(5rem, 10vw, 10rem) }
+.legend { border-top: 1px solid var(--rule); padding-top: 2.8rem; align-items: end }
+.legend h2 { font-size: clamp(2.3rem, 4.2vw, 3.8rem) }
+.instructions { font-size: 1.1rem; max-width: 42ch }
+.instructions a { display: inline-block; margin-top: .65rem }
+.source { margin-block: 1.7rem 2.5rem }
+.source summary {
+  display: block;
+  width: fit-content;
+  cursor: pointer;
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+  padding: .65rem 1.15rem;
+}
+.source summary::-webkit-details-marker { display: none }
+.source summary::after { content: "  +"; white-space: pre }
+.source[open] summary::after { content: "  −" }
+.source[open] summary, .source summary:hover { background: var(--ink); color: var(--lime) }
+.source-body { padding-block: 1.5rem }
+.source-body p { max-width: 66ch }
+.references { display: flex; flex-wrap: wrap; gap: .75rem 1.3rem; padding-block: 1.1rem }
+.source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem }
+.source-grid > div { min-width: 0 }
+.source-grid h3 { margin-block: .6rem }
+.source pre {
+  padding: 1rem;
+  max-height: 58svh;
+  overflow: auto;
+  color: var(--paper);
+  background: #102e25;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.source code { font: .86rem/1.55 var(--mono) }
+.tok-tag, .tok-keyword { color: #ffb083 }
+.tok-attr, .tok-property { color: #9adaf4 }
+.tok-string, .tok-number { color: var(--lime) }
+.credits {
+  border-top: 1px solid;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  padding-block: 4rem 8rem;
+}
+.credits h2 { font-size: clamp(2.5rem, 4.5vw, 4rem) }
+.credits p { max-width: 42ch }
+.licence { margin-top: 1rem; font-size: .9rem }
+.licence summary { cursor: pointer; margin-bottom: .6rem }
+.licence pre { margin-top: 1rem; font: .78rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 45vh; overflow: auto }
+@media (width < 48rem) {
+  .atlas, .legend, .credits { grid-template-columns: 1fr; gap: 1.6rem }
+  .mast-line span, .single h1 { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  .source { margin-block: 1.3rem 2rem }
+  .colophon { font-size: .67rem }
+}
+
+/* Sharing controls and space for the first and last frames of standalone studies. */
+.single { margin-bottom: clamp(1.5rem, 5svh, 4rem) }
+.single .wordmark { font-size: 1.4rem }
+.single h1 { color: var(--lime) }
+.legend { align-items: start; padding-top: 1.6rem }
+.study .instructions p + p { margin-top: .8rem; font-size: .95rem }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-block: 1.45rem 2rem }
+.actions:has(details[open]) { display: block }
+.actions .source { width: auto; margin: 0 }
+.actions .source[open] { width: 100%; margin-bottom: 1.4rem }
+.actions a.play { display: inline-block; font: .78rem/1.5 var(--mono); letter-spacing: .045em; text-transform: uppercase; text-decoration: none; background: var(--lime); border: 1px solid; border-radius: 2rem; padding: .65rem 1.15rem }
+.actions a.play:hover { color: var(--paper); background: var(--ink) }
+.actions .edit-note { flex-basis: 100%; max-width: 62ch; font-size: .92rem }
+.study-nav { width: var(--measure); margin-inline: auto; margin-bottom: 2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap }
+#opening { min-height: 100svh; padding-block-start: 4.75rem }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+    #reveal .stage { margin-block-start: max(4rem, calc(80svh - 21rem)); padding-bottom: 40svh }
+    #timeline { padding-bottom: 42svh }
+  }
+  @supports (view-timeline: --stack block) and (animation-range: exit-crossing 0% exit-crossing 100%) {
+    #stack { padding-bottom: 60svh }
+  }
+}

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scroll through a contact list · Kiem Motion</title>
+    <meta name="description" content="Scroll through twelve names. Each row moves on entry and exit, while the list controls the shadows at the edges.">
+    <link rel="canonical" href="https://www.elian.codes/demos/kiem-scroll/directory/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Elian Codes">
+    <meta property="og:title" content="Scroll through a contact list · Kiem Motion">
+    <meta property="og:description" content="Scroll through twelve names. Each row moves on entry and exit, while the list controls the shadows at the edges.">
+    <meta property="og:url" content="https://www.elian.codes/demos/kiem-scroll/directory/">
+    <meta property="og:image" content="https://www.elian.codes/v1/generate/og/kiem-scroll/directory.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Scroll through a contact list · A Kiem scroll study by Elian Van Cutsem">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.elian.codes/v1/generate/og/kiem-scroll/directory.png">
+    <link rel="stylesheet" href="/demos/kiem-scroll/demo.css">
+    <style>
+.directory {
+  margin: auto;
+  width: min(100%, 38rem);
+  border: 1px solid #112e292e;
+  background: #fffcf4;
+  border-radius: 1.1rem;
+  box-shadow: 0 1rem 2rem #112e290a;
+}
+.directory h3 { font: italic 2rem Georgia, serif; padding: 1.3rem 1.5rem; border-bottom: 1px solid #112e292e }
+.directory ol { max-height: min(60svh, 24rem); overflow-y: auto; list-style: none }
+.directory li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-inline: clamp(.8rem, 3vw, 1.5rem);
+  padding-block: .9rem;
+  font-weight: 600;
+}
+.directory li + li { border-top: 1px solid #112e2916 }
+.directory li span {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  aspect-ratio: 1;
+  background: #ffaf8a;
+  border-radius: 50%;
+  font: .86rem var(--mono);
+}
+.directory li:nth-child(3n) span { background: #bcbbf2 }
+.directory li:nth-child(3n+1) span { background: var(--lime) }
+.directory small { display: block; font-weight: 400; color: #536457 }
+.directory i { margin-left: auto; font: italic 1rem Georgia, serif }
+@media (width < 29rem) { .directory i { display: none } }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (scroll-timeline: --rows block) and (animation-range: 0px 18px) {
+    @keyframes directory-edge { to { opacity: 1 } }
+    .directory ol { scroll-timeline: --rows block }
+    .directory ol::before, .directory ol::after {
+      content: "";
+      display: block;
+      position: sticky;
+      z-index: 1;
+      height: 1.2rem;
+      background: linear-gradient(#112e293d, transparent);
+      opacity: 0;
+      pointer-events: none;
+      animation: directory-edge auto linear both;
+      animation-timeline: --rows;
+    }
+    .directory ol::before { top: 0; margin-bottom: -1.2rem; animation-range: 0px 18px }
+    .directory ol::after {
+      bottom: 0;
+      margin-top: -1.2rem;
+      rotate: 180deg;
+      animation-direction: reverse;
+      animation-range: calc(100% - 18px) 100%;
+    }
+  }
+}
+</style>
+  <meta name="generator" content="Kiem (experimental Motion prototype)">
+  <style>
+@layer kiem-motion {
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+    @keyframes kiem-scroll-fly-through {
+      entry 0% { opacity: .5; translate: 0 55%; }
+      entry 100%, exit 0% { opacity: 1; translate: 0 0; }
+      exit 100% { opacity: .5; translate: 0 -55%; }
+    }
+    li[data-scroll="fly-through"]:not(:focus-within, :target, :has(:target)) {
+      animation: kiem-scroll-fly-through auto linear;
+      animation-timeline: view();
+    }
+  }
+}
+}
+</style></head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to demo</a>
+
+    <header class="single mast-line">
+      <a class="wordmark" href="/blog/26-12-29-scroll-driven-animations-in-kiem">← Blog</a>
+      <h1>Kiem Motion / Experimental</h1>
+      <a href="/demos/kiem-scroll/#index">All demos ↗</a>
+    </header>
+    <main id="main">
+  <section class="study" id="directory" aria-labelledby="heading-directory">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 03 <span> / </span> 554 B Motion CSS</p>
+      <h2 id="heading-directory">In and out</h2>
+    </div>
+    <div class="instructions">
+      <p>Scroll inside the field team list. Check the shadows at the edges when you reach the last name.</p>
+      <p class="support">Your browser may only show the static version. You can still inspect the source.</p>
+      <p class="less">Reduced motion is on. The source is still available.</p>
+
+    </div>
+  </div>
+  <div class="actions source">
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>The list is its own scroll container. Each row moves on entry and exit. The two shadows use the list’s scroll position and belong to its frame.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/contact-list/css/">Contact list ↗</a><a href="https://scroll-driven-animations.style/demos/scroll-shadows/css/">Scroll shadows ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Directory.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;directory&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span>Field team<span class="tok-operator">&lt;/</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">ol</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Field team, scroll for more names&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">li</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;member of props.team&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;fly-through&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.initials }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.name }}</span><span class="tok-operator">&lt;</span><span class="tok-tag">small</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.role }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">small</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">i</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.place }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">i</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">li</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">ol</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+        <div>
+          <h3>Generated by Kiem · 554 B Motion CSS</h3>
+          <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> exit <span class="tok-number">100%</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-fly-through</span> {
+      entry <span class="tok-number">0%</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">5</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">55%</span>; }
+      entry <span class="tok-number">100%</span>, exit <span class="tok-number">0%</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">1</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">0</span>; }
+      exit <span class="tok-number">100%</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">5</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">-55%</span>; }
+    }
+    li[data-scroll=<span class="tok-string">&quot;fly-through&quot;</span>]:<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">animation</span>: kiem-scroll-fly-through auto linear;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+    }
+  }
+}
+}
+</code></pre>
+        </div>
+        <div>
+          <h3>directory.css · 1,941 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.directory</span> {
+  <span class="tok-attr">margin</span>: auto;
+  <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">100%</span>, <span class="tok-number">38rem</span>);
+  <span class="tok-attr">border</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#112e292e</span>;
+  <span class="tok-attr">background</span>: <span class="tok-number">#fffcf4</span>;
+  <span class="tok-attr">border-radius</span>: <span class="tok-number">1.1rem</span>;
+  <span class="tok-attr">box-shadow</span>: <span class="tok-number">0</span> <span class="tok-number">1rem</span> <span class="tok-number">2rem</span> <span class="tok-number">#112e290a</span>;
+}
+<span class="tok-tag">.directory</span> <span class="tok-tag">h3</span> { <span class="tok-attr">font</span>: italic <span class="tok-number">2rem</span> Georgia, serif; <span class="tok-attr">padding</span>: <span class="tok-number">1.3rem</span> <span class="tok-number">1.5rem</span>; <span class="tok-attr">border-bottom</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#112e292e</span> }
+<span class="tok-tag">.directory</span> <span class="tok-tag">ol</span> { <span class="tok-attr">max-height</span>: <span class="tok-function">min</span>(<span class="tok-number">60svh</span>, <span class="tok-number">24rem</span>); <span class="tok-attr">overflow-y</span>: auto; <span class="tok-attr">list-style</span>: none }
+<span class="tok-tag">.directory</span> <span class="tok-tag">li</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">gap</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">align-items</span>: center;
+  <span class="tok-attr">margin-inline</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">8rem</span>, <span class="tok-number">3vw</span>, <span class="tok-number">1.5rem</span>);
+  <span class="tok-attr">padding-block</span>: .<span class="tok-number">9rem</span>;
+  <span class="tok-attr">font-weight</span>: <span class="tok-number">600</span>;
+}
+<span class="tok-tag">.directory</span> li + <span class="tok-tag">li</span> { <span class="tok-attr">border-top</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#112e2916</span> }
+<span class="tok-tag">.directory</span> li <span class="tok-tag">span</span> {
+  <span class="tok-attr">display</span>: grid;
+  <span class="tok-attr">place-items</span>: center;
+  <span class="tok-attr">width</span>: <span class="tok-number">2.8rem</span>;
+  <span class="tok-attr">aspect-ratio</span>: <span class="tok-number">1</span>;
+  <span class="tok-attr">background</span>: <span class="tok-number">#ffaf8a</span>;
+  <span class="tok-attr">border-radius</span>: <span class="tok-number">50%</span>;
+  <span class="tok-attr">font</span>: .<span class="tok-number">86rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>);
+}
+<span class="tok-tag">.directory</span> <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3n</span>) <span class="tok-tag">span</span> { <span class="tok-attr">background</span>: <span class="tok-number">#bcbbf2</span> }
+<span class="tok-tag">.directory</span> <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3n</span>+<span class="tok-number">1</span>) <span class="tok-tag">span</span> { <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>) }
+<span class="tok-tag">.directory</span> <span class="tok-tag">small</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">font-weight</span>: <span class="tok-number">400</span>; <span class="tok-attr">color</span>: <span class="tok-number">#536457</span> }
+<span class="tok-tag">.directory</span> <span class="tok-tag">i</span> { <span class="tok-attr">margin-left</span>: auto; <span class="tok-attr">font</span>: italic <span class="tok-number">1rem</span> Georgia, serif }
+<span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">29rem</span>) { <span class="tok-tag">.directory</span> <span class="tok-tag">i</span> { <span class="tok-attr">display</span>: none } }
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--rows</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">18px</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">directory-edge</span> { <span class="tok-tag">to</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">1</span> } }
+    <span class="tok-tag">.directory</span> <span class="tok-tag">ol</span> { <span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--rows</span> block }
+    <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::before, <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::<span class="tok-tag">after</span> {
+      <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+      <span class="tok-attr">display</span>: block;
+      <span class="tok-attr">position</span>: sticky;
+      <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+      <span class="tok-attr">height</span>: <span class="tok-number">1.2rem</span>;
+      <span class="tok-attr">background</span>: <span class="tok-function">linear-gradient</span>(<span class="tok-number">#112e293d</span>, transparent);
+      <span class="tok-attr">opacity</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">pointer-events</span>: none;
+      <span class="tok-attr">animation</span>: directory-edge auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--rows</span>;
+    }
+    <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::<span class="tok-tag">before</span> { <span class="tok-attr">top</span>: <span class="tok-number">0</span>; <span class="tok-attr">margin-bottom</span>: <span class="tok-number">-1.2rem</span>; <span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">18px</span> }
+    <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::<span class="tok-tag">after</span> {
+      <span class="tok-attr">bottom</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">margin-top</span>: <span class="tok-number">-1.2rem</span>;
+      <span class="tok-attr">rotate</span>: <span class="tok-number">180deg</span>;
+      <span class="tok-attr">animation-direction</span>: reverse;
+      <span class="tok-attr">animation-range</span>: <span class="tok-function">calc</span>(<span class="tok-number">100%</span> - <span class="tok-number">18px</span>) <span class="tok-number">100%</span>;
+    }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBpbnNpZGUgdGhlIGxpc3QuIFRyeSBjaGFuZ2luZyB0aGUgZW50cnkga2V5ZnJhbWVzIGluIENTUy48L3A-XG48ZGl2IGNsYXNzPVwiZGlyZWN0b3J5XCI-XG4gIDxoMz5GaWVsZCB0ZWFtPC9oMz5cbiAgPG9sIHRhYmluZGV4PVwiMFwiIGFyaWEtbGFiZWw9XCJGaWVsZCB0ZWFtLCBzY3JvbGwgZm9yIG1vcmUgbmFtZXNcIj5cbiAgICA8bGkgZGF0YS1lYWNoPVwibWVtYmVyIG9mIHRlYW1cIiBkYXRhLXNjcm9sbD1cImZseS10aHJvdWdoXCI-XG4gICAgICA8c3BhbiBhcmlhLWhpZGRlbj1cInRydWVcIj57eyBtZW1iZXIuaW5pdGlhbHMgfX08L3NwYW4-XG4gICAgICA8ZGl2Pnt7IG1lbWJlci5uYW1lIH19PHNtYWxsPnt7IG1lbWJlci5yb2xlIH19PC9zbWFsbD48L2Rpdj5cbiAgICAgIDxpPnt7IG1lbWJlci5wbGFjZSB9fTwvaT5cbiAgICA8L2xpPlxuICA8L29sPlxuPC9kaXY-XG4iLCJkYXRhIjoie1xuICBcInRlYW1cIjogW1xuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIkFkYSBNb3NzXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiQU1cIixcbiAgICAgIFwicm9sZVwiOiBcIkZpZWxkIGd1aWRlXCIsXG4gICAgICBcInBsYWNlXCI6IFwiRmlyc3QgbGlnaHRcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiTm9vciBEZSBXaXRcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJORFwiLFxuICAgICAgXCJyb2xlXCI6IFwiSWxsdXN0cmF0b3JcIixcbiAgICAgIFwicGxhY2VcIjogXCJGaXJzdCBsaWdodFwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5hbWVcIjogXCJGbG9yIERhbGVcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJGRFwiLFxuICAgICAgXCJyb2xlXCI6IFwiUHJpbnRtYWtlclwiLFxuICAgICAgXCJwbGFjZVwiOiBcIlN0aWxsIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIlNhbSBCZWxsXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiU0JcIixcbiAgICAgIFwicm9sZVwiOiBcIkVkaXRvclwiLFxuICAgICAgXCJwbGFjZVwiOiBcIlN0aWxsIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIklyaXMgV29vZHNcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJJV1wiLFxuICAgICAgXCJyb2xlXCI6IFwiRmllbGQgZ3VpZGVcIixcbiAgICAgIFwicGxhY2VcIjogXCJXaW5kIGxpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIkxlbyBQYXJrXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiTFBcIixcbiAgICAgIFwicm9sZVwiOiBcIklsbHVzdHJhdG9yXCIsXG4gICAgICBcInBsYWNlXCI6IFwiV2luZCBsaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5hbWVcIjogXCJOb3JhIExlZVwiLFxuICAgICAgXCJpbml0aWFsc1wiOiBcIk5MXCIsXG4gICAgICBcInJvbGVcIjogXCJQcmludG1ha2VyXCIsXG4gICAgICBcInBsYWNlXCI6IFwiSW4gdGhlIHBpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIk9tYXIgUmVlZFwiLFxuICAgICAgXCJpbml0aWFsc1wiOiBcIk9SXCIsXG4gICAgICBcInJvbGVcIjogXCJFZGl0b3JcIixcbiAgICAgIFwicGxhY2VcIjogXCJJbiB0aGUgcGluZXNcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiQXJpIEhvbG1cIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJBSFwiLFxuICAgICAgXCJyb2xlXCI6IFwiRmllbGQgZ3VpZGVcIixcbiAgICAgIFwicGxhY2VcIjogXCJXaGl0ZSB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5hbWVcIjogXCJMb3R0ZSBNYWFzXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiTE1cIixcbiAgICAgIFwicm9sZVwiOiBcIklsbHVzdHJhdG9yXCIsXG4gICAgICBcInBsYWNlXCI6IFwiV2hpdGUgd2F0ZXJcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiS2FpIEJyb29rXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiS0JcIixcbiAgICAgIFwicm9sZVwiOiBcIlByaW50bWFrZXJcIixcbiAgICAgIFwicGxhY2VcIjogXCJUaGUgbGF0ZSB0aWRlXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIlNvZmllIEx5bm5cIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJTTFwiLFxuICAgICAgXCJyb2xlXCI6IFwiRWRpdG9yXCIsXG4gICAgICBcInBsYWNlXCI6IFwiVGhlIGxhdGUgdGlkZVwiXG4gICAgfVxuICBdXG59IiwiY3NzIjoiLyogTW90aW9uIENTUyBmcm9tIHRoZSBLaWVtIHByb3RvdHlwZSwgaW5jbHVkZWQgZGlyZWN0bHkgZm9yIGFscGhhLjYuICovXG5AbGF5ZXIga2llbS1tb3Rpb24ge1xuQG1lZGlhIHNjcmVlbiBhbmQgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IG5vLXByZWZlcmVuY2UpIHtcbiAgQHN1cHBvcnRzIChhbmltYXRpb24tdGltZWxpbmU6IHZpZXcoKSkgYW5kIChhbmltYXRpb24tcmFuZ2U6IGVudHJ5IDAlIGV4aXQgMTAwJSkge1xuICAgIEBrZXlmcmFtZXMga2llbS1zY3JvbGwtZmx5LXRocm91Z2gge1xuICAgICAgZW50cnkgMCUgeyBvcGFjaXR5OiAuNTsgdHJhbnNsYXRlOiAwIDU1JTsgfVxuICAgICAgZW50cnkgMTAwJSwgZXhpdCAwJSB7IG9wYWNpdHk6IDE7IHRyYW5zbGF0ZTogMCAwOyB9XG4gICAgICBleGl0IDEwMCUgeyBvcGFjaXR5OiAuNTsgdHJhbnNsYXRlOiAwIC01NSU7IH1cbiAgICB9XG4gICAgbGlbZGF0YS1zY3JvbGw9XCJmbHktdGhyb3VnaFwiXTpub3QoOmZvY3VzLXdpdGhpbiwgOnRhcmdldCwgOmhhcyg6dGFyZ2V0KSkge1xuICAgICAgYW5pbWF0aW9uOiBraWVtLXNjcm9sbC1mbHktdGhyb3VnaCBhdXRvIGxpbmVhcjtcbiAgICAgIGFuaW1hdGlvbi10aW1lbGluZTogdmlldygpO1xuICAgIH1cbiAgfVxufVxufVxuXG4uZGlyZWN0b3J5IHtcbiAgbWFyZ2luOiBhdXRvO1xuICB3aWR0aDogbWluKDEwMCUsIDM4cmVtKTtcbiAgYm9yZGVyOiAxcHggc29saWQgIzExMmUyOTJlO1xuICBiYWNrZ3JvdW5kOiAjZmZmY2Y0O1xuICBib3JkZXItcmFkaXVzOiAxLjFyZW07XG4gIGJveC1zaGFkb3c6IDAgMXJlbSAycmVtICMxMTJlMjkwYTtcbn1cbi5kaXJlY3RvcnkgaDMgeyBmb250OiBpdGFsaWMgMnJlbSBHZW9yZ2lhLCBzZXJpZjsgcGFkZGluZzogMS4zcmVtIDEuNXJlbTsgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICMxMTJlMjkyZSB9XG4uZGlyZWN0b3J5IG9sIHsgbWF4LWhlaWdodDogbWluKDYwc3ZoLCAyNHJlbSk7IG92ZXJmbG93LXk6IGF1dG87IGxpc3Qtc3R5bGU6IG5vbmUgfVxuLmRpcmVjdG9yeSBsaSB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGdhcDogMXJlbTtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgbWFyZ2luLWlubGluZTogY2xhbXAoLjhyZW0sIDN2dywgMS41cmVtKTtcbiAgcGFkZGluZy1ibG9jazogLjlyZW07XG4gIGZvbnQtd2VpZ2h0OiA2MDA7XG59XG4uZGlyZWN0b3J5IGxpICsgbGkgeyBib3JkZXItdG9wOiAxcHggc29saWQgIzExMmUyOTE2IH1cbi5kaXJlY3RvcnkgbGkgc3BhbiB7XG4gIGRpc3BsYXk6IGdyaWQ7XG4gIHBsYWNlLWl0ZW1zOiBjZW50ZXI7XG4gIHdpZHRoOiAyLjhyZW07XG4gIGFzcGVjdC1yYXRpbzogMTtcbiAgYmFja2dyb3VuZDogI2ZmYWY4YTtcbiAgYm9yZGVyLXJhZGl1czogNTAlO1xuICBmb250OiAuODZyZW0gdmFyKC0tbW9ubyk7XG59XG4uZGlyZWN0b3J5IGxpOm50aC1jaGlsZCgzbikgc3BhbiB7IGJhY2tncm91bmQ6ICNiY2JiZjIgfVxuLmRpcmVjdG9yeSBsaTpudGgtY2hpbGQoM24rMSkgc3BhbiB7IGJhY2tncm91bmQ6IHZhcigtLWxpbWUpIH1cbi5kaXJlY3Rvcnkgc21hbGwgeyBkaXNwbGF5OiBibG9jazsgZm9udC13ZWlnaHQ6IDQwMDsgY29sb3I6ICM1MzY0NTcgfVxuLmRpcmVjdG9yeSBpIHsgbWFyZ2luLWxlZnQ6IGF1dG87IGZvbnQ6IGl0YWxpYyAxcmVtIEdlb3JnaWEsIHNlcmlmIH1cbkBtZWRpYSAobWF4LXdpZHRoOiAyOXJlbSkgeyAuZGlyZWN0b3J5IGkgeyBkaXNwbGF5OiBub25lIH0gfVxuXG5AbWVkaWEgc2NyZWVuIGFuZCAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogbm8tcHJlZmVyZW5jZSkge1xuICBAc3VwcG9ydHMgKHNjcm9sbC10aW1lbGluZTogLS1yb3dzIGJsb2NrKSBhbmQgKGFuaW1hdGlvbi1yYW5nZTogMHB4IDE4cHgpIHtcbiAgICBAa2V5ZnJhbWVzIGRpcmVjdG9yeS1lZGdlIHsgdG8geyBvcGFjaXR5OiAxIH0gfVxuICAgIC5kaXJlY3Rvcnkgb2wgeyBzY3JvbGwtdGltZWxpbmU6IC0tcm93cyBibG9jayB9XG4gICAgLmRpcmVjdG9yeSBvbDo6YmVmb3JlLCAuZGlyZWN0b3J5IG9sOjphZnRlciB7XG4gICAgICBjb250ZW50OiBcIlwiO1xuICAgICAgZGlzcGxheTogYmxvY2s7XG4gICAgICBwb3NpdGlvbjogc3RpY2t5O1xuICAgICAgei1pbmRleDogMTtcbiAgICAgIGhlaWdodDogMS4ycmVtO1xuICAgICAgYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KCMxMTJlMjkzZCwgdHJhbnNwYXJlbnQpO1xuICAgICAgb3BhY2l0eTogMDtcbiAgICAgIHBvaW50ZXItZXZlbnRzOiBub25lO1xuICAgICAgYW5pbWF0aW9uOiBkaXJlY3RvcnktZWRnZSBhdXRvIGxpbmVhciBib3RoO1xuICAgICAgYW5pbWF0aW9uLXRpbWVsaW5lOiAtLXJvd3M7XG4gICAgfVxuICAgIC5kaXJlY3Rvcnkgb2w6OmJlZm9yZSB7IHRvcDogMDsgbWFyZ2luLWJvdHRvbTogLTEuMnJlbTsgYW5pbWF0aW9uLXJhbmdlOiAwcHggMThweCB9XG4gICAgLmRpcmVjdG9yeSBvbDo6YWZ0ZXIge1xuICAgICAgYm90dG9tOiAwO1xuICAgICAgbWFyZ2luLXRvcDogLTEuMnJlbTtcbiAgICAgIHJvdGF0ZTogMTgwZGVnO1xuICAgICAgYW5pbWF0aW9uLWRpcmVjdGlvbjogcmV2ZXJzZTtcbiAgICAgIGFuaW1hdGlvbi1yYW5nZTogY2FsYygxMDAlIC0gMThweCkgMTAwJTtcbiAgICB9XG4gIH1cbn1cblxuLyogUHJldmlldyBsYXlvdXQgKi9cbiogeyBib3gtc2l6aW5nOiBib3JkZXItYm94IH1cbjpyb290IHsgLS1pbms6ICMxMTJlMjk7IC0tcGFwZXI6ICNmN2Y0ZTk7IC0tbGltZTogI2M3Zjg3OTsgLS1tb25vOiBtb25vc3BhY2UgfVxuYm9keSB7IGNvbG9yOiB2YXIoLS1pbmspOyBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcikgfVxuaDEsIGgzLCBmaWd1cmUsIHAsIG9sIHsgbWFyZ2luOiAwOyBwYWRkaW5nOiAwIH1cbi5oaW50IHsgcGFkZGluZzogMXJlbTsgdGV4dC1hbGlnbjogY2VudGVyIH1cbmJvZHkgeyBwYWRkaW5nOiAwIDN2dyB9XG4uZGlyZWN0b3J5IG9sIHsgb3ZlcnNjcm9sbC1iZWhhdmlvcjogY29udGFpbiB9XG4ifQ" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">The editor uses the compiled Motion CSS. Use <strong>Copy link</strong> there to share your edits.</p>
+  </div>
+  <div class="stage">
+
+    <div class="directory">
+  <h3>Field team</h3>
+  <ol tabindex="0" aria-label="Field team, scroll for more names">
+    <li data-scroll="fly-through">
+      <span aria-hidden="true">AM</span>
+      <div>Ada Moss<small>Field guide</small></div>
+      <i>First light</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">ND</span>
+      <div>Noor De Wit<small>Illustrator</small></div>
+      <i>First light</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">FD</span>
+      <div>Flor Dale<small>Printmaker</small></div>
+      <i>Still water</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">SB</span>
+      <div>Sam Bell<small>Editor</small></div>
+      <i>Still water</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">IW</span>
+      <div>Iris Woods<small>Field guide</small></div>
+      <i>Wind lines</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">LP</span>
+      <div>Leo Park<small>Illustrator</small></div>
+      <i>Wind lines</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">NL</span>
+      <div>Nora Lee<small>Printmaker</small></div>
+      <i>In the pines</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">OR</span>
+      <div>Omar Reed<small>Editor</small></div>
+      <i>In the pines</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">AH</span>
+      <div>Ari Holm<small>Field guide</small></div>
+      <i>White water</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">LM</span>
+      <div>Lotte Maas<small>Illustrator</small></div>
+      <i>White water</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">KB</span>
+      <div>Kai Brook<small>Printmaker</small></div>
+      <i>The late tide</i>
+    </li><li data-scroll="fly-through">
+      <span aria-hidden="true">SL</span>
+      <div>Sofie Lynn<small>Editor</small></div>
+      <i>The late tide</i>
+    </li>
+  </ol>
+</div>
+
+
+
+
+  </div>
+
+
+
+
+</section>
+
+<nav class="study-nav" aria-label="More studies"><a href="/demos/kiem-scroll/#index">All ten demos</a><a href="/demos/kiem-scroll/carousel/">Next · A parallax carousel →</a></nav>
+</main>
+    <footer id="credits" class="credits">
+      <h2>Made with <em>Kiem.</em></h2>
+      <div>
+        <p>Based on <a href="https://scroll-driven-animations.style/">Scroll-driven Animations by Bramus</a>. Reworked for Kiem with original landscape prints and no browser JavaScript.</p>
+        <details class="licence">
+          <summary>Source licence</summary>
+          <p>Original demonstrations by Bramus, licensed under Apache 2.0. Each study links to its references. The markup, CSS, artwork and layouts have been adapted for this collection.</p>
+          <pre tabindex="0">Apache License
+
+Version 2.0, January 2004
+
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+&quot;License&quot; shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+
+&quot;Licensor&quot; shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+
+&quot;Legal Entity&quot; shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, &quot;control&quot; means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+&quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+&quot;Source&quot; form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+&quot;Object&quot; form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+&quot;Work&quot; shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+
+&quot;Derivative Works&quot; shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+
+&quot;Contribution&quot; shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, &quot;submitted&quot; means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+&quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+If the Work includes a &quot;NOTICE&quot; text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License. You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+</pre>
+        </details>
+      </div>
+      <a href="#top">Back to the top ↑</a>
+    </footer>
+  </body>
+</html>

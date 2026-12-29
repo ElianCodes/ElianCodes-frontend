@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 720">
+<title>Dune grass on the windward ridge</title>
+<defs>
+<linearGradient id="dunes-sky" x2="0" y2="1"><stop offset="0%" stop-color="#db6d46"/><stop offset="25%" stop-color="#f49b5c"/><stop offset="50%" stop-color="#ffd38b"/><stop offset="75%" stop-color="#ffdeb0"/><stop offset="100%" stop-color="#f6b675"/></linearGradient>
+<pattern id="dunes-cut" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)"><path fill="#112e29" d="M0 0h1.6v6H0z"/></pattern>
+<pattern id="dunes-ray" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(88)"><path fill="#f7f4e9" d="M0 0h1.6v7H0z"/></pattern>
+<pattern id="dunes-paper" width="71" height="67" patternUnits="userSpaceOnUse"><path fill="#fff" d="M3 9h3v1H3zM27 12l1 -3 1 4zM43 40l4 -1 -2 2zM65 19h2v1h-2zM30 50l-5 2 6 -1zM14 30h2v2h-2zM6 57l3 2 -4 -1zM52 5l1 3 -2 -1zM55 61h3v1h-3z"/><path fill="#102927" d="M19 11l1 2 -3 -1zM7 39h3v1H7zM29 27l5 -1 -4 2zM56 35h3v2h-3zM42 54l2 3 -4 -1zM6 21h2v2H6zM39 7l4 2 -5 -1zM64 46l1 3 -3 -2zM22 62h2v2h-2z"/></pattern>
+<path id="dunes-bird" d="M-51 -14Q-19 -16 0 -2Q14 -19 50 -18Q21 -12 4 5L-2 9Q-19 -8 -51 -14Z"/>
+<path id="dunes-grass" d="M-4 0Q-12 -64 -54 -76Q-22 -63 -10 -27Q-45 -63 -76 -60Q-21 -48 -11 -8Q-29 -33 -52 -32Q-21 -20 -10 0H7Q15 -16 41 -18Q10 -23 5 -10Q0 -62 12 -79Q-6 -54 0 -21Q-5 -81 -52 -100Q-8 -63 -4 0Z"/>
+</defs>
+<path fill="url(#dunes-sky)" d="M0 0h960v720H0Z"/>
+<circle fill="#ffeeb3" cx="376" cy="207" r="109"/>
+<path fill="#ffeeb3" opacity="0.71" d="M0 125Q194 146 258 104L226 122 292 119Q205 143 0 146ZM523 156Q767 153 960 67V99L794 133 850 111Q765 143 523 156ZM189 196L293 184 238 197 450 175 315 199Z"/>
+<path fill="#d5623e" d="M0 292Q233 337 375 287L488 260 516 223 537 219 549 168 560 154 570 149 575 210 590 223 601 214 617 134 629 129 636 106 716 88 743 129 747 214 785 247 853 254 882 228 960 202V456H0Z"/>
+<path fill="#a83f36" d="M716 88L743 129 747 214 785 247 835 252 877 282 733 290 701 245 697 164 685 187 697 140ZM626 160L640 199 647 241 678 274 590 252 617 210ZM560 154L575 231 602 250 542 243Z"/>
+<path fill="#ffb970" d="M716 88L682 104 664 161 641 171 656 131 624 142 636 106ZM556 158L566 150 550 193ZM651 181L668 180 673 225 662 213Z"/>
+<path fill="url(#dunes-cut)" opacity="0.56" d="M706 182L743 129 747 214 784 248 847 263 771 298 733 275Z"/>
+<path fill="#ffb650" d="M0 245Q177 258 344 316T799 293Q892 276 960 297V720H0Z"/>
+<path fill="#e77037" d="M0 245Q167 262 282 312Q403 373 601 336L729 310Q536 375 371 373L0 337Z"/>
+<path fill="#ffe695" d="M0 327Q139 293 311 372Q415 413 610 353T960 245V512H0Z"/>
+<path fill="#c5502e" d="M0 385Q361 450 742 324L960 245Q861 260 747 328Q572 439 593 492L378 511Q409 423 0 385Z"/>
+<path fill="#ef8435" d="M0 350Q187 305 397 406Q558 495 845 404L960 381V631H0Z"/>
+<path fill="#ffca69" d="M0 350Q145 323 249 364Q412 428 310 482Q510 466 637 531L519 601 0 569Z"/>
+<path fill="#fff0a0" d="M0 349Q186 325 286 367Q438 427 408 474Q450 441 286 361Q138 303 0 349Z"/>
+<path fill="url(#dunes-ray)" opacity="0.66" d="M0 379Q224 344 305 401Q414 456 138 489L0 430Z"/>
+<path fill="#ffecab" d="M960 322Q835 340 696 449Q582 549 228 578L0 720H960Z"/>
+<path fill="#faac3c" d="M960 323Q847 366 757 463Q616 619 245 585L0 720H960Z"/>
+<path fill="#c3432a" d="M960 322Q879 398 854 440Q791 541 884 552Q628 557 477 691L960 720Z"/>
+<path fill="#ea6b32" d="M960 322Q921 388 906 439Q866 506 957 506L805 546Q830 477 960 322Z"/>
+<path fill="url(#dunes-cut)" opacity="0.54" d="M960 380Q833 522 895 531L960 488Z"/>
+<path fill="#873832" d="M0 439Q140 473 294 575Q499 679 672 664Q524 706 461 720H0Z"/>
+<path fill="#553038" d="M960 492Q738 572 650 637Q513 721 241 719L250 720H960Z"/>
+<path fill="#352938" d="M0 518Q143 574 277 650T600 706L731 720H0ZM960 568Q814 643 475 720H960Z"/>
+<use xlink:href="#dunes-grass" fill="#352938" transform="translate(43 537) scale(1.12)"/>
+<use xlink:href="#dunes-grass" fill="#352938" transform="translate(110 563) scale(0.76)"/>
+<use xlink:href="#dunes-grass" fill="#352938" transform="translate(154 593) scale(1.68)"/>
+<use xlink:href="#dunes-grass" fill="#352938" transform="translate(181 610) scale(1.26)"/>
+<use xlink:href="#dunes-grass" fill="#352938" transform="translate(226 627) scale(0.76)"/>
+<use xlink:href="#dunes-grass" fill="#352938" transform="translate(304 668) scale(0.45)"/>
+<use xlink:href="#dunes-grass" fill="#352938" transform="translate(833 616) scale(1.04)"/>
+<use xlink:href="#dunes-grass" fill="#352938" transform="translate(747 646) scale(0.5)"/>
+<use xlink:href="#dunes-grass" fill="#352938" transform="translate(905 607) scale(1.59)"/>
+<path fill="#ffb049" d="M125 442Q157 480 156 529Q148 480 125 442ZM138 554Q109 515 55 507Q119 512 138 554ZM108 519L28 490 60 495ZM109 579Q62 547 0 547V552Q63 550 109 579Z"/>
+<use xlink:href="#dunes-bird" fill="#6a2e33" transform="translate(271 120) rotate(-4) scale(0.59)"/>
+<use xlink:href="#dunes-bird" fill="#6a2e33" transform="translate(212 159) rotate(10) scale(0.38)"/>
+<use xlink:href="#dunes-bird" fill="#6a2e33" transform="translate(405 73) rotate(-8) scale(0.42)"/>
+<path fill="url(#dunes-paper)" opacity="0.26" d="M0 0h960v720H0Z"/>
+</svg>
