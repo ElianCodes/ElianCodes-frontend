@@ -252,7 +252,7 @@ I built each study as a separate page and then put all ten on one page. These ar
 
 The combined page uses 15 of the 19 presets on 46 elements. I still wrote 19,512 bytes of CSS for the design and layout. That brings the total from 31,864 to **34,616 bytes**. I wrote 280 fewer lines of animation CSS and managed to ship 2,752 bytes more CSS. Lovely.
 
-I also gzipped each CSS file in the Kiem build separately and added up the sizes. That went from 11,894 to 11,017 bytes. Your actual transfer will depend on compression and caching. The HTML, illustrations and expandable code examples have their own cost. All eleven pages came out of Kiem with **0 bytes of client-side JavaScript**.
+I also gzipped each CSS file in the Kiem build separately and added up the sizes. That went from 11,894 to 11,032 bytes. Your actual transfer will depend on compression and caching. The HTML, illustrations and expandable code examples have their own cost. All eleven pages came out of Kiem with **0 bytes of client-side JavaScript**.
 
 Which brings me back to Astro. The bit I loved about `transition:name` was how easy it was to point at two elements and explain what was going to happen.
 

@@ -743,15 +743,15 @@ a:hover { text-decoration-thickness: .14em }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 65%) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 32%) {
     @keyframes kiem-scroll-fade-up {
-      from { opacity: .55; translate: 0 1rem; }
+      from { opacity: .18; translate: 0 3rem; }
     }
     [data-scroll="fade-up"]:not(:focus-within, :target, :has(:target)) {
       animation: kiem-scroll-fade-up linear backwards;
       animation-duration: auto;
       animation-timeline: view();
-      animation-range: entry 0% entry 65%;
+      animation-range: entry 0% cover 32%;
     }
   }
 }
