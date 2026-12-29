@@ -72,7 +72,9 @@ That's it. In the demo it's green. It inherits the text colour.
 
 I called the experiment Motion. It's off by default in the [playground](https://play.kiem.build/). The links in these demos turn it on for you. Open **Settings** next to the CSS tab, switch **Motion** off and scroll again. Your template, data and CSS are all still there. Turn it back on and you'll get a separate **Motion CSS** tab with the rules Kiem generated. **Copy link** remembers that setting too.
 
-If you're following along locally, I'm using [the experimental compiler in the repo](https://github.com/Kiemlabs/kiem/blob/main/docs/rfcs/native-motion.md) with `experimental.motion` enabled. The version on npm as I'm writing this, `0.0.1-alpha.6`, doesn't include Motion.
+When I wrote this, the version on npm was `0.0.1-alpha.6`. It didn't include Motion, so I used [the experimental compiler in the repo](https://github.com/Kiemlabs/kiem/blob/main/docs/rfcs/native-motion.md) with `experimental.motion` enabled.
+
+**Update** — Motion is on npm as of `0.0.1-alpha.7`. Run `npm run kiem -- add motion` in your Kiem project to turn it on. If you're still on alpha.6, [upgrade first](https://kiem.build/docs/cli/#motion).
 
 ## Which thing am I scrolling?
 

@@ -209,7 +209,7 @@ I also tried the same idea with CSS. [Take a walk through Ghent](https://play.ki
 
 I wrote a [whole post about the seventh card](/blog/26-12-29-scroll-driven-animations-in-kiem). Apparently I had a lot to say about it.
 
-If you have Node.js 22.18 or newer, you can also start a project locally. The examples with the meetups work with the version on npm. The Motion experiment is in the playground and [the Kiem repo](https://github.com/Kiemlabs/kiem/blob/main/docs/rfcs/native-motion.md).
+If you have Node.js 22.18 or newer, you can also start a project locally. The meetup examples work with the version on npm.
 
 ```sh
 npm create kiem meetup
@@ -218,6 +218,8 @@ npm run dev
 ```
 
 Pick **Minimal** and say yes when it asks to install dependencies. You can drop the first three snippets into the corresponding files, or [follow the meetup guide](https://kiem.build/guide/) to build a slightly more useful website.
+
+Want to try [Motion](https://kiem.build/motion/) too? With Kiem `0.0.1-alpha.7` or later, run `npm run kiem -- add motion` in the project folder.
 
 If you do give it a go, I'd love to know where you got stuck. Especially if you wrote something you were convinced was perfectly valid HTML and Kiem disagreed with you. [Please open an issue](https://github.com/Kiemlabs/kiem/issues).
 
