@@ -38,37 +38,16 @@
 }
 
 .print-flow__track {
-  --slot: 43%;
-  display: flex;
   padding-block: clamp(2.7rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: inline mandatory;
   scrollbar-color: var(--lime) transparent;
   scrollbar-width: thin;
-  isolation: isolate;
 }
 
-.print-flow__slot {
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr);
-  flex: 0 0 var(--slot);
-  min-width: 0;
-  scroll-snap-align: center;
-  scroll-margin-block-start: 9rem;
-}
-
-.print-flow__slot:first-child { margin-inline-start: calc((100% - var(--slot)) / 2) }
-.print-flow__slot:last-child { margin-inline-end: calc((100% - var(--slot)) / 2) }
+.print-flow__slot { scroll-margin-block-start: 9rem }
 .print-flow__slot:nth-child(3) { scroll-initial-target: nearest }
 
 .print-flow__mount {
   position: relative;
-  box-sizing: border-box;
-  width: 94%;
-  margin: 0 auto;
   padding: clamp(.65rem, 1.45vw, 1.25rem);
   color: var(--ink);
   background: var(--paper);
@@ -124,55 +103,71 @@
 
 .print-flow__track:focus-visible { outline: 3px solid var(--lime); outline-offset: -5px }
 .print-flow__index a:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px }
-
-@media (max-width: 42rem) {
-  .print-flow__track { --slot: 75% }
+</style>
+  <meta name="generator" content="Kiem (experimental Motion prototype)">
+  <style>
+@layer kiem-motion {
+@media screen {
+  [data-scroll="cover-flow"] {
+    --_kiem-slot: clamp(43%, 30rem, 75%);
+    display: flex;
+    padding-inline: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    isolation: isolate;
+  }
+  [data-scroll="cover-flow"] > * {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    flex: 0 0 var(--_kiem-slot);
+    min-width: 0;
+    scroll-snap-align: center;
+  }
+  [data-scroll="cover-flow"] > :first-child { margin-inline-start: calc((100% - var(--_kiem-slot)) / 2); }
+  [data-scroll="cover-flow"] > :last-child { margin-inline-end: calc((100% - var(--_kiem-slot)) / 2); }
+  [data-scroll="cover-flow"] > * > :only-child {
+    box-sizing: border-box;
+    width: 94%;
+    margin: 0;
+  }
+  [data-scroll="cover-flow"] > * > img:only-child { height: auto; }
 }
-
 @media screen and (prefers-reduced-motion: no-preference) {
-  .print-flow__track { scroll-behavior: smooth }
-
-  @supports (view-timeline: --print-turn inline) and (view-timeline-inset: 20%) and (animation-timeline: --print-turn) {
-    .print-flow__track { --slot: 28% }
-
-    /* Restrict the measured viewport to one slot in the center. Each print
-       turns over two snap intervals, regardless of the viewport width. */
-    .print-flow__slot {
-      view-timeline: --print-turn inline;
-      view-timeline-inset: calc((100% - var(--slot)) / 2);
+  @supports (view-timeline: --kiem-cover inline) and (view-timeline-inset: 20%) and (animation-timeline: --kiem-cover) {
+    [data-scroll="cover-flow"] {
+      --_kiem-slot: var(--kiem-cover-size, clamp(28%, 20rem, 49%));
+      scroll-behavior: smooth;
     }
-
-    /* Transform the mount, leaving its measured snap target in place. */
-    .print-flow__mount {
+    [data-scroll="cover-flow"] > * {
+      view-timeline: --kiem-cover inline;
+      view-timeline-inset: calc((100% - var(--_kiem-slot)) / 2);
+    }
+    [data-scroll="cover-flow"] > * > :only-child {
       width: 150%;
-      margin-inline: -25%;
-      animation: print-flow-turn auto linear both;
-      animation-timeline: --print-turn;
+      animation: kiem-scroll-cover-flow auto linear both;
+      animation-timeline: --kiem-cover;
     }
-
-    @keyframes print-flow-turn {
-      0% {
-        z-index: 1;
-        transform: perspective(65rem) rotateY(-55deg) scale(.8);
-      }
-      50% {
-        z-index: 10;
-        transform: perspective(65rem) rotateY(0deg) scale(1);
-      }
-      100% {
-        z-index: 1;
-        transform: perspective(65rem) rotateY(55deg) scale(.8);
-      }
+    [data-scroll="cover-flow"] > * > :only-child:is(:focus-within, :target, :has(:target)) {
+      animation: none;
+      z-index: 11;
     }
-
-    @media (max-width: 42rem) {
-      .print-flow__track { --slot: 49% }
+    @keyframes kiem-scroll-cover-flow {
+      from {
+        z-index: 1;
+        transform: perspective(65rem) rotateY(calc(-1 * var(--kiem-cover-angle, 55deg))) scale(.8);
+      }
+      50% { z-index: 10; transform: perspective(65rem) rotateY(0deg) scale(1); }
+      to {
+        z-index: 1;
+        transform: perspective(65rem) rotateY(var(--kiem-cover-angle, 55deg)) scale(.8);
+      }
     }
   }
 }
-</style>
-  <meta name="generator" content="Kiem (experimental Motion prototype)">
-  </head>
+}
+</style></head>
   <body id="top">
     <a class="skip" href="#main">Skip to demo</a>
 
@@ -185,7 +180,7 @@
   <section class="study" id="flow" aria-labelledby="heading-flow">
   <div class="legend">
     <div>
-      <p class="eyebrow">Study 05 <span> / </span> Custom CSS</p>
+      <p class="eyebrow">Study 05 <span> / </span> 2,072 B Motion CSS</p>
       <h2 id="heading-flow">On the shelf</h2>
     </div>
     <div class="instructions">
@@ -199,7 +194,7 @@
   <details class="source">
     <summary>View source</summary>
     <div class="source-body">
-      <p>The width of a print, the overlap and the viewing angle work together. This component keeps its perspective and inline timeline in one stylesheet.</p>
+      <p>The track snaps each slot to the center. Only the child inside it turns, so the rotation leaves the snap position alone. Try changing --kiem-cover-angle.</p>
       <div class="references">
         <span>Bramus</span>
         <a href="https://scroll-driven-animations.style/demos/cover-flow/css/">Cover Flow ↗</a>
@@ -208,7 +203,7 @@
         <div>
           <h3>Flow.kiem</h3>
           <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow&quot;</span><span class="tok-operator">&gt;</span>
-  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__track&quot;</span> <span class="tok-attr">role</span><span class="tok-operator">=</span><span class="tok-string">&quot;region&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Print rack. Use the left and right arrow keys to center a print.&quot;</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__track&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;cover-flow&quot;</span> <span class="tok-attr">role</span><span class="tok-operator">=</span><span class="tok-string">&quot;region&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Print rack. Use the left and right arrow keys to center a print.&quot;</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__slot&quot;</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">id</span><span class="tok-operator">=</span><span class="tok-string">&quot;flow-</span><span class="tok-binding">{{ print.slug }}</span><span class="tok-string">&quot;</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-flow__mount&quot;</span><span class="tok-operator">&gt;</span>
         <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span> <span class="tok-attr">loading</span><span class="tok-operator">=</span><span class="tok-string">&quot;lazy&quot;</span><span class="tok-operator">&gt;</span>
@@ -227,9 +222,8 @@
 <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
 </code></pre>
         </div>
-
         <div>
-          <h3>flow.css · 3,942 B authored CSS</h3>
+          <h3>flow.css · 2,084 B authored CSS</h3>
           <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.print-flow</span> {
   <span class="tok-attr">position</span>: relative;
   <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
@@ -249,37 +243,16 @@
 }
 
 <span class="tok-tag">.print-flow__track</span> {
-  <span class="tok-attr">--slot</span>: <span class="tok-number">43%</span>;
-  <span class="tok-attr">display</span>: flex;
   <span class="tok-attr">padding-block</span>: <span class="tok-function">clamp</span>(<span class="tok-number">2.7rem</span>, <span class="tok-number">6vw</span>, <span class="tok-number">5rem</span>) <span class="tok-function">clamp</span>(<span class="tok-number">2rem</span>, <span class="tok-number">4vw</span>, <span class="tok-number">3.5rem</span>);
-  <span class="tok-attr">overflow-x</span>: auto;
-  <span class="tok-attr">overflow-y</span>: hidden;
-  <span class="tok-attr">overscroll-behavior-inline</span>: contain;
-  <span class="tok-attr">scroll-snap-type</span>: inline mandatory;
   <span class="tok-attr">scrollbar-color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>) transparent;
   <span class="tok-attr">scrollbar-width</span>: thin;
-  <span class="tok-attr">isolation</span>: isolate;
 }
 
-<span class="tok-tag">.print-flow__slot</span> {
-  <span class="tok-attr">display</span>: grid;
-  <span class="tok-attr">align-items</span>: center;
-  <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>);
-  <span class="tok-attr">flex</span>: <span class="tok-number">0</span> <span class="tok-number">0</span> <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>);
-  <span class="tok-attr">min-width</span>: <span class="tok-number">0</span>;
-  <span class="tok-attr">scroll-snap-align</span>: center;
-  <span class="tok-attr">scroll-margin-block-start</span>: <span class="tok-number">9rem</span>;
-}
-
-<span class="tok-attr">.print-flow__slot</span>:<span class="tok-tag">first-child</span> { <span class="tok-attr">margin-inline-start</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>)) / <span class="tok-number">2</span>) }
-<span class="tok-attr">.print-flow__slot</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">margin-inline-end</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>)) / <span class="tok-number">2</span>) }
+<span class="tok-tag">.print-flow__slot</span> { <span class="tok-attr">scroll-margin-block-start</span>: <span class="tok-number">9rem</span> }
 <span class="tok-attr">.print-flow__slot</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3</span>) { <span class="tok-attr">scroll-initial-target</span>: nearest }
 
 <span class="tok-tag">.print-flow__mount</span> {
   <span class="tok-attr">position</span>: relative;
-  <span class="tok-attr">box-sizing</span>: border-box;
-  <span class="tok-attr">width</span>: <span class="tok-number">94%</span>;
-  <span class="tok-attr">margin</span>: <span class="tok-number">0</span> auto;
   <span class="tok-attr">padding</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">65rem</span>, <span class="tok-number">1.45vw</span>, <span class="tok-number">1.25rem</span>);
   <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
   <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
@@ -335,66 +308,85 @@
 
 <span class="tok-attr">.print-flow__track</span>:<span class="tok-tag">focus-visible</span> { <span class="tok-attr">outline</span>: <span class="tok-number">3px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>); <span class="tok-attr">outline-offset</span>: <span class="tok-number">-5px</span> }
 <span class="tok-tag">.print-flow__index</span> <span class="tok-attr">a</span>:<span class="tok-tag">focus-visible</span> { <span class="tok-attr">outline</span>: <span class="tok-number">2px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>); <span class="tok-attr">outline-offset</span>: <span class="tok-number">3px</span> }
-
-<span class="tok-keyword">@media</span> (<span class="tok-attr">max-width</span>: <span class="tok-number">42rem</span>) {
-  <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">--slot</span>: <span class="tok-number">75%</span> }
-}
-
-<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
-  <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">scroll-behavior</span>: smooth }
-
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--print-turn</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">view-timeline-inset</span>: <span class="tok-number">20%</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--print-turn</span>) {
-    <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">--slot</span>: <span class="tok-number">28%</span> }
-
-    <span class="tok-comment">/* Restrict the measured viewport to one slot in the center. Each print
-       turns over two snap intervals, regardless of the viewport width. */</span>
-    <span class="tok-tag">.print-flow__slot</span> {
-      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--print-turn</span> inline;
-      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--slot</span>)) / <span class="tok-number">2</span>);
-    }
-
-    <span class="tok-comment">/* Transform the mount, leaving its measured snap target in place. */</span>
-    <span class="tok-tag">.print-flow__mount</span> {
-      <span class="tok-attr">width</span>: <span class="tok-number">150%</span>;
-      <span class="tok-attr">margin-inline</span>: <span class="tok-number">-25%</span>;
-      <span class="tok-attr">animation</span>: print-flow-turn auto linear both;
-      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--print-turn</span>;
-    }
-
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">print-flow-turn</span> {
-      <span class="tok-number">0%</span> {
-        <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
-        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">-55deg</span>) <span class="tok-function">scale</span>(.<span class="tok-number">8</span>);
-      }
-      <span class="tok-number">50%</span> {
-        <span class="tok-attr">z-index</span>: <span class="tok-number">10</span>;
-        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">0deg</span>) <span class="tok-function">scale</span>(<span class="tok-number">1</span>);
-      }
-      <span class="tok-number">100%</span> {
-        <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
-        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">55deg</span>) <span class="tok-function">scale</span>(.<span class="tok-number">8</span>);
-      }
-    }
-
-    <span class="tok-keyword">@media</span> (<span class="tok-attr">max-width</span>: <span class="tok-number">42rem</span>) {
-      <span class="tok-tag">.print-flow__track</span> { <span class="tok-attr">--slot</span>: <span class="tok-number">49%</span> }
-    }
-  }
-}
 </code></pre>
         </div>
       </div>
+      <details class="generated">
+        <summary>How Kiem does it · 2,072 B Motion CSS</summary>
+        <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> <span class="tok-tag">screen</span> {
+  [data-scroll=<span class="tok-string">&quot;cover-flow&quot;</span>] {
+    <span class="tok-attr">--_kiem-slot</span>: <span class="tok-function">clamp</span>(<span class="tok-number">43%</span>, <span class="tok-number">30rem</span>, <span class="tok-number">75%</span>);
+    <span class="tok-attr">display</span>: flex;
+    <span class="tok-attr">padding-inline</span>: <span class="tok-number">0</span>;
+    <span class="tok-attr">overflow-x</span>: auto;
+    <span class="tok-attr">overscroll-behavior-inline</span>: contain;
+    <span class="tok-attr">scroll-snap-type</span>: inline mandatory;
+    <span class="tok-attr">isolation</span>: isolate;
+  }
+  [data-scroll=<span class="tok-string">&quot;cover-flow&quot;</span>] &gt; * {
+    <span class="tok-attr">display</span>: grid;
+    <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>);
+    <span class="tok-attr">place-items</span>: center;
+    <span class="tok-attr">flex</span>: <span class="tok-number">0</span> <span class="tok-number">0</span> <span class="tok-function">var</span>(<span class="tok-attr">--_kiem-slot</span>);
+    <span class="tok-attr">min-width</span>: <span class="tok-number">0</span>;
+    <span class="tok-attr">scroll-snap-align</span>: center;
+  }
+  [data-scroll=<span class="tok-string">&quot;cover-flow&quot;</span>] &gt; :<span class="tok-tag">first-child</span> { <span class="tok-attr">margin-inline-start</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--_kiem-slot</span>)) / <span class="tok-number">2</span>); }
+  [data-scroll=<span class="tok-string">&quot;cover-flow&quot;</span>] &gt; :<span class="tok-tag">last-child</span> { <span class="tok-attr">margin-inline-end</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--_kiem-slot</span>)) / <span class="tok-number">2</span>); }
+  [data-scroll=<span class="tok-string">&quot;cover-flow&quot;</span>] &gt; * &gt; :<span class="tok-tag">only-child</span> {
+    <span class="tok-attr">box-sizing</span>: border-box;
+    <span class="tok-attr">width</span>: <span class="tok-number">94%</span>;
+    <span class="tok-attr">margin</span>: <span class="tok-number">0</span>;
+  }
+  [data-scroll=<span class="tok-string">&quot;cover-flow&quot;</span>] &gt; * &gt; <span class="tok-attr">img</span>:<span class="tok-tag">only-child</span> { <span class="tok-attr">height</span>: auto; }
+}
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--kiem-cover</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">view-timeline-inset</span>: <span class="tok-number">20%</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-cover</span>) {
+    [data-scroll=<span class="tok-string">&quot;cover-flow&quot;</span>] {
+      <span class="tok-attr">--_kiem-slot</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-cover-size</span>, <span class="tok-function">clamp</span>(<span class="tok-number">28%</span>, <span class="tok-number">20rem</span>, <span class="tok-number">49%</span>));
+      <span class="tok-attr">scroll-behavior</span>: smooth;
+    }
+    [data-scroll=<span class="tok-string">&quot;cover-flow&quot;</span>] &gt; * {
+      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--kiem-cover</span> inline;
+      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-function">calc</span>((<span class="tok-number">100%</span> - <span class="tok-function">var</span>(<span class="tok-attr">--_kiem-slot</span>)) / <span class="tok-number">2</span>);
+    }
+    [data-scroll=<span class="tok-string">&quot;cover-flow&quot;</span>] &gt; * &gt; :<span class="tok-tag">only-child</span> {
+      <span class="tok-attr">width</span>: <span class="tok-number">150%</span>;
+      <span class="tok-attr">animation</span>: kiem-scroll-cover-flow auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-cover</span>;
+    }
+    [data-scroll=<span class="tok-string">&quot;cover-flow&quot;</span>] &gt; * &gt; :<span class="tok-attr">only-child</span>:<span class="tok-function">is</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">animation</span>: none;
+      <span class="tok-attr">z-index</span>: <span class="tok-number">11</span>;
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-cover-flow</span> {
+      <span class="tok-tag">from</span> {
+        <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-function">calc</span>(<span class="tok-number">-1</span> * <span class="tok-function">var</span>(<span class="tok-attr">--kiem-cover-angle</span>, <span class="tok-number">55deg</span>))) <span class="tok-function">scale</span>(.<span class="tok-number">8</span>);
+      }
+      <span class="tok-number">50%</span> { <span class="tok-attr">z-index</span>: <span class="tok-number">10</span>; <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">0deg</span>) <span class="tok-function">scale</span>(<span class="tok-number">1</span>); }
+      <span class="tok-tag">to</span> {
+        <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+        <span class="tok-attr">transform</span>: <span class="tok-function">perspective</span>(<span class="tok-number">65rem</span>) <span class="tok-function">rotateY</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-cover-angle</span>, <span class="tok-number">55deg</span>)) <span class="tok-function">scale</span>(.<span class="tok-number">8</span>);
+      }
+    }
+  }
+}
+}
+</code></pre>
+      </details>
     </div>
   </details>
-  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBzaWRld2F5cyBvciBjaG9vc2UgYSBwcmludCBiZWxvdy48L3A-XG48ZGl2IGNsYXNzPVwicHJpbnQtZmxvd1wiPlxuICA8ZGl2IGNsYXNzPVwicHJpbnQtZmxvd19fdHJhY2tcIiByb2xlPVwicmVnaW9uXCIgYXJpYS1sYWJlbD1cIlByaW50IHJhY2suIFVzZSB0aGUgbGVmdCBhbmQgcmlnaHQgYXJyb3cga2V5cyB0byBjZW50ZXIgYSBwcmludC5cIiB0YWJpbmRleD1cIjBcIj5cbiAgICA8ZGl2IGNsYXNzPVwicHJpbnQtZmxvd19fc2xvdFwiIGRhdGEtZWFjaD1cInByaW50IG9mIHByaW50c1wiIGlkPVwiZmxvdy17eyBwcmludC5zbHVnIH19XCI-XG4gICAgICA8ZmlndXJlIGNsYXNzPVwicHJpbnQtZmxvd19fbW91bnRcIj5cbiAgICAgICAgPGltZyBjbGFzcz1cInt7IHByaW50LnNsdWcgfX1cIiBzcmM9XCJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzQnIGhlaWdodD0nMycvJTNFXCIgYWx0PVwiXCIgd2lkdGg9XCI5NjBcIiBoZWlnaHQ9XCI3MjBcIiBsb2FkaW5nPVwibGF6eVwiPlxuICAgICAgICA8ZmlnY2FwdGlvbj5cbiAgICAgICAgICA8c3Bhbj57eyBwcmludC50aXRsZSB9fTwvc3Bhbj5cbiAgICAgICAgICA8c3Bhbj57eyBwcmludC5ubyB9fTwvc3Bhbj5cbiAgICAgICAgPC9maWdjYXB0aW9uPlxuICAgICAgPC9maWd1cmU-XG4gICAgPC9kaXY-XG4gIDwvZGl2PlxuICA8bmF2IGNsYXNzPVwicHJpbnQtZmxvd19faW5kZXhcIiBhcmlhLWxhYmVsPVwiQ2hvb3NlIGEgcHJpbnQgdG8gY2VudGVyXCI-XG4gICAgPGEgZGF0YS1lYWNoPVwicHJpbnQgb2YgcHJpbnRzXCIgaHJlZj1cIiNmbG93LXt7IHByaW50LnNsdWcgfX1cIiBhcmlhLWxhYmVsPVwiQ2VudGVyIHByaW50IHt7IHByaW50Lm5vIH19LCB7eyBwcmludC50aXRsZSB9fVwiPlxuICAgICAge3sgcHJpbnQubm8gfX1cbiAgICA8L2E-XG4gIDwvbmF2PlxuPC9kaXY-XG4iLCJkYXRhIjoie1xuICBcInByaW50c1wiOiBbXG4gICAge1xuICAgICAgXCJub1wiOiBcIjAxXCIsXG4gICAgICBcInNsdWdcIjogXCJkYXduXCIsXG4gICAgICBcInRpdGxlXCI6IFwiRmlyc3QgbGlnaHRcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjAyXCIsXG4gICAgICBcInNsdWdcIjogXCJtYXJzaFwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIlN0aWxsIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwM1wiLFxuICAgICAgXCJzbHVnXCI6IFwiZHVuZXNcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaW5kIGxpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNFwiLFxuICAgICAgXCJzbHVnXCI6IFwicGluZXNcIixcbiAgICAgIFwidGl0bGVcIjogXCJJbiB0aGUgcGluZXNcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjA1XCIsXG4gICAgICBcInNsdWdcIjogXCJmYWxsc1wiLFxuICAgICAgXCJ0aXRsZVwiOiBcIldoaXRlIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNlwiLFxuICAgICAgXCJzbHVnXCI6IFwiZHVza1wiLFxuICAgICAgXCJ0aXRsZVwiOiBcIlRoZSBsYXRlIHRpZGVcIlxuICAgIH1cbiAgXVxufSIsImNzcyI6Ii5wcmludC1mbG93IHtcbiAgcG9zaXRpb246IHJlbGF0aXZlO1xuICBjb2xvcjogdmFyKC0tcGFwZXIpO1xuICBiYWNrZ3JvdW5kOiByYWRpYWwtZ3JhZGllbnQoZWxsaXBzZSBhdCA1MCUgMzUlLCAjNDE2MTVhLCB2YXIoLS1pbmspIDcwJSk7XG59XG5cbi8qIFRoZSBpbmRleCBtYXJrIHN0YXlzIHN0aWxsIHdoaWxlIHRoZSBwcmludHMgdHVybiBiZW5lYXRoIGl0LiAqL1xuLnByaW50LWZsb3c6OmJlZm9yZSB7XG4gIGNvbnRlbnQ6IFwiXCI7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgaW5zZXQ6IGNsYW1wKC44NXJlbSwgMi4ydncsIDEuOHJlbSkgMCBhdXRvO1xuICBtYXJnaW46IGF1dG87XG4gIHdpZHRoOiAxLjE1cmVtO1xuICBoZWlnaHQ6IC42NXJlbTtcbiAgYmFja2dyb3VuZDogdmFyKC0tbGltZSk7XG4gIGNsaXAtcGF0aDogcG9seWdvbigwIDAsIDEwMCUgMCwgNTAlIDEwMCUpO1xufVxuXG4ucHJpbnQtZmxvd19fdHJhY2sge1xuICAtLXNsb3Q6IDQzJTtcbiAgZGlzcGxheTogZmxleDtcbiAgcGFkZGluZy1ibG9jazogY2xhbXAoMi43cmVtLCA2dncsIDVyZW0pIGNsYW1wKDJyZW0sIDR2dywgMy41cmVtKTtcbiAgb3ZlcmZsb3cteDogYXV0bztcbiAgb3ZlcmZsb3cteTogaGlkZGVuO1xuICBvdmVyc2Nyb2xsLWJlaGF2aW9yLWlubGluZTogY29udGFpbjtcbiAgc2Nyb2xsLXNuYXAtdHlwZTogaW5saW5lIG1hbmRhdG9yeTtcbiAgc2Nyb2xsYmFyLWNvbG9yOiB2YXIoLS1saW1lKSB0cmFuc3BhcmVudDtcbiAgc2Nyb2xsYmFyLXdpZHRoOiB0aGluO1xuICBpc29sYXRpb246IGlzb2xhdGU7XG59XG5cbi5wcmludC1mbG93X19zbG90IHtcbiAgZGlzcGxheTogZ3JpZDtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiBtaW5tYXgoMCwgMWZyKTtcbiAgZmxleDogMCAwIHZhcigtLXNsb3QpO1xuICBtaW4td2lkdGg6IDA7XG4gIHNjcm9sbC1zbmFwLWFsaWduOiBjZW50ZXI7XG4gIHNjcm9sbC1tYXJnaW4tYmxvY2stc3RhcnQ6IDlyZW07XG59XG5cbi5wcmludC1mbG93X19zbG90OmZpcnN0LWNoaWxkIHsgbWFyZ2luLWlubGluZS1zdGFydDogY2FsYygoMTAwJSAtIHZhcigtLXNsb3QpKSAvIDIpIH1cbi5wcmludC1mbG93X19zbG90Omxhc3QtY2hpbGQgeyBtYXJnaW4taW5saW5lLWVuZDogY2FsYygoMTAwJSAtIHZhcigtLXNsb3QpKSAvIDIpIH1cbi5wcmludC1mbG93X19zbG90Om50aC1jaGlsZCgzKSB7IHNjcm9sbC1pbml0aWFsLXRhcmdldDogbmVhcmVzdCB9XG5cbi5wcmludC1mbG93X19tb3VudCB7XG4gIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgYm94LXNpemluZzogYm9yZGVyLWJveDtcbiAgd2lkdGg6IDk0JTtcbiAgbWFyZ2luOiAwIGF1dG87XG4gIHBhZGRpbmc6IGNsYW1wKC42NXJlbSwgMS40NXZ3LCAxLjI1cmVtKTtcbiAgY29sb3I6IHZhcigtLWluayk7XG4gIGJhY2tncm91bmQ6IHZhcigtLXBhcGVyKTtcbiAgYm94LXNoYWRvdzogMCAycHggMCAjYzRiZGFiLCAwIDEuMjVyZW0gMS41cmVtIC0xcmVtICMwNDFhMThiZjtcbn1cblxuLnByaW50LWZsb3dfX21vdW50IGltZyB7XG4gIGRpc3BsYXk6IGJsb2NrO1xuICB3aWR0aDogMTAwJTtcbiAgaGVpZ2h0OiBhdXRvO1xuICBhc3BlY3QtcmF0aW86IDQgLyAzO1xufVxuXG4ucHJpbnQtZmxvd19fbW91bnQgZmlnY2FwdGlvbiB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGFsaWduLWl0ZW1zOiBiYXNlbGluZTtcbiAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuO1xuICBnYXA6IC41cmVtO1xuICBwYWRkaW5nLXRvcDogY2xhbXAoLjc1cmVtLCAxLjd2dywgMS41cmVtKTtcbiAgZm9udDogaXRhbGljIGNsYW1wKDEuMjVyZW0sIDIuNzV2dywgMi4ycmVtKS8xIEdlb3JnaWEsIHNlcmlmO1xuICBsZXR0ZXItc3BhY2luZzogLS4wNDVlbTtcbiAgb3ZlcmZsb3ctd3JhcDogYW55d2hlcmU7XG59XG5cbi5wcmludC1mbG93X19tb3VudCBmaWdjYXB0aW9uIHNwYW46bGFzdC1jaGlsZCB7XG4gIGZvbnQ6IC44cmVtLzEgdmFyKC0tbW9ubyk7XG4gIGxldHRlci1zcGFjaW5nOiBub3JtYWw7XG59XG5cbi5wcmludC1mbG93X19pbmRleCB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICBwYWRkaW5nOiAuNXJlbSAwIDEuMjVyZW07XG4gIGdhcDogY2xhbXAoMHJlbSwgMXZ3LCAxcmVtKTtcbn1cblxuLnByaW50LWZsb3dfX2luZGV4IGEge1xuICBkaXNwbGF5OiBncmlkO1xuICBwbGFjZS1pdGVtczogY2VudGVyO1xuICB3aWR0aDogbWluKDE0JSwgM3JlbSk7XG4gIG1pbi1oZWlnaHQ6IDIuNzVyZW07XG4gIGNvbG9yOiB2YXIoLS1wYXBlcik7XG4gIHRleHQtZGVjb3JhdGlvbjogbm9uZTtcbiAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICNmN2Y0ZTk4MDtcbiAgZm9udDogLjlyZW0vMSB2YXIoLS1tb25vKTtcbn1cblxuLnByaW50LWZsb3dfX2luZGV4IGE6aXMoOmhvdmVyLCA6Zm9jdXMtdmlzaWJsZSkge1xuICBjb2xvcjogdmFyKC0taW5rKTtcbiAgYmFja2dyb3VuZDogdmFyKC0tbGltZSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tbGltZSk7XG59XG5cbi5wcmludC1mbG93X190cmFjazpmb2N1cy12aXNpYmxlIHsgb3V0bGluZTogM3B4IHNvbGlkIHZhcigtLWxpbWUpOyBvdXRsaW5lLW9mZnNldDogLTVweCB9XG4ucHJpbnQtZmxvd19faW5kZXggYTpmb2N1cy12aXNpYmxlIHsgb3V0bGluZTogMnB4IHNvbGlkIHZhcigtLXBhcGVyKTsgb3V0bGluZS1vZmZzZXQ6IDNweCB9XG5cbkBtZWRpYSAobWF4LXdpZHRoOiA0MnJlbSkge1xuICAucHJpbnQtZmxvd19fdHJhY2sgeyAtLXNsb3Q6IDc1JSB9XG59XG5cbkBtZWRpYSBzY3JlZW4gYW5kIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7XG4gIC5wcmludC1mbG93X190cmFjayB7IHNjcm9sbC1iZWhhdmlvcjogc21vb3RoIH1cblxuICBAc3VwcG9ydHMgKHZpZXctdGltZWxpbmU6IC0tcHJpbnQtdHVybiBpbmxpbmUpIGFuZCAodmlldy10aW1lbGluZS1pbnNldDogMjAlKSBhbmQgKGFuaW1hdGlvbi10aW1lbGluZTogLS1wcmludC10dXJuKSB7XG4gICAgLnByaW50LWZsb3dfX3RyYWNrIHsgLS1zbG90OiAyOCUgfVxuXG4gICAgLyogUmVzdHJpY3QgdGhlIG1lYXN1cmVkIHZpZXdwb3J0IHRvIG9uZSBzbG90IGluIHRoZSBjZW50ZXIuIEVhY2ggcHJpbnRcbiAgICAgICB0dXJucyBvdmVyIHR3byBzbmFwIGludGVydmFscywgcmVnYXJkbGVzcyBvZiB0aGUgdmlld3BvcnQgd2lkdGguICovXG4gICAgLnByaW50LWZsb3dfX3Nsb3Qge1xuICAgICAgdmlldy10aW1lbGluZTogLS1wcmludC10dXJuIGlubGluZTtcbiAgICAgIHZpZXctdGltZWxpbmUtaW5zZXQ6IGNhbGMoKDEwMCUgLSB2YXIoLS1zbG90KSkgLyAyKTtcbiAgICB9XG5cbiAgICAvKiBUcmFuc2Zvcm0gdGhlIG1vdW50LCBsZWF2aW5nIGl0cyBtZWFzdXJlZCBzbmFwIHRhcmdldCBpbiBwbGFjZS4gKi9cbiAgICAucHJpbnQtZmxvd19fbW91bnQge1xuICAgICAgd2lkdGg6IDE1MCU7XG4gICAgICBtYXJnaW4taW5saW5lOiAtMjUlO1xuICAgICAgYW5pbWF0aW9uOiBwcmludC1mbG93LXR1cm4gYXV0byBsaW5lYXIgYm90aDtcbiAgICAgIGFuaW1hdGlvbi10aW1lbGluZTogLS1wcmludC10dXJuO1xuICAgIH1cblxuICAgIEBrZXlmcmFtZXMgcHJpbnQtZmxvdy10dXJuIHtcbiAgICAgIDAlIHtcbiAgICAgICAgei1pbmRleDogMTtcbiAgICAgICAgdHJhbnNmb3JtOiBwZXJzcGVjdGl2ZSg2NXJlbSkgcm90YXRlWSgtNTVkZWcpIHNjYWxlKC44KTtcbiAgICAgIH1cbiAgICAgIDUwJSB7XG4gICAgICAgIHotaW5kZXg6IDEwO1xuICAgICAgICB0cmFuc2Zvcm06IHBlcnNwZWN0aXZlKDY1cmVtKSByb3RhdGVZKDBkZWcpIHNjYWxlKDEpO1xuICAgICAgfVxuICAgICAgMTAwJSB7XG4gICAgICAgIHotaW5kZXg6IDE7XG4gICAgICAgIHRyYW5zZm9ybTogcGVyc3BlY3RpdmUoNjVyZW0pIHJvdGF0ZVkoNTVkZWcpIHNjYWxlKC44KTtcbiAgICAgIH1cbiAgICB9XG5cbiAgICBAbWVkaWEgKG1heC13aWR0aDogNDJyZW0pIHtcbiAgICAgIC5wcmludC1mbG93X190cmFjayB7IC0tc2xvdDogNDklIH1cbiAgICB9XG4gIH1cbn1cblxuLyogUHJldmlldyBsYXlvdXQgKi9cbiogeyBib3gtc2l6aW5nOiBib3JkZXItYm94IH1cbjpyb290IHsgLS1pbms6ICMxMTJlMjk7IC0tcGFwZXI6ICNmN2Y0ZTk7IC0tbGltZTogI2M3Zjg3OTsgLS1tb25vOiBtb25vc3BhY2UgfVxuYm9keSB7IGNvbG9yOiB2YXIoLS1pbmspOyBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcikgfVxuaDEsIGgzLCBmaWd1cmUsIHAsIG9sIHsgbWFyZ2luOiAwOyBwYWRkaW5nOiAwIH1cbi5oaW50IHsgcGFkZGluZzogMXJlbTsgdGV4dC1hbGlnbjogY2VudGVyIH1cblxuLyogVGhlIGNvbXBhY3QgZWRpdG9yIHVzZXMgQ1NTIGxhbmRzY2FwZXMgaW4gcGxhY2Ugb2YgZXh0ZXJuYWwgYXJ0d29yay4gKi9cbmltZyB7XG4gIGJhY2tncm91bmQ6XG4gICAgbGluZWFyLWdyYWRpZW50KDE4ZGVnLCAjMTYzYzM3IDI4JSwgdHJhbnNwYXJlbnQgMjguMiUpLFxuICAgIGxpbmVhci1ncmFkaWVudCgtMzRkZWcsIHZhcigtLXJpZGdlLCAjNDA4MTdiKSAzOSUsIHRyYW5zcGFyZW50IDM5LjIlKSxcbiAgICByYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDM0JSA0MSUsICNmZmViYWMgMCAxMyUsIHRyYW5zcGFyZW50IDEzLjMlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQodmFyKC0tc2t5LCAjZWY5ODkzKSwgI2ZmYzM4MiA2NiUsICMzMjZiNzcgNjYlKTtcbn1cbltkYXRhLXByaW50PVwibWFyc2hcIl0sIC5tYXJzaCB7IC0tc2t5OiAjODBjNGI4OyAtLXJpZGdlOiAjMmY4ODgwIH1cbi5kdW5lcyB7IC0tc2t5OiAjZWI5MjYzOyAtLXJpZGdlOiAjYzM2MjM5IH1cbi5waW5lcyB7IC0tc2t5OiAjZDNkZDk0OyAtLXJpZGdlOiAjNTQ4MDU0IH1cbi5mYWxscyB7IC0tc2t5OiAjYTdkOGY4OyAtLXJpZGdlOiAjNTI3M2E1IH1cbltkYXRhLXByaW50PVwiZHVza1wiXSwgLmR1c2sgeyAtLXNreTogIzZiNjE5OTsgLS1yaWRnZTogIzU0NDc3NiB9XG4ifQ" referrerpolicy="no-referrer">Edit in Playground ↗</a>
-  <p class="edit-note">The editor uses simplified artwork. Use <strong>Copy link</strong> there to share your edits.</p>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBzaWRld2F5cyBvciBjaG9vc2UgYSBwcmludC4gVHJ5IHNldHRpbmcgLS1raWVtLWNvdmVyLWFuZ2xlIHRvIDM1ZGVnIGluIENTUy48L3A-XG48ZGl2IGNsYXNzPVwicHJpbnQtZmxvd1wiPlxuICA8ZGl2IGNsYXNzPVwicHJpbnQtZmxvd19fdHJhY2tcIiBkYXRhLXNjcm9sbD1cImNvdmVyLWZsb3dcIiByb2xlPVwicmVnaW9uXCIgYXJpYS1sYWJlbD1cIlByaW50IHJhY2suIFVzZSB0aGUgbGVmdCBhbmQgcmlnaHQgYXJyb3cga2V5cyB0byBjZW50ZXIgYSBwcmludC5cIiB0YWJpbmRleD1cIjBcIj5cbiAgICA8ZGl2IGNsYXNzPVwicHJpbnQtZmxvd19fc2xvdFwiIGRhdGEtZWFjaD1cInByaW50IG9mIHByaW50c1wiIGlkPVwiZmxvdy17eyBwcmludC5zbHVnIH19XCI-XG4gICAgICA8ZmlndXJlIGNsYXNzPVwicHJpbnQtZmxvd19fbW91bnRcIj5cbiAgICAgICAgPGltZyBkYXRhLXByaW50PVwie3sgcHJpbnQuc2x1ZyB9fVwiIHNyYz1cImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nNCcgaGVpZ2h0PSczJy8lM0VcIiBhbHQ9XCJcIiB3aWR0aD1cIjk2MFwiIGhlaWdodD1cIjcyMFwiIGxvYWRpbmc9XCJsYXp5XCI-XG4gICAgICAgIDxmaWdjYXB0aW9uPlxuICAgICAgICAgIDxzcGFuPnt7IHByaW50LnRpdGxlIH19PC9zcGFuPlxuICAgICAgICAgIDxzcGFuPnt7IHByaW50Lm5vIH19PC9zcGFuPlxuICAgICAgICA8L2ZpZ2NhcHRpb24-XG4gICAgICA8L2ZpZ3VyZT5cbiAgICA8L2Rpdj5cbiAgPC9kaXY-XG4gIDxuYXYgY2xhc3M9XCJwcmludC1mbG93X19pbmRleFwiIGFyaWEtbGFiZWw9XCJDaG9vc2UgYSBwcmludCB0byBjZW50ZXJcIj5cbiAgICA8YSBkYXRhLWVhY2g9XCJwcmludCBvZiBwcmludHNcIiBocmVmPVwiI2Zsb3cte3sgcHJpbnQuc2x1ZyB9fVwiIGFyaWEtbGFiZWw9XCJDZW50ZXIgcHJpbnQge3sgcHJpbnQubm8gfX0sIHt7IHByaW50LnRpdGxlIH19XCI-XG4gICAgICB7eyBwcmludC5ubyB9fVxuICAgIDwvYT5cbiAgPC9uYXY-XG48L2Rpdj5cbiIsImRhdGEiOiJ7XG4gIFwicHJpbnRzXCI6IFtcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDFcIixcbiAgICAgIFwic2x1Z1wiOiBcImRhd25cIixcbiAgICAgIFwidGl0bGVcIjogXCJGaXJzdCBsaWdodFwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDJcIixcbiAgICAgIFwic2x1Z1wiOiBcIm1hcnNoXCIsXG4gICAgICBcInRpdGxlXCI6IFwiU3RpbGwgd2F0ZXJcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjAzXCIsXG4gICAgICBcInNsdWdcIjogXCJkdW5lc1wiLFxuICAgICAgXCJ0aXRsZVwiOiBcIldpbmQgbGluZXNcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjA0XCIsXG4gICAgICBcInNsdWdcIjogXCJwaW5lc1wiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkluIHRoZSBwaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDVcIixcbiAgICAgIFwic2x1Z1wiOiBcImZhbGxzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiV2hpdGUgd2F0ZXJcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjA2XCIsXG4gICAgICBcInNsdWdcIjogXCJkdXNrXCIsXG4gICAgICBcInRpdGxlXCI6IFwiVGhlIGxhdGUgdGlkZVwiXG4gICAgfVxuICBdXG59IiwiY3NzIjoiLnByaW50LWZsb3cge1xuICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gIGNvbG9yOiB2YXIoLS1wYXBlcik7XG4gIGJhY2tncm91bmQ6IHJhZGlhbC1ncmFkaWVudChlbGxpcHNlIGF0IDUwJSAzNSUsICM0MTYxNWEsIHZhcigtLWluaykgNzAlKTtcbn1cblxuLyogVGhlIGluZGV4IG1hcmsgc3RheXMgc3RpbGwgd2hpbGUgdGhlIHByaW50cyB0dXJuIGJlbmVhdGggaXQuICovXG4ucHJpbnQtZmxvdzo6YmVmb3JlIHtcbiAgY29udGVudDogXCJcIjtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBpbnNldDogY2xhbXAoLjg1cmVtLCAyLjJ2dywgMS44cmVtKSAwIGF1dG87XG4gIG1hcmdpbjogYXV0bztcbiAgd2lkdGg6IDEuMTVyZW07XG4gIGhlaWdodDogLjY1cmVtO1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1saW1lKTtcbiAgY2xpcC1wYXRoOiBwb2x5Z29uKDAgMCwgMTAwJSAwLCA1MCUgMTAwJSk7XG59XG5cbi5wcmludC1mbG93X190cmFjayB7XG4gIHBhZGRpbmctYmxvY2s6IGNsYW1wKDIuN3JlbSwgNnZ3LCA1cmVtKSBjbGFtcCgycmVtLCA0dncsIDMuNXJlbSk7XG4gIHNjcm9sbGJhci1jb2xvcjogdmFyKC0tbGltZSkgdHJhbnNwYXJlbnQ7XG4gIHNjcm9sbGJhci13aWR0aDogdGhpbjtcbn1cblxuLnByaW50LWZsb3dfX3Nsb3QgeyBzY3JvbGwtbWFyZ2luLWJsb2NrLXN0YXJ0OiA5cmVtIH1cbi5wcmludC1mbG93X19zbG90Om50aC1jaGlsZCgzKSB7IHNjcm9sbC1pbml0aWFsLXRhcmdldDogbmVhcmVzdCB9XG5cbi5wcmludC1mbG93X19tb3VudCB7XG4gIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgcGFkZGluZzogY2xhbXAoLjY1cmVtLCAxLjQ1dncsIDEuMjVyZW0pO1xuICBjb2xvcjogdmFyKC0taW5rKTtcbiAgYmFja2dyb3VuZDogdmFyKC0tcGFwZXIpO1xuICBib3gtc2hhZG93OiAwIDJweCAwICNjNGJkYWIsIDAgMS4yNXJlbSAxLjVyZW0gLTFyZW0gIzA0MWExOGJmO1xufVxuXG4ucHJpbnQtZmxvd19fbW91bnQgaW1nIHtcbiAgZGlzcGxheTogYmxvY2s7XG4gIHdpZHRoOiAxMDAlO1xuICBoZWlnaHQ6IGF1dG87XG4gIGFzcGVjdC1yYXRpbzogNCAvIDM7XG59XG5cbi5wcmludC1mbG93X19tb3VudCBmaWdjYXB0aW9uIHtcbiAgZGlzcGxheTogZmxleDtcbiAgYWxpZ24taXRlbXM6IGJhc2VsaW5lO1xuICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47XG4gIGdhcDogLjVyZW07XG4gIHBhZGRpbmctdG9wOiBjbGFtcCguNzVyZW0sIDEuN3Z3LCAxLjVyZW0pO1xuICBmb250OiBpdGFsaWMgY2xhbXAoMS4yNXJlbSwgMi43NXZ3LCAyLjJyZW0pLzEgR2VvcmdpYSwgc2VyaWY7XG4gIGxldHRlci1zcGFjaW5nOiAtLjA0NWVtO1xuICBvdmVyZmxvdy13cmFwOiBhbnl3aGVyZTtcbn1cblxuLnByaW50LWZsb3dfX21vdW50IGZpZ2NhcHRpb24gc3BhbjpsYXN0LWNoaWxkIHtcbiAgZm9udDogLjhyZW0vMSB2YXIoLS1tb25vKTtcbiAgbGV0dGVyLXNwYWNpbmc6IG5vcm1hbDtcbn1cblxuLnByaW50LWZsb3dfX2luZGV4IHtcbiAgZGlzcGxheTogZmxleDtcbiAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gIHBhZGRpbmc6IC41cmVtIDAgMS4yNXJlbTtcbiAgZ2FwOiBjbGFtcCgwcmVtLCAxdncsIDFyZW0pO1xufVxuXG4ucHJpbnQtZmxvd19faW5kZXggYSB7XG4gIGRpc3BsYXk6IGdyaWQ7XG4gIHBsYWNlLWl0ZW1zOiBjZW50ZXI7XG4gIHdpZHRoOiBtaW4oMTQlLCAzcmVtKTtcbiAgbWluLWhlaWdodDogMi43NXJlbTtcbiAgY29sb3I6IHZhcigtLXBhcGVyKTtcbiAgdGV4dC1kZWNvcmF0aW9uOiBub25lO1xuICBib3JkZXItYm90dG9tOiAxcHggc29saWQgI2Y3ZjRlOTgwO1xuICBmb250OiAuOXJlbS8xIHZhcigtLW1vbm8pO1xufVxuXG4ucHJpbnQtZmxvd19faW5kZXggYTppcyg6aG92ZXIsIDpmb2N1cy12aXNpYmxlKSB7XG4gIGNvbG9yOiB2YXIoLS1pbmspO1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1saW1lKTtcbiAgYm9yZGVyLWNvbG9yOiB2YXIoLS1saW1lKTtcbn1cblxuLnByaW50LWZsb3dfX3RyYWNrOmZvY3VzLXZpc2libGUgeyBvdXRsaW5lOiAzcHggc29saWQgdmFyKC0tbGltZSk7IG91dGxpbmUtb2Zmc2V0OiAtNXB4IH1cbi5wcmludC1mbG93X19pbmRleCBhOmZvY3VzLXZpc2libGUgeyBvdXRsaW5lOiAycHggc29saWQgdmFyKC0tcGFwZXIpOyBvdXRsaW5lLW9mZnNldDogM3B4IH1cblxuLyogUHJldmlldyBsYXlvdXQgKi9cbiogeyBib3gtc2l6aW5nOiBib3JkZXItYm94IH1cbjpyb290IHsgLS1pbms6ICMxMTJlMjk7IC0tcGFwZXI6ICNmN2Y0ZTk7IC0tbGltZTogI2M3Zjg3OTsgLS1tb25vOiBtb25vc3BhY2UgfVxuYm9keSB7IGNvbG9yOiB2YXIoLS1pbmspOyBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcikgfVxuaDEsIGgzLCBmaWd1cmUsIHAsIG9sLCBoZ3JvdXAgeyBtYXJnaW46IDA7IHBhZGRpbmc6IDAgfVxuLmhpbnQgeyBwYWRkaW5nOiAxcmVtOyB0ZXh0LWFsaWduOiBjZW50ZXI7IHRleHQtd3JhcDogYmFsYW5jZSB9XG5cbkBtZWRpYSAobWF4LWhlaWdodDogMjdyZW0pIHtcbiAgLnByaW50LWZsb3dfX21vdW50IGltZyB7IG1heC1oZWlnaHQ6IDM0c3ZoIH1cbn1cblxuLyogQ29tcGFjdCBsYW5kc2NhcGVzIGZvciB0aGUgc2VsZi1jb250YWluZWQgcHJldmlldy4gKi9cbmltZyB7XG4gIGJhY2tncm91bmQ6XG4gICAgbGluZWFyLWdyYWRpZW50KDE4ZGVnLCAjMTYzYzM3IDI4JSwgdHJhbnNwYXJlbnQgMjguMiUpLFxuICAgIGxpbmVhci1ncmFkaWVudCgtMzRkZWcsIHZhcigtLXJpZGdlLCAjNDA4MTdiKSAzOSUsIHRyYW5zcGFyZW50IDM5LjIlKSxcbiAgICByYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDM0JSA0MSUsICNmZmViYWMgMCAxMyUsIHRyYW5zcGFyZW50IDEzLjMlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQodmFyKC0tc2t5LCAjZWY5ODkzKSwgI2ZmYzM4MiA2NiUsICMzMjZiNzcgNjYlKTtcbn1cbltkYXRhLXByaW50PVwibWFyc2hcIl0geyAtLXNreTogIzgwYzRiODsgLS1yaWRnZTogIzJmODg4MCB9XG5bZGF0YS1wcmludD1cImR1bmVzXCJdIHsgLS1za3k6ICNlYjkyNjM7IC0tcmlkZ2U6ICNjMzYyMzkgfVxuW2RhdGEtcHJpbnQ9XCJwaW5lc1wiXSB7IC0tc2t5OiAjZDNkZDk0OyAtLXJpZGdlOiAjNTQ4MDU0IH1cbltkYXRhLXByaW50PVwiZmFsbHNcIl0geyAtLXNreTogI2E3ZDhmODsgLS1yaWRnZTogIzUyNzNhNSB9XG5bZGF0YS1wcmludD1cImR1c2tcIl0geyAtLXNreTogIzZiNjE5OTsgLS1yaWRnZTogIzU0NDc3NiB9IiwibW90aW9uIjp0cnVlfQ" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">Toggle <strong>Settings → Motion</strong> to compare. <strong>Copy link</strong> saves your setting and edits. The editor uses simplified artwork.</p>
   </div>
   <div class="stage">
 
 
 
     <div class="print-flow">
-  <div class="print-flow__track" role="region" aria-label="Print rack. Use the left and right arrow keys to center a print." tabindex="0">
+  <div class="print-flow__track" data-scroll="cover-flow" role="region" aria-label="Print rack. Use the left and right arrow keys to center a print." tabindex="0">
     <div class="print-flow__slot" id="flow-dawn">
       <figure class="print-flow__mount">
         <img src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720" loading="lazy">

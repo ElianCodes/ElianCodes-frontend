@@ -44,7 +44,9 @@
   width: var(--w);
   height: var(--h);
   transform-style: preserve-3d;
-  transform: rotateX(-9deg) rotateY(25deg);
+  --kiem-turn-tilt: -9deg;
+  --kiem-turn-angle: 25deg;
+  transform: rotateX(var(--kiem-turn-tilt)) rotateY(var(--kiem-turn-angle));
   font: calc(var(--w) * .09)/1.1 Georgia, serif;
 }
 .edition > div {
@@ -77,20 +79,24 @@
   transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
 }
 .edition .base { background: #777260; transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)) }
+</style>
+  <meta name="generator" content="Kiem (experimental Motion prototype)">
+  <style>
+@layer kiem-motion {
 @media screen and (prefers-reduced-motion: no-preference) {
-  @supports (view-timeline: --edition inline) and (animation-timeline: --edition) {
-    .editions figure { view-timeline: --edition inline }
-    .edition { animation: turn-edition auto linear both; animation-timeline: --edition }
-    @keyframes turn-edition {
-      from { transform: rotateX(-9deg) rotateY(205deg) }
-      50% { transform: rotateX(-9deg) rotateY(25deg) }
-      to { transform: rotateX(-9deg) rotateY(-155deg) }
+  @supports (animation-timeline: view(inline)) {
+    @keyframes kiem-scroll-turn {
+      from { transform: rotateX(var(--kiem-turn-tilt, 0deg)) rotateY(calc(var(--kiem-turn-angle, 0deg) + 180deg)); }
+      to { transform: rotateX(var(--kiem-turn-tilt, 0deg)) rotateY(calc(var(--kiem-turn-angle, 0deg) - 180deg)); }
+    }
+    [data-scroll="turn"]:not(:focus-within, :target, :has(:target)) {
+      animation: kiem-scroll-turn auto linear both;
+      animation-timeline: view(inline);
     }
   }
 }
-</style>
-  <meta name="generator" content="Kiem (experimental Motion prototype)">
-  </head>
+}
+</style></head>
   <body id="top">
     <a class="skip" href="#main">Skip to demo</a>
 
@@ -103,7 +109,7 @@
   <section class="study" id="objects" aria-labelledby="heading-objects">
   <div class="legend">
     <div>
-      <p class="eyebrow">Study 09 <span> / </span> Custom CSS</p>
+      <p class="eyebrow">Study 09 <span> / </span> 578 B Motion CSS</p>
       <h2 id="heading-objects">Turn the edition</h2>
     </div>
     <div class="instructions">
@@ -127,7 +133,7 @@
           <h3>Objects.kiem</h3>
           <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;editions&quot;</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span> <span class="tok-attr">role</span><span class="tok-operator">=</span><span class="tok-string">&quot;region&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Boxed prints. Use left and right arrows to turn the editions.&quot;</span><span class="tok-operator">&gt;</span>
   <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span><span class="tok-operator">&gt;</span>
-    <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;edition&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;edition&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;turn&quot;</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;front&quot;</span><span class="tok-operator">&gt;</span>
         <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
         <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
@@ -138,14 +144,13 @@
       <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;lid&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;base&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
-    <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>Edition <span class="tok-binding">{{ print.no }}</span> / 06<span class="tok-operator">&lt;/</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>Edition <span class="tok-binding">{{ print.no }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
   <span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
 <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
 </code></pre>
         </div>
-
         <div>
-          <h3>objects.css · 2,346 B authored CSS</h3>
+          <h3>objects.css · 1,934 B authored CSS</h3>
           <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.editions</span> {
   <span class="tok-attr">--w</span>: <span class="tok-function">min</span>(<span class="tok-number">45vw</span>, <span class="tok-number">48svh</span>, <span class="tok-number">18rem</span>);
   <span class="tok-attr">--h</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) * <span class="tok-number">1.24</span>);
@@ -171,7 +176,9 @@
   <span class="tok-attr">width</span>: <span class="tok-function">var</span>(<span class="tok-attr">--w</span>);
   <span class="tok-attr">height</span>: <span class="tok-function">var</span>(<span class="tok-attr">--h</span>);
   <span class="tok-attr">transform-style</span>: preserve-3d;
-  <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">-9deg</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">25deg</span>);
+  <span class="tok-attr">--kiem-turn-tilt</span>: <span class="tok-number">-9deg</span>;
+  <span class="tok-attr">--kiem-turn-angle</span>: <span class="tok-number">25deg</span>;
+  <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-turn-tilt</span>)) <span class="tok-function">rotateY</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-turn-angle</span>));
   <span class="tok-attr">font</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--w</span>) * .<span class="tok-number">09</span>)/<span class="tok-number">1.1</span> Georgia, serif;
 }
 <span class="tok-tag">.edition</span> &gt; <span class="tok-tag">div</span> {
@@ -204,24 +211,31 @@
   <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">90deg</span>) <span class="tok-function">translateZ</span>(<span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--h</span>) / <span class="tok-number">2</span>));
 }
 <span class="tok-tag">.edition</span> <span class="tok-tag">.base</span> { <span class="tok-attr">background</span>: <span class="tok-number">#777260</span>; <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">-90deg</span>) <span class="tok-function">translateZ</span>(<span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--h</span>) / <span class="tok-number">2</span>)) }
-<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--edition</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--edition</span>) {
-    <span class="tok-tag">.editions</span> <span class="tok-tag">figure</span> { <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--edition</span> inline }
-    <span class="tok-tag">.edition</span> { <span class="tok-attr">animation</span>: turn-edition auto linear both; <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--edition</span> }
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">turn-edition</span> {
-      <span class="tok-tag">from</span> { <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">-9deg</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">205deg</span>) }
-      <span class="tok-number">50%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">-9deg</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">25deg</span>) }
-      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-number">-9deg</span>) <span class="tok-function">rotateY</span>(<span class="tok-number">-155deg</span>) }
-    }
-  }
-}
 </code></pre>
         </div>
       </div>
+      <details class="generated">
+        <summary>How Kiem does it · 578 B Motion CSS</summary>
+        <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>(inline)) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-turn</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-turn-tilt</span>, <span class="tok-number">0deg</span>)) <span class="tok-function">rotateY</span>(<span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-turn-angle</span>, <span class="tok-number">0deg</span>) + <span class="tok-number">180deg</span>)); }
+      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">rotateX</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-turn-tilt</span>, <span class="tok-number">0deg</span>)) <span class="tok-function">rotateY</span>(<span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-turn-angle</span>, <span class="tok-number">0deg</span>) - <span class="tok-number">180deg</span>)); }
+    }
+    [data-scroll=<span class="tok-string">&quot;turn&quot;</span>]:<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">animation</span>: kiem-scroll-turn auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>(inline);
+    }
+  }
+}
+}
+</code></pre>
+      </details>
     </div>
   </details>
-  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBzaWRld2F5cyB0byByb3RhdGUgdGhlIGJveGVzLjwvcD5cbjxkaXYgY2xhc3M9XCJlZGl0aW9uc1wiIHRhYmluZGV4PVwiMFwiIHJvbGU9XCJyZWdpb25cIiBhcmlhLWxhYmVsPVwiQm94ZWQgcHJpbnRzLiBVc2UgbGVmdCBhbmQgcmlnaHQgYXJyb3dzIHRvIHR1cm4gdGhlIGVkaXRpb25zLlwiPlxuICA8ZmlndXJlIGRhdGEtZWFjaD1cInByaW50IG9mIHByaW50c1wiPlxuICAgIDxkaXYgY2xhc3M9XCJlZGl0aW9uXCI-XG4gICAgICA8ZGl2IGNsYXNzPVwiZnJvbnRcIj5cbiAgICAgICAgPGltZyBjbGFzcz1cInt7IHByaW50LnNsdWcgfX1cIiBzcmM9XCJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzQnIGhlaWdodD0nMycvJTNFXCIgYWx0PVwiXCIgd2lkdGg9XCI5NjBcIiBoZWlnaHQ9XCI3MjBcIj5cbiAgICAgICAgPHNwYW4-e3sgcHJpbnQudGl0bGUgfX08L3NwYW4-XG4gICAgICA8L2Rpdj5cbiAgICAgIDxkaXYgY2xhc3M9XCJiYWNrXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI-S2llbTxpPnt7IHByaW50Lm5vIH19PC9pPjwvZGl2PlxuICAgICAgPGRpdiBjbGFzcz1cInNwaW5lXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI-S2llbSDCtyB7eyBwcmludC5ubyB9fTwvZGl2PlxuICAgICAgPGRpdiBjbGFzcz1cImVkZ2VcIiBhcmlhLWhpZGRlbj1cInRydWVcIj48L2Rpdj5cbiAgICAgIDxkaXYgY2xhc3M9XCJsaWRcIiBhcmlhLWhpZGRlbj1cInRydWVcIj48L2Rpdj5cbiAgICAgIDxkaXYgY2xhc3M9XCJiYXNlXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI-PC9kaXY-XG4gICAgPC9kaXY-XG4gICAgPGZpZ2NhcHRpb24-RWRpdGlvbiB7eyBwcmludC5ubyB9fSAvIDA2PC9maWdjYXB0aW9uPlxuICA8L2ZpZ3VyZT5cbjwvZGl2PlxuIiwiZGF0YSI6IntcbiAgXCJwcmludHNcIjogW1xuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZGF3blwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkZpcnN0IGxpZ2h0XCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMlwiLFxuICAgICAgXCJzbHVnXCI6IFwibWFyc2hcIixcbiAgICAgIFwidGl0bGVcIjogXCJTdGlsbCB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDNcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1bmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiV2luZCBsaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDRcIixcbiAgICAgIFwic2x1Z1wiOiBcInBpbmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiSW4gdGhlIHBpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZmFsbHNcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaGl0ZSB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDZcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1c2tcIixcbiAgICAgIFwidGl0bGVcIjogXCJUaGUgbGF0ZSB0aWRlXCJcbiAgICB9XG4gIF1cbn0iLCJjc3MiOiIuZWRpdGlvbnMge1xuICAtLXc6IG1pbig0NXZ3LCA0OHN2aCwgMThyZW0pO1xuICAtLWg6IGNhbGModmFyKC0tdykgKiAxLjI0KTtcbiAgLS1kOiBjYWxjKHZhcigtLXcpICogLjE3KTtcbiAgZGlzcGxheTogZmxleDtcbiAgb3ZlcmZsb3cteDogYXV0bztcbiAgcGFkZGluZy1ibG9jazogY2FsYyh2YXIoLS13KSAqIC4zKSAycmVtO1xuICBwYWRkaW5nLWlubGluZTogbWF4KDBweCwgNTAlIC0gdmFyKC0tdykgKiAuOCk7XG4gIGJhY2tncm91bmQ6ICNkZWRiY2M7XG4gIHNjcm9sbC1zbmFwLXR5cGU6IHggbWFuZGF0b3J5O1xufVxuLmVkaXRpb25zIGZpZ3VyZSB7XG4gIGZsZXg6IG5vbmU7XG4gIHdpZHRoOiBjYWxjKDEuNiAqIHZhcigtLXcpKTtcbiAgcGVyc3BlY3RpdmU6IGNhbGModmFyKC0tdykgKiA1KTtcbiAgc2Nyb2xsLXNuYXAtYWxpZ246IGNlbnRlcjtcbiAgdGV4dC1hbGlnbjogY2VudGVyO1xufVxuLmVkaXRpb25zIGZpZ2NhcHRpb24geyBtYXJnaW4tdG9wOiBjYWxjKHZhcigtLXcpICogLjI4KTsgZm9udDogLjhyZW0gdmFyKC0tbW9ubykgfVxuLmVkaXRpb24ge1xuICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gIG1hcmdpbi1pbmxpbmU6IGF1dG87XG4gIHdpZHRoOiB2YXIoLS13KTtcbiAgaGVpZ2h0OiB2YXIoLS1oKTtcbiAgdHJhbnNmb3JtLXN0eWxlOiBwcmVzZXJ2ZS0zZDtcbiAgdHJhbnNmb3JtOiByb3RhdGVYKC05ZGVnKSByb3RhdGVZKDI1ZGVnKTtcbiAgZm9udDogY2FsYyh2YXIoLS13KSAqIC4wOSkvMS4xIEdlb3JnaWEsIHNlcmlmO1xufVxuLmVkaXRpb24gPiBkaXYge1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIGluc2V0OiAwO1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcik7XG4gIGJhY2tmYWNlLXZpc2liaWxpdHk6IGhpZGRlbjtcbiAgZGlzcGxheTogZ3JpZDtcbiAgcGxhY2UtaXRlbXM6IGNlbnRlcjtcbn1cbi5lZGl0aW9uIC5mcm9udCB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWihjYWxjKHZhcigtLWQpIC8gMikpOyBwYWRkaW5nOiA3JSA3JSAwOyBncmlkLXRlbXBsYXRlLXJvd3M6IDc2JSBhdXRvIH1cbi5lZGl0aW9uIC5mcm9udCBpbWcgeyB3aWR0aDogMTAwJTsgaGVpZ2h0OiAxMDAlOyBvYmplY3QtZml0OiBjb3ZlcjsgbWluLWhlaWdodDogMCB9XG4uZWRpdGlvbiAuYmFjayB7IHRyYW5zZm9ybTogcm90YXRlWSgxODBkZWcpIHRyYW5zbGF0ZVooY2FsYyh2YXIoLS1kKSAvIDIpKTsgYmFja2dyb3VuZDogdmFyKC0taW5rKTsgY29sb3I6IHZhcigtLWxpbWUpIH1cbi5lZGl0aW9uIC5iYWNrIGkgeyBmb250LXNpemU6IDNlbSB9XG4uZWRpdGlvbiAuc3BpbmUsIC5lZGl0aW9uIC5lZGdlIHtcbiAgd2lkdGg6IHZhcigtLWQpO1xuICBsZWZ0OiBjYWxjKDUwJSAtIHZhcigtLWQpIC8gMik7XG4gIGJhY2tncm91bmQ6ICNhN2E3OGU7XG4gIHdyaXRpbmctbW9kZTogdmVydGljYWwtcmw7XG4gIHRyYW5zZm9ybTogcm90YXRlWSg5MGRlZykgdHJhbnNsYXRlWihjYWxjKHZhcigtLXcpIC8gMikpO1xufVxuLmVkaXRpb24gLnNwaW5lIHtcbiAgdHJhbnNmb3JtOiByb3RhdGVZKC05MGRlZykgdHJhbnNsYXRlWihjYWxjKHZhcigtLXcpIC8gMikpO1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1saW1lKTtcbiAgZm9udDogY2FsYyh2YXIoLS13KSAqIC4wNikgdmFyKC0tbW9ubyk7XG59XG4uZWRpdGlvbiAubGlkLCAuZWRpdGlvbiAuYmFzZSB7XG4gIGhlaWdodDogdmFyKC0tZCk7XG4gIHRvcDogY2FsYyg1MCUgLSB2YXIoLS1kKSAvIDIpO1xuICB0cmFuc2Zvcm06IHJvdGF0ZVgoOTBkZWcpIHRyYW5zbGF0ZVooY2FsYyh2YXIoLS1oKSAvIDIpKTtcbn1cbi5lZGl0aW9uIC5iYXNlIHsgYmFja2dyb3VuZDogIzc3NzI2MDsgdHJhbnNmb3JtOiByb3RhdGVYKC05MGRlZykgdHJhbnNsYXRlWihjYWxjKHZhcigtLWgpIC8gMikpIH1cbkBtZWRpYSBzY3JlZW4gYW5kIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7XG4gIEBzdXBwb3J0cyAodmlldy10aW1lbGluZTogLS1lZGl0aW9uIGlubGluZSkgYW5kIChhbmltYXRpb24tdGltZWxpbmU6IC0tZWRpdGlvbikge1xuICAgIC5lZGl0aW9ucyBmaWd1cmUgeyB2aWV3LXRpbWVsaW5lOiAtLWVkaXRpb24gaW5saW5lIH1cbiAgICAuZWRpdGlvbiB7IGFuaW1hdGlvbjogdHVybi1lZGl0aW9uIGF1dG8gbGluZWFyIGJvdGg7IGFuaW1hdGlvbi10aW1lbGluZTogLS1lZGl0aW9uIH1cbiAgICBAa2V5ZnJhbWVzIHR1cm4tZWRpdGlvbiB7XG4gICAgICBmcm9tIHsgdHJhbnNmb3JtOiByb3RhdGVYKC05ZGVnKSByb3RhdGVZKDIwNWRlZykgfVxuICAgICAgNTAlIHsgdHJhbnNmb3JtOiByb3RhdGVYKC05ZGVnKSByb3RhdGVZKDI1ZGVnKSB9XG4gICAgICB0byB7IHRyYW5zZm9ybTogcm90YXRlWCgtOWRlZykgcm90YXRlWSgtMTU1ZGVnKSB9XG4gICAgfVxuICB9XG59XG5cbi8qIFByZXZpZXcgbGF5b3V0ICovXG4qIHsgYm94LXNpemluZzogYm9yZGVyLWJveCB9XG46cm9vdCB7IC0taW5rOiAjMTEyZTI5OyAtLXBhcGVyOiAjZjdmNGU5OyAtLWxpbWU6ICNjN2Y4Nzk7IC0tbW9ubzogbW9ub3NwYWNlIH1cbmJvZHkgeyBjb2xvcjogdmFyKC0taW5rKTsgYmFja2dyb3VuZDogdmFyKC0tcGFwZXIpIH1cbmgxLCBoMywgZmlndXJlLCBwLCBvbCB7IG1hcmdpbjogMDsgcGFkZGluZzogMCB9XG4uaGludCB7IHBhZGRpbmc6IDFyZW07IHRleHQtYWxpZ246IGNlbnRlciB9XG5cbi8qIFRoZSBjb21wYWN0IGVkaXRvciB1c2VzIENTUyBsYW5kc2NhcGVzIGluIHBsYWNlIG9mIGV4dGVybmFsIGFydHdvcmsuICovXG5pbWcge1xuICBiYWNrZ3JvdW5kOlxuICAgIGxpbmVhci1ncmFkaWVudCgxOGRlZywgIzE2M2MzNyAyOCUsIHRyYW5zcGFyZW50IDI4LjIlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQoLTM0ZGVnLCB2YXIoLS1yaWRnZSwgIzQwODE3YikgMzklLCB0cmFuc3BhcmVudCAzOS4yJSksXG4gICAgcmFkaWFsLWdyYWRpZW50KGNpcmNsZSBhdCAzNCUgNDElLCAjZmZlYmFjIDAgMTMlLCB0cmFuc3BhcmVudCAxMy4zJSksXG4gICAgbGluZWFyLWdyYWRpZW50KHZhcigtLXNreSwgI2VmOTg5MyksICNmZmMzODIgNjYlLCAjMzI2Yjc3IDY2JSk7XG59XG5bZGF0YS1wcmludD1cIm1hcnNoXCJdLCAubWFyc2ggeyAtLXNreTogIzgwYzRiODsgLS1yaWRnZTogIzJmODg4MCB9XG4uZHVuZXMgeyAtLXNreTogI2ViOTI2MzsgLS1yaWRnZTogI2MzNjIzOSB9XG4ucGluZXMgeyAtLXNreTogI2QzZGQ5NDsgLS1yaWRnZTogIzU0ODA1NCB9XG4uZmFsbHMgeyAtLXNreTogI2E3ZDhmODsgLS1yaWRnZTogIzUyNzNhNSB9XG5bZGF0YS1wcmludD1cImR1c2tcIl0sIC5kdXNrIHsgLS1za3k6ICM2YjYxOTk7IC0tcmlkZ2U6ICM1NDQ3NzYgfVxuIn0" referrerpolicy="no-referrer">Edit in Playground ↗</a>
-  <p class="edit-note">The editor uses simplified artwork. Use <strong>Copy link</strong> there to share your edits.</p>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBzaWRld2F5cyB0byByb3RhdGUgdGhlIGJveGVzLiBUcnkgYSBuZXcgLS1raWVtLXR1cm4tYW5nbGUgaW4gQ1NTLjwvcD5cbjxkaXYgY2xhc3M9XCJlZGl0aW9uc1wiIHRhYmluZGV4PVwiMFwiIHJvbGU9XCJyZWdpb25cIiBhcmlhLWxhYmVsPVwiQm94ZWQgcHJpbnRzLiBVc2UgbGVmdCBhbmQgcmlnaHQgYXJyb3dzIHRvIHR1cm4gdGhlIGVkaXRpb25zLlwiPlxuICA8ZmlndXJlIGRhdGEtZWFjaD1cInByaW50IG9mIHByaW50c1wiPlxuICAgIDxkaXYgY2xhc3M9XCJlZGl0aW9uXCIgZGF0YS1zY3JvbGw9XCJ0dXJuXCI-XG4gICAgICA8ZGl2IGNsYXNzPVwiZnJvbnRcIj5cbiAgICAgICAgPGltZyBkYXRhLXByaW50PVwie3sgcHJpbnQuc2x1ZyB9fVwiIHNyYz1cImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nNCcgaGVpZ2h0PSczJy8lM0VcIiBhbHQ9XCJcIiB3aWR0aD1cIjk2MFwiIGhlaWdodD1cIjcyMFwiPlxuICAgICAgICA8c3Bhbj57eyBwcmludC50aXRsZSB9fTwvc3Bhbj5cbiAgICAgIDwvZGl2PlxuICAgICAgPGRpdiBjbGFzcz1cImJhY2tcIiBhcmlhLWhpZGRlbj1cInRydWVcIj5LaWVtPGk-e3sgcHJpbnQubm8gfX08L2k-PC9kaXY-XG4gICAgICA8ZGl2IGNsYXNzPVwic3BpbmVcIiBhcmlhLWhpZGRlbj1cInRydWVcIj5LaWVtIMK3IHt7IHByaW50Lm5vIH19PC9kaXY-XG4gICAgICA8ZGl2IGNsYXNzPVwiZWRnZVwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPjwvZGl2PlxuICAgICAgPGRpdiBjbGFzcz1cImxpZFwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPjwvZGl2PlxuICAgICAgPGRpdiBjbGFzcz1cImJhc2VcIiBhcmlhLWhpZGRlbj1cInRydWVcIj48L2Rpdj5cbiAgICA8L2Rpdj5cbiAgICA8ZmlnY2FwdGlvbj5FZGl0aW9uIHt7IHByaW50Lm5vIH19PC9maWdjYXB0aW9uPlxuICA8L2ZpZ3VyZT5cbjwvZGl2PlxuIiwiZGF0YSI6IntcbiAgXCJwcmludHNcIjogW1xuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZGF3blwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkZpcnN0IGxpZ2h0XCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMlwiLFxuICAgICAgXCJzbHVnXCI6IFwibWFyc2hcIixcbiAgICAgIFwidGl0bGVcIjogXCJTdGlsbCB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDNcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1bmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiV2luZCBsaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDRcIixcbiAgICAgIFwic2x1Z1wiOiBcInBpbmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiSW4gdGhlIHBpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZmFsbHNcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaGl0ZSB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDZcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1c2tcIixcbiAgICAgIFwidGl0bGVcIjogXCJUaGUgbGF0ZSB0aWRlXCJcbiAgICB9XG4gIF1cbn0iLCJjc3MiOiIuZWRpdGlvbnMge1xuICAtLXc6IG1pbig0NXZ3LCA0OHN2aCwgMThyZW0pO1xuICAtLWg6IGNhbGModmFyKC0tdykgKiAxLjI0KTtcbiAgLS1kOiBjYWxjKHZhcigtLXcpICogLjE3KTtcbiAgZGlzcGxheTogZmxleDtcbiAgb3ZlcmZsb3cteDogYXV0bztcbiAgcGFkZGluZy1ibG9jazogY2FsYyh2YXIoLS13KSAqIC4zKSAycmVtO1xuICBwYWRkaW5nLWlubGluZTogbWF4KDBweCwgNTAlIC0gdmFyKC0tdykgKiAuOCk7XG4gIGJhY2tncm91bmQ6ICNkZWRiY2M7XG4gIHNjcm9sbC1zbmFwLXR5cGU6IHggbWFuZGF0b3J5O1xufVxuLmVkaXRpb25zIGZpZ3VyZSB7XG4gIGZsZXg6IG5vbmU7XG4gIHdpZHRoOiBjYWxjKDEuNiAqIHZhcigtLXcpKTtcbiAgcGVyc3BlY3RpdmU6IGNhbGModmFyKC0tdykgKiA1KTtcbiAgc2Nyb2xsLXNuYXAtYWxpZ246IGNlbnRlcjtcbiAgdGV4dC1hbGlnbjogY2VudGVyO1xufVxuLmVkaXRpb25zIGZpZ2NhcHRpb24geyBtYXJnaW4tdG9wOiBjYWxjKHZhcigtLXcpICogLjI4KTsgZm9udDogLjhyZW0gdmFyKC0tbW9ubykgfVxuLmVkaXRpb24ge1xuICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gIG1hcmdpbi1pbmxpbmU6IGF1dG87XG4gIHdpZHRoOiB2YXIoLS13KTtcbiAgaGVpZ2h0OiB2YXIoLS1oKTtcbiAgdHJhbnNmb3JtLXN0eWxlOiBwcmVzZXJ2ZS0zZDtcbiAgLS1raWVtLXR1cm4tdGlsdDogLTlkZWc7XG4gIC0ta2llbS10dXJuLWFuZ2xlOiAyNWRlZztcbiAgdHJhbnNmb3JtOiByb3RhdGVYKHZhcigtLWtpZW0tdHVybi10aWx0KSkgcm90YXRlWSh2YXIoLS1raWVtLXR1cm4tYW5nbGUpKTtcbiAgZm9udDogY2FsYyh2YXIoLS13KSAqIC4wOSkvMS4xIEdlb3JnaWEsIHNlcmlmO1xufVxuLmVkaXRpb24gPiBkaXYge1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIGluc2V0OiAwO1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcik7XG4gIGJhY2tmYWNlLXZpc2liaWxpdHk6IGhpZGRlbjtcbiAgZGlzcGxheTogZ3JpZDtcbiAgcGxhY2UtaXRlbXM6IGNlbnRlcjtcbn1cbi5lZGl0aW9uIC5mcm9udCB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWihjYWxjKHZhcigtLWQpIC8gMikpOyBwYWRkaW5nOiA3JSA3JSAwOyBncmlkLXRlbXBsYXRlLXJvd3M6IDc2JSBhdXRvIH1cbi5lZGl0aW9uIC5mcm9udCBpbWcgeyB3aWR0aDogMTAwJTsgaGVpZ2h0OiAxMDAlOyBvYmplY3QtZml0OiBjb3ZlcjsgbWluLWhlaWdodDogMCB9XG4uZWRpdGlvbiAuYmFjayB7IHRyYW5zZm9ybTogcm90YXRlWSgxODBkZWcpIHRyYW5zbGF0ZVooY2FsYyh2YXIoLS1kKSAvIDIpKTsgYmFja2dyb3VuZDogdmFyKC0taW5rKTsgY29sb3I6IHZhcigtLWxpbWUpIH1cbi5lZGl0aW9uIC5iYWNrIGkgeyBmb250LXNpemU6IDNlbSB9XG4uZWRpdGlvbiAuc3BpbmUsIC5lZGl0aW9uIC5lZGdlIHtcbiAgd2lkdGg6IHZhcigtLWQpO1xuICBsZWZ0OiBjYWxjKDUwJSAtIHZhcigtLWQpIC8gMik7XG4gIGJhY2tncm91bmQ6ICNhN2E3OGU7XG4gIHdyaXRpbmctbW9kZTogdmVydGljYWwtcmw7XG4gIHRyYW5zZm9ybTogcm90YXRlWSg5MGRlZykgdHJhbnNsYXRlWihjYWxjKHZhcigtLXcpIC8gMikpO1xufVxuLmVkaXRpb24gLnNwaW5lIHtcbiAgdHJhbnNmb3JtOiByb3RhdGVZKC05MGRlZykgdHJhbnNsYXRlWihjYWxjKHZhcigtLXcpIC8gMikpO1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1saW1lKTtcbiAgZm9udDogY2FsYyh2YXIoLS13KSAqIC4wNikgdmFyKC0tbW9ubyk7XG59XG4uZWRpdGlvbiAubGlkLCAuZWRpdGlvbiAuYmFzZSB7XG4gIGhlaWdodDogdmFyKC0tZCk7XG4gIHRvcDogY2FsYyg1MCUgLSB2YXIoLS1kKSAvIDIpO1xuICB0cmFuc2Zvcm06IHJvdGF0ZVgoOTBkZWcpIHRyYW5zbGF0ZVooY2FsYyh2YXIoLS1oKSAvIDIpKTtcbn1cbi5lZGl0aW9uIC5iYXNlIHsgYmFja2dyb3VuZDogIzc3NzI2MDsgdHJhbnNmb3JtOiByb3RhdGVYKC05MGRlZykgdHJhbnNsYXRlWihjYWxjKHZhcigtLWgpIC8gMikpIH1cblxuLyogUHJldmlldyBsYXlvdXQgKi9cbiogeyBib3gtc2l6aW5nOiBib3JkZXItYm94IH1cbjpyb290IHsgLS1pbms6ICMxMTJlMjk7IC0tcGFwZXI6ICNmN2Y0ZTk7IC0tbGltZTogI2M3Zjg3OTsgLS1tb25vOiBtb25vc3BhY2UgfVxuYm9keSB7IGNvbG9yOiB2YXIoLS1pbmspOyBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcikgfVxuaDEsIGgzLCBmaWd1cmUsIHAsIG9sLCBoZ3JvdXAgeyBtYXJnaW46IDA7IHBhZGRpbmc6IDAgfVxuLmhpbnQgeyBwYWRkaW5nOiAxcmVtOyB0ZXh0LWFsaWduOiBjZW50ZXI7IHRleHQtd3JhcDogYmFsYW5jZSB9XG5cbi8qIENvbXBhY3QgbGFuZHNjYXBlcyBmb3IgdGhlIHNlbGYtY29udGFpbmVkIHByZXZpZXcuICovXG5pbWcge1xuICBiYWNrZ3JvdW5kOlxuICAgIGxpbmVhci1ncmFkaWVudCgxOGRlZywgIzE2M2MzNyAyOCUsIHRyYW5zcGFyZW50IDI4LjIlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQoLTM0ZGVnLCB2YXIoLS1yaWRnZSwgIzQwODE3YikgMzklLCB0cmFuc3BhcmVudCAzOS4yJSksXG4gICAgcmFkaWFsLWdyYWRpZW50KGNpcmNsZSBhdCAzNCUgNDElLCAjZmZlYmFjIDAgMTMlLCB0cmFuc3BhcmVudCAxMy4zJSksXG4gICAgbGluZWFyLWdyYWRpZW50KHZhcigtLXNreSwgI2VmOTg5MyksICNmZmMzODIgNjYlLCAjMzI2Yjc3IDY2JSk7XG59XG5bZGF0YS1wcmludD1cIm1hcnNoXCJdIHsgLS1za3k6ICM4MGM0Yjg7IC0tcmlkZ2U6ICMyZjg4ODAgfVxuW2RhdGEtcHJpbnQ9XCJkdW5lc1wiXSB7IC0tc2t5OiAjZWI5MjYzOyAtLXJpZGdlOiAjYzM2MjM5IH1cbltkYXRhLXByaW50PVwicGluZXNcIl0geyAtLXNreTogI2QzZGQ5NDsgLS1yaWRnZTogIzU0ODA1NCB9XG5bZGF0YS1wcmludD1cImZhbGxzXCJdIHsgLS1za3k6ICNhN2Q4Zjg7IC0tcmlkZ2U6ICM1MjczYTUgfVxuW2RhdGEtcHJpbnQ9XCJkdXNrXCJdIHsgLS1za3k6ICM2YjYxOTk7IC0tcmlkZ2U6ICM1NDQ3NzYgfSIsIm1vdGlvbiI6dHJ1ZX0" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">Toggle <strong>Settings → Motion</strong> to compare. <strong>Copy link</strong> saves your setting and edits. The editor uses simplified artwork.</p>
   </div>
   <div class="stage">
 
@@ -230,7 +244,7 @@
 
     <div class="editions" tabindex="0" role="region" aria-label="Boxed prints. Use left and right arrows to turn the editions.">
   <figure>
-    <div class="edition">
+    <div class="edition" data-scroll="turn">
       <div class="front">
         <img src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720">
         <span>First light</span>
@@ -241,9 +255,9 @@
       <div class="lid" aria-hidden="true"></div>
       <div class="base" aria-hidden="true"></div>
     </div>
-    <figcaption>Edition 01 / 06</figcaption>
+    <figcaption>Edition 01</figcaption>
   </figure><figure>
-    <div class="edition">
+    <div class="edition" data-scroll="turn">
       <div class="front">
         <img src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720">
         <span>Still water</span>
@@ -254,9 +268,9 @@
       <div class="lid" aria-hidden="true"></div>
       <div class="base" aria-hidden="true"></div>
     </div>
-    <figcaption>Edition 02 / 06</figcaption>
+    <figcaption>Edition 02</figcaption>
   </figure><figure>
-    <div class="edition">
+    <div class="edition" data-scroll="turn">
       <div class="front">
         <img src="/demos/kiem-scroll/prints/dunes.svg" alt="Sunlit ridges of sand sweeping across the dunes" width="960" height="720">
         <span>Wind lines</span>
@@ -267,9 +281,9 @@
       <div class="lid" aria-hidden="true"></div>
       <div class="base" aria-hidden="true"></div>
     </div>
-    <figcaption>Edition 03 / 06</figcaption>
+    <figcaption>Edition 03</figcaption>
   </figure><figure>
-    <div class="edition">
+    <div class="edition" data-scroll="turn">
       <div class="front">
         <img src="/demos/kiem-scroll/prints/pines.svg" alt="Birds flying over misty layers of pine trees" width="960" height="720">
         <span>In the pines</span>
@@ -280,9 +294,9 @@
       <div class="lid" aria-hidden="true"></div>
       <div class="base" aria-hidden="true"></div>
     </div>
-    <figcaption>Edition 04 / 06</figcaption>
+    <figcaption>Edition 04</figcaption>
   </figure><figure>
-    <div class="edition">
+    <div class="edition" data-scroll="turn">
       <div class="front">
         <img src="/demos/kiem-scroll/prints/falls.svg" alt="A waterfall between sandstone cliffs" width="960" height="720">
         <span>White water</span>
@@ -293,9 +307,9 @@
       <div class="lid" aria-hidden="true"></div>
       <div class="base" aria-hidden="true"></div>
     </div>
-    <figcaption>Edition 05 / 06</figcaption>
+    <figcaption>Edition 05</figcaption>
   </figure><figure>
-    <div class="edition">
+    <div class="edition" data-scroll="turn">
       <div class="front">
         <img src="/demos/kiem-scroll/prints/dusk.svg" alt="A sailboat below a full moon and a shooting star" width="960" height="720">
         <span>The late tide</span>
@@ -306,7 +320,7 @@
       <div class="lid" aria-hidden="true"></div>
       <div class="base" aria-hidden="true"></div>
     </div>
-    <figcaption>Edition 06 / 06</figcaption>
+    <figcaption>Edition 06</figcaption>
   </figure>
 </div>
 

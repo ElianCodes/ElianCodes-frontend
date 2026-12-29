@@ -42,3 +42,9 @@ aside p { width: 100%; margin: 0 }
 strong { color: var(--pear) }
 code { color: var(--pear); overflow-wrap: anywhere }
 footer { margin-top: 1.2rem; font-size: .8rem; text-align: center }
+
+.try { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-block: 1.5rem; font-size: .9rem }
+.try a { border-radius: 2rem; background: var(--pear); padding: .6rem 1rem; font-weight: 600; text-decoration: none }
+.try a:hover { background: var(--pine); color: white }
+.try p { flex: 1 1 15rem; margin: 0 }
+.try :is(code, strong) { color: inherit }

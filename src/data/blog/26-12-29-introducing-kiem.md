@@ -128,6 +128,8 @@ The reference to `Badge` is right there in the template for both pages. By the t
 
 Both pages are static. Only one of them needs JavaScript.
 
+You can try that without installing anything. Open [the next meetup](/demos/kiem-meetup/events/next/), click **Edit in Playground** and change `"upcoming": true` to `"upcoming": false` in **Data**. Keep an eye on the JS count in the bottom right. I put the badge directly in the template for the playground, so you can see the whole thing in one file.
+
 And if I'd like to keep the archive that way, I can put this in CI.
 
 ```sh
@@ -201,7 +203,13 @@ There's quite a bit of work left here. For example, that particular error curren
 
 Kiem is [open source](https://github.com/Kiemlabs/kiem) and very much in alpha. The first website I can point you to that's built with Kiem is [kiem.build](https://kiem.build/) itself.
 
-There's a [playground](https://play.kiem.build/) if you just want to mess around with it. If you have Node.js 22.18 or newer, you can also start a project locally.
+There's a [playground](https://play.kiem.build/) if you just want to mess around with it. **Copy link** lets you send me exactly what you wrote, which is particularly handy if you manage to break something.
+
+I also tried the same idea with CSS. [Take a walk through Ghent](https://play.kiem.build/#stack), scroll through the cards and switch **Settings → Motion** off. You still get the same list of places. Turn it back on and open **Motion CSS** to see how the cards stack. Motion is an experiment. It's off by default, and the link remembers I turned it on for this example.
+
+I wrote a [whole post about the seventh card](/blog/26-12-29-scroll-driven-animations-in-kiem). Apparently I had a lot to say about it.
+
+If you have Node.js 22.18 or newer, you can also start a project locally. The examples with the meetups work with the version on npm. The Motion experiment is in the playground and [the Kiem repo](https://github.com/Kiemlabs/kiem/blob/main/docs/rfcs/native-motion.md).
 
 ```sh
 npm create kiem meetup

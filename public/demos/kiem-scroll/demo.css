@@ -97,8 +97,9 @@ a:hover { text-decoration-thickness: .14em }
 }
 .source summary::-webkit-details-marker { display: none }
 .source summary::after { content: "  +"; white-space: pre }
-.source[open] summary::after { content: "  −" }
-.source[open] summary, .source summary:hover { background: var(--ink); color: var(--lime) }
+.source[open] > summary::after, .source details[open] > summary::after { content: "  −" }
+.source[open] > summary, .source details[open] > summary, .source summary:hover { background: var(--ink); color: var(--lime) }
+.generated summary { margin-block: 1.25rem 1rem }
 .source-body { padding-block: 1.5rem }
 .source-body p { max-width: 66ch }
 .references { display: flex; flex-wrap: wrap; gap: .75rem 1.3rem; padding-block: 1.1rem }
