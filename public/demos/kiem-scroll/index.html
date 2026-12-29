@@ -1848,15 +1848,15 @@
         <summary>How Kiem does it · 1,570 B Motion CSS</summary>
         <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
 <span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> cover <span class="tok-number">32%</span>) {
     <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-fade-up</span> {
-      <span class="tok-tag">from</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">55</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">1rem</span>; }
+      <span class="tok-tag">from</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">18</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">3rem</span>; }
     }
     [data-scroll=<span class="tok-string">&quot;fade-up&quot;</span>]:<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
       <span class="tok-attr">animation</span>: kiem-scroll-fade-up linear backwards;
       <span class="tok-attr">animation-duration</span>: auto;
       <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
-      <span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>;
+      <span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> cover <span class="tok-number">32%</span>;
     }
   }
 }
