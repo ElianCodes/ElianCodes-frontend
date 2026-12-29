@@ -19,15 +19,25 @@
     <meta name="twitter:image" content="https://www.elian.codes/v1/generate/og/kiem-scroll/columns.png">
     <link rel="stylesheet" href="/demos/kiem-scroll/demo.css">
     <style>
-.study-columns { --gap: clamp(.5rem, 1.6vw, 1.5rem) }
-.study-columns-main {
+.study-columns {
+  --gap: clamp(.5rem, 1.6vw, 1.5rem);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  grid-template-columns: 1fr 2fr 1fr;
   gap: var(--gap);
-  padding-inline: var(--gap);
 }
-.study-columns-edge { display: none }
-.study-columns img { display: block; width: 100%; height: auto }
+.study-columns-main { display: grid; min-width: 0; gap: var(--gap) }
+.study-columns img { display: block; width: 100%; height: auto; object-fit: cover }
+.study-columns-main img { min-height: 26svh }
+.study-columns-edge {
+  display: flex;
+  flex-direction: column-reverse;
+  min-width: 0;
+  gap: var(--gap);
+}
+.study-columns-edge img { flex: 1 1 0; min-height: 0; height: 0; object-position: 25% 50% }
+.study-columns-edge:last-child img { object-position: 75% 50% }
+.study-columns-edge:first-child img:first-child { order: 1 }
+.study-columns-edge:last-child img:last-child { order: -1 }
 .study-columns figcaption {
   display: flex;
   align-items: baseline;
@@ -37,55 +47,36 @@
   letter-spacing: -.035em;
 }
 .study-columns span { font: .75rem var(--mono) }
-
-@media screen and (prefers-reduced-motion: no-preference) and (min-height: 32rem) {
-  @supports (view-timeline: --columns block) and (animation-timeline: --columns) and (animation-range: contain) {
-    .study-columns {
-      display: grid;
-      grid-template-columns: 1fr 2fr 1fr;
-      gap: var(--gap);
-      overflow: clip;
-      view-timeline: --columns block;
-      view-timeline-inset: 0;
-    }
-    .study-columns > div { min-width: 0 }
-    .study-columns-main {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 0;
-    }
-    .study-columns-edge {
-      /* Only the decorative crops reverse. The labelled prints stay in reading order. */
-      display: flex;
-      flex-direction: column-reverse;
-      gap: var(--gap);
-      animation: columns-counterflow 1ms linear both;
-      animation-timeline: --columns;
-      animation-range: contain;
-    }
-    .study-columns-edge img {
-      flex: 1 1 0;
-      min-height: 0;
-      height: 0;
-      object-fit: cover;
-      object-position: 25% 50%;
-    }
-    .study-columns-edge:last-child img { object-position: 75% 50% }
-    .study-columns-edge:first-child img:first-child { order: 1 }
-    .study-columns-edge:last-child img:last-child { order: -1 }
-    .study-columns-main img { min-height: 26svh; object-fit: cover }
-    /* Compensate for page travel, then move the same distance back down. */
-    @keyframes columns-counterflow {
-      from { transform: translateY(calc(100dvh - 100%)) }
-      to { transform: translateY(calc(100% - 100dvh)) }
-    }
-    @media (width < 44rem) {
-      .study-columns { grid-template-columns: 1fr 4fr 1fr }
-    }
-  }
+@media (width < 44rem) {
+  .study-columns { grid-template-columns: 1fr 4fr 1fr }
 }
 </style>
   <meta name="generator" content="Kiem (experimental Motion prototype)">
-  </head>
+  <style>
+@layer kiem-motion {
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline: --kiem-columns block) and (animation-timeline: --kiem-columns) and (animation-range: contain) {
+    [data-scroll="reverse-columns"]:has(> [aria-hidden="true"]):not(:focus-within, :target, :has(:target)) {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      overflow: clip;
+      view-timeline: --kiem-columns block;
+      view-timeline-inset: 0;
+    }
+    [data-scroll="reverse-columns"]:has(> [aria-hidden="true"]):not(:focus-within, :target, :has(:target)) > [aria-hidden="true"] {
+      animation: kiem-scroll-reverse-columns auto linear both;
+      animation-timeline: --kiem-columns;
+      animation-range: contain;
+    }
+    @keyframes kiem-scroll-reverse-columns {
+      from { translate: 0 min(0px, 100dvh - 100%); }
+      to { translate: 0 max(0px, 100% - 100dvh); }
+    }
+  }
+}
+}
+</style></head>
   <body id="top">
     <a class="skip" href="#main">Skip to demo</a>
 
@@ -98,7 +89,7 @@
   <section class="study" id="columns" aria-labelledby="heading-columns">
   <div class="legend">
     <div>
-      <p class="eyebrow">Study 08 <span> / </span> Custom CSS</p>
+      <p class="eyebrow">Study 08 <span> / </span> 945 B Motion CSS</p>
       <h2 id="heading-columns">Against the current</h2>
     </div>
     <div class="instructions">
@@ -112,7 +103,7 @@
   <details class="source">
     <summary>View source</summary>
     <div class="source-body">
-      <p>This version tracks the section locally so it can sit anywhere in a longer story. The outer columns repeat the collection as decoration.</p>
+      <p>Only the decorative copies marked aria-hidden move in reverse. The center column keeps the full collection in reading order.</p>
       <div class="references">
         <span>Bramus</span>
         <a href="https://scroll-driven-animations.style/demos/reverse-scroll/css/">Reverse columns ↗</a>
@@ -120,7 +111,7 @@
       <div class="source-grid">
         <div>
           <h3>Columns.kiem</h3>
-          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-columns&quot;</span><span class="tok-operator">&gt;</span>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-columns&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;reverse-columns&quot;</span><span class="tok-operator">&gt;</span>
   <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-columns-edge&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
   <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
@@ -136,18 +127,27 @@
 <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
 </code></pre>
         </div>
-
         <div>
-          <h3>columns.css · 2,166 B authored CSS</h3>
-          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.study-columns</span> { <span class="tok-attr">--gap</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">5rem</span>, <span class="tok-number">1.6vw</span>, <span class="tok-number">1.5rem</span>) }
-<span class="tok-tag">.study-columns-main</span> {
+          <h3>columns.css · 1,028 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.study-columns</span> {
+  <span class="tok-attr">--gap</span>: <span class="tok-function">clamp</span>(.<span class="tok-number">5rem</span>, <span class="tok-number">1.6vw</span>, <span class="tok-number">1.5rem</span>);
   <span class="tok-attr">display</span>: grid;
-  <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">repeat</span>(auto-fit, <span class="tok-function">minmax</span>(<span class="tok-function">min</span>(<span class="tok-number">100%</span>, <span class="tok-number">21rem</span>), <span class="tok-number">1fr</span>));
+  <span class="tok-attr">grid-template-columns</span>: <span class="tok-number">1fr</span> <span class="tok-number">2fr</span> <span class="tok-number">1fr</span>;
   <span class="tok-attr">gap</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gap</span>);
-  <span class="tok-attr">padding-inline</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gap</span>);
 }
-<span class="tok-tag">.study-columns-edge</span> { <span class="tok-attr">display</span>: none }
-<span class="tok-tag">.study-columns</span> <span class="tok-tag">img</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto }
+<span class="tok-tag">.study-columns-main</span> { <span class="tok-attr">display</span>: grid; <span class="tok-attr">min-width</span>: <span class="tok-number">0</span>; <span class="tok-attr">gap</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gap</span>) }
+<span class="tok-tag">.study-columns</span> <span class="tok-tag">img</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto; <span class="tok-attr">object-fit</span>: cover }
+<span class="tok-tag">.study-columns-main</span> <span class="tok-tag">img</span> { <span class="tok-attr">min-height</span>: <span class="tok-number">26svh</span> }
+<span class="tok-tag">.study-columns-edge</span> {
+  <span class="tok-attr">display</span>: flex;
+  <span class="tok-attr">flex-direction</span>: column-reverse;
+  <span class="tok-attr">min-width</span>: <span class="tok-number">0</span>;
+  <span class="tok-attr">gap</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gap</span>);
+}
+<span class="tok-tag">.study-columns-edge</span> <span class="tok-tag">img</span> { <span class="tok-attr">flex</span>: <span class="tok-number">1</span> <span class="tok-number">1</span> <span class="tok-number">0</span>; <span class="tok-attr">min-height</span>: <span class="tok-number">0</span>; <span class="tok-attr">height</span>: <span class="tok-number">0</span>; <span class="tok-attr">object-position</span>: <span class="tok-number">25%</span> <span class="tok-number">50%</span> }
+<span class="tok-attr">.study-columns-edge</span>:last-child <span class="tok-tag">img</span> { <span class="tok-attr">object-position</span>: <span class="tok-number">75%</span> <span class="tok-number">50%</span> }
+<span class="tok-attr">.study-columns-edge</span>:first-child <span class="tok-attr">img</span>:<span class="tok-tag">first-child</span> { <span class="tok-attr">order</span>: <span class="tok-number">1</span> }
+<span class="tok-attr">.study-columns-edge</span>:last-child <span class="tok-attr">img</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">order</span>: <span class="tok-number">-1</span> }
 <span class="tok-tag">.study-columns</span> <span class="tok-tag">figcaption</span> {
   <span class="tok-attr">display</span>: flex;
   <span class="tok-attr">align-items</span>: baseline;
@@ -157,59 +157,43 @@
   <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">035em</span>;
 }
 <span class="tok-tag">.study-columns</span> <span class="tok-tag">span</span> { <span class="tok-attr">font</span>: .<span class="tok-number">75rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>) }
-
-<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) <span class="tok-function">and</span> (<span class="tok-attr">min-height</span>: <span class="tok-number">32rem</span>) {
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--columns</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--columns</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: contain) {
-    <span class="tok-tag">.study-columns</span> {
-      <span class="tok-attr">display</span>: grid;
-      <span class="tok-attr">grid-template-columns</span>: <span class="tok-number">1fr</span> <span class="tok-number">2fr</span> <span class="tok-number">1fr</span>;
-      <span class="tok-attr">gap</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gap</span>);
-      <span class="tok-attr">overflow</span>: clip;
-      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--columns</span> block;
-      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-number">0</span>;
-    }
-    <span class="tok-tag">.study-columns</span> &gt; <span class="tok-tag">div</span> { <span class="tok-attr">min-width</span>: <span class="tok-number">0</span> }
-    <span class="tok-tag">.study-columns-main</span> {
-      <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>);
-      <span class="tok-attr">padding</span>: <span class="tok-number">0</span>;
-    }
-    <span class="tok-tag">.study-columns-edge</span> {
-      <span class="tok-comment">/* Only the decorative crops reverse. The labelled prints stay in reading order. */</span>
-      <span class="tok-attr">display</span>: flex;
-      <span class="tok-attr">flex-direction</span>: column-reverse;
-      <span class="tok-attr">gap</span>: <span class="tok-function">var</span>(<span class="tok-attr">--gap</span>);
-      <span class="tok-attr">animation</span>: columns-counterflow <span class="tok-number">1ms</span> linear both;
-      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--columns</span>;
-      <span class="tok-attr">animation-range</span>: contain;
-    }
-    <span class="tok-tag">.study-columns-edge</span> <span class="tok-tag">img</span> {
-      <span class="tok-attr">flex</span>: <span class="tok-number">1</span> <span class="tok-number">1</span> <span class="tok-number">0</span>;
-      <span class="tok-attr">min-height</span>: <span class="tok-number">0</span>;
-      <span class="tok-attr">height</span>: <span class="tok-number">0</span>;
-      <span class="tok-attr">object-fit</span>: cover;
-      <span class="tok-attr">object-position</span>: <span class="tok-number">25%</span> <span class="tok-number">50%</span>;
-    }
-    <span class="tok-attr">.study-columns-edge</span>:last-child <span class="tok-tag">img</span> { <span class="tok-attr">object-position</span>: <span class="tok-number">75%</span> <span class="tok-number">50%</span> }
-    <span class="tok-attr">.study-columns-edge</span>:first-child <span class="tok-attr">img</span>:<span class="tok-tag">first-child</span> { <span class="tok-attr">order</span>: <span class="tok-number">1</span> }
-    <span class="tok-attr">.study-columns-edge</span>:last-child <span class="tok-attr">img</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">order</span>: <span class="tok-number">-1</span> }
-    <span class="tok-tag">.study-columns-main</span> <span class="tok-tag">img</span> { <span class="tok-attr">min-height</span>: <span class="tok-number">26svh</span>; <span class="tok-attr">object-fit</span>: cover }
-    <span class="tok-comment">/* Compensate for page travel, then move the same distance back down. */</span>
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">columns-counterflow</span> {
-      <span class="tok-tag">from</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateY</span>(<span class="tok-function">calc</span>(<span class="tok-number">100dvh</span> - <span class="tok-number">100%</span>)) }
-      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateY</span>(<span class="tok-function">calc</span>(<span class="tok-number">100%</span> - <span class="tok-number">100dvh</span>)) }
-    }
-    <span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">44rem</span>) {
-      <span class="tok-tag">.study-columns</span> { <span class="tok-attr">grid-template-columns</span>: <span class="tok-number">1fr</span> <span class="tok-number">4fr</span> <span class="tok-number">1fr</span> }
-    }
-  }
+<span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">44rem</span>) {
+  <span class="tok-tag">.study-columns</span> { <span class="tok-attr">grid-template-columns</span>: <span class="tok-number">1fr</span> <span class="tok-number">4fr</span> <span class="tok-number">1fr</span> }
 }
 </code></pre>
         </div>
       </div>
+      <details class="generated">
+        <summary>How Kiem does it · 945 B Motion CSS</summary>
+        <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--kiem-columns</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-columns</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: contain) {
+    [data-scroll=<span class="tok-string">&quot;reverse-columns&quot;</span>]:<span class="tok-function">has</span>(&gt; [aria-hidden=<span class="tok-string">&quot;true&quot;</span>]):<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">display</span>: grid;
+      <span class="tok-attr">grid-auto-flow</span>: column;
+      <span class="tok-attr">grid-auto-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>);
+      <span class="tok-attr">overflow</span>: clip;
+      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--kiem-columns</span> block;
+      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-number">0</span>;
+    }
+    [data-scroll=<span class="tok-string">&quot;reverse-columns&quot;</span>]:<span class="tok-function">has</span>(&gt; [aria-hidden=<span class="tok-string">&quot;true&quot;</span>]):<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) &gt; [aria-hidden=<span class="tok-string">&quot;true&quot;</span>] {
+      <span class="tok-attr">animation</span>: kiem-scroll-reverse-columns auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-columns</span>;
+      <span class="tok-attr">animation-range</span>: contain;
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-reverse-columns</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-function">min</span>(<span class="tok-number">0px</span>, <span class="tok-number">100dvh</span> - <span class="tok-number">100%</span>); }
+      <span class="tok-tag">to</span> { <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-function">max</span>(<span class="tok-number">0px</span>, <span class="tok-number">100%</span> - <span class="tok-number">100dvh</span>); }
+    }
+  }
+}
+}
+</code></pre>
+      </details>
     </div>
   </details>
-  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBkb3duIGFuZCB3YXRjaCB0aGUgb3V0ZXIgY29sdW1ucy48L3A-XG48ZGl2IGNsYXNzPVwic3R1ZHktY29sdW1uc1wiPlxuICA8ZGl2IGNsYXNzPVwic3R1ZHktY29sdW1ucy1lZGdlXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI-XG4gICAgPGltZyBkYXRhLWVhY2g9XCJwcmludCBvZiBwcmludHNcIiBjbGFzcz1cInt7IHByaW50LnNsdWcgfX1cIiBzcmM9XCJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzQnIGhlaWdodD0nMycvJTNFXCIgYWx0PVwiXCIgd2lkdGg9XCI5NjBcIiBoZWlnaHQ9XCI3MjBcIj5cbiAgPC9kaXY-XG4gIDxkaXYgY2xhc3M9XCJzdHVkeS1jb2x1bW5zLW1haW5cIj5cbiAgICA8ZmlndXJlIGRhdGEtZWFjaD1cInByaW50IG9mIHByaW50c1wiPlxuICAgICAgPGltZyBjbGFzcz1cInt7IHByaW50LnNsdWcgfX1cIiBzcmM9XCJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzQnIGhlaWdodD0nMycvJTNFXCIgYWx0PVwiXCIgd2lkdGg9XCI5NjBcIiBoZWlnaHQ9XCI3MjBcIj5cbiAgICAgIDxmaWdjYXB0aW9uPjxzcGFuPnt7IHByaW50Lm5vIH19PC9zcGFuPnt7IHByaW50LnRpdGxlIH19PC9maWdjYXB0aW9uPlxuICAgIDwvZmlndXJlPlxuICA8L2Rpdj5cbiAgPGRpdiBjbGFzcz1cInN0dWR5LWNvbHVtbnMtZWRnZVwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPlxuICAgIDxpbWcgZGF0YS1lYWNoPVwicHJpbnQgb2YgcHJpbnRzXCIgY2xhc3M9XCJ7eyBwcmludC5zbHVnIH19XCIgc3JjPVwiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0JyBoZWlnaHQ9JzMnLyUzRVwiIGFsdD1cIlwiIHdpZHRoPVwiOTYwXCIgaGVpZ2h0PVwiNzIwXCI-XG4gIDwvZGl2PlxuPC9kaXY-XG4iLCJkYXRhIjoie1xuICBcInByaW50c1wiOiBbXG4gICAge1xuICAgICAgXCJub1wiOiBcIjAxXCIsXG4gICAgICBcInNsdWdcIjogXCJkYXduXCIsXG4gICAgICBcInRpdGxlXCI6IFwiRmlyc3QgbGlnaHRcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjAyXCIsXG4gICAgICBcInNsdWdcIjogXCJtYXJzaFwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIlN0aWxsIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwM1wiLFxuICAgICAgXCJzbHVnXCI6IFwiZHVuZXNcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaW5kIGxpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNFwiLFxuICAgICAgXCJzbHVnXCI6IFwicGluZXNcIixcbiAgICAgIFwidGl0bGVcIjogXCJJbiB0aGUgcGluZXNcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjA1XCIsXG4gICAgICBcInNsdWdcIjogXCJmYWxsc1wiLFxuICAgICAgXCJ0aXRsZVwiOiBcIldoaXRlIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNlwiLFxuICAgICAgXCJzbHVnXCI6IFwiZHVza1wiLFxuICAgICAgXCJ0aXRsZVwiOiBcIlRoZSBsYXRlIHRpZGVcIlxuICAgIH1cbiAgXVxufSIsImNzcyI6Ii5zdHVkeS1jb2x1bW5zIHsgLS1nYXA6IGNsYW1wKC41cmVtLCAxLjZ2dywgMS41cmVtKSB9XG4uc3R1ZHktY29sdW1ucy1tYWluIHtcbiAgZGlzcGxheTogZ3JpZDtcbiAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiByZXBlYXQoYXV0by1maXQsIG1pbm1heChtaW4oMTAwJSwgMjFyZW0pLCAxZnIpKTtcbiAgZ2FwOiB2YXIoLS1nYXApO1xuICBwYWRkaW5nLWlubGluZTogdmFyKC0tZ2FwKTtcbn1cbi5zdHVkeS1jb2x1bW5zLWVkZ2UgeyBkaXNwbGF5OiBub25lIH1cbi5zdHVkeS1jb2x1bW5zIGltZyB7IGRpc3BsYXk6IGJsb2NrOyB3aWR0aDogMTAwJTsgaGVpZ2h0OiBhdXRvIH1cbi5zdHVkeS1jb2x1bW5zIGZpZ2NhcHRpb24ge1xuICBkaXNwbGF5OiBmbGV4O1xuICBhbGlnbi1pdGVtczogYmFzZWxpbmU7XG4gIGdhcDogLjc1cmVtO1xuICBwYWRkaW5nLWJsb2NrOiAuNzVyZW07XG4gIGZvbnQtc2l6ZTogY2xhbXAoMXJlbSwgMnZ3LCAxLjc1cmVtKTtcbiAgbGV0dGVyLXNwYWNpbmc6IC0uMDM1ZW07XG59XG4uc3R1ZHktY29sdW1ucyBzcGFuIHsgZm9udDogLjc1cmVtIHZhcigtLW1vbm8pIH1cblxuQG1lZGlhIHNjcmVlbiBhbmQgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IG5vLXByZWZlcmVuY2UpIGFuZCAobWluLWhlaWdodDogMTRyZW0pIHtcbiAgQHN1cHBvcnRzICh2aWV3LXRpbWVsaW5lOiAtLWNvbHVtbnMgYmxvY2spIGFuZCAoYW5pbWF0aW9uLXRpbWVsaW5lOiAtLWNvbHVtbnMpIGFuZCAoYW5pbWF0aW9uLXJhbmdlOiBjb250YWluKSB7XG4gICAgLnN0dWR5LWNvbHVtbnMge1xuICAgICAgZGlzcGxheTogZ3JpZDtcbiAgICAgIGdyaWQtdGVtcGxhdGUtY29sdW1uczogMWZyIDJmciAxZnI7XG4gICAgICBnYXA6IHZhcigtLWdhcCk7XG4gICAgICBvdmVyZmxvdzogY2xpcDtcbiAgICAgIHZpZXctdGltZWxpbmU6IC0tY29sdW1ucyBibG9jaztcbiAgICAgIHZpZXctdGltZWxpbmUtaW5zZXQ6IDA7XG4gICAgfVxuICAgIC5zdHVkeS1jb2x1bW5zID4gZGl2IHsgbWluLXdpZHRoOiAwIH1cbiAgICAuc3R1ZHktY29sdW1ucy1tYWluIHtcbiAgICAgIGdyaWQtdGVtcGxhdGUtY29sdW1uczogbWlubWF4KDAsIDFmcik7XG4gICAgICBwYWRkaW5nOiAwO1xuICAgIH1cbiAgICAuc3R1ZHktY29sdW1ucy1lZGdlIHtcbiAgICAgIC8qIE9ubHkgdGhlIGRlY29yYXRpdmUgY3JvcHMgcmV2ZXJzZS4gVGhlIGxhYmVsbGVkIHByaW50cyBzdGF5IGluIHJlYWRpbmcgb3JkZXIuICovXG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZmxleC1kaXJlY3Rpb246IGNvbHVtbi1yZXZlcnNlO1xuICAgICAgZ2FwOiB2YXIoLS1nYXApO1xuICAgICAgYW5pbWF0aW9uOiBjb2x1bW5zLWNvdW50ZXJmbG93IDFtcyBsaW5lYXIgYm90aDtcbiAgICAgIGFuaW1hdGlvbi10aW1lbGluZTogLS1jb2x1bW5zO1xuICAgICAgYW5pbWF0aW9uLXJhbmdlOiBjb250YWluO1xuICAgIH1cbiAgICAuc3R1ZHktY29sdW1ucy1lZGdlIGltZyB7XG4gICAgICBmbGV4OiAxIDEgMDtcbiAgICAgIG1pbi1oZWlnaHQ6IDA7XG4gICAgICBoZWlnaHQ6IDA7XG4gICAgICBvYmplY3QtZml0OiBjb3ZlcjtcbiAgICAgIG9iamVjdC1wb3NpdGlvbjogMjUlIDUwJTtcbiAgICB9XG4gICAgLnN0dWR5LWNvbHVtbnMtZWRnZTpsYXN0LWNoaWxkIGltZyB7IG9iamVjdC1wb3NpdGlvbjogNzUlIDUwJSB9XG4gICAgLnN0dWR5LWNvbHVtbnMtZWRnZTpmaXJzdC1jaGlsZCBpbWc6Zmlyc3QtY2hpbGQgeyBvcmRlcjogMSB9XG4gICAgLnN0dWR5LWNvbHVtbnMtZWRnZTpsYXN0LWNoaWxkIGltZzpsYXN0LWNoaWxkIHsgb3JkZXI6IC0xIH1cbiAgICAuc3R1ZHktY29sdW1ucy1tYWluIGltZyB7IG1pbi1oZWlnaHQ6IDI2c3ZoOyBvYmplY3QtZml0OiBjb3ZlciB9XG4gICAgLyogQ29tcGVuc2F0ZSBmb3IgcGFnZSB0cmF2ZWwsIHRoZW4gbW92ZSB0aGUgc2FtZSBkaXN0YW5jZSBiYWNrIGRvd24uICovXG4gICAgQGtleWZyYW1lcyBjb2x1bW5zLWNvdW50ZXJmbG93IHtcbiAgICAgIGZyb20geyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoY2FsYygxMDBkdmggLSAxMDAlKSkgfVxuICAgICAgdG8geyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoY2FsYygxMDAlIC0gMTAwZHZoKSkgfVxuICAgIH1cbiAgICBAbWVkaWEgKG1heC13aWR0aDogNDRyZW0pIHtcbiAgICAgIC5zdHVkeS1jb2x1bW5zIHsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiAxZnIgNGZyIDFmciB9XG4gICAgfVxuICB9XG59XG5cbi8qIFByZXZpZXcgbGF5b3V0ICovXG4qIHsgYm94LXNpemluZzogYm9yZGVyLWJveCB9XG46cm9vdCB7IC0taW5rOiAjMTEyZTI5OyAtLXBhcGVyOiAjZjdmNGU5OyAtLWxpbWU6ICNjN2Y4Nzk7IC0tbW9ubzogbW9ub3NwYWNlIH1cbmJvZHkgeyBjb2xvcjogdmFyKC0taW5rKTsgYmFja2dyb3VuZDogdmFyKC0tcGFwZXIpIH1cbmgxLCBoMywgZmlndXJlLCBwLCBvbCB7IG1hcmdpbjogMDsgcGFkZGluZzogMCB9XG4uaGludCB7IHBhZGRpbmc6IDFyZW07IHRleHQtYWxpZ246IGNlbnRlciB9XG5ib2R5IHsgcGFkZGluZy1ib3R0b206IDI1c3ZoIH1cblxuLyogVGhlIGNvbXBhY3QgZWRpdG9yIHVzZXMgQ1NTIGxhbmRzY2FwZXMgaW4gcGxhY2Ugb2YgZXh0ZXJuYWwgYXJ0d29yay4gKi9cbmltZyB7XG4gIGJhY2tncm91bmQ6XG4gICAgbGluZWFyLWdyYWRpZW50KDE4ZGVnLCAjMTYzYzM3IDI4JSwgdHJhbnNwYXJlbnQgMjguMiUpLFxuICAgIGxpbmVhci1ncmFkaWVudCgtMzRkZWcsIHZhcigtLXJpZGdlLCAjNDA4MTdiKSAzOSUsIHRyYW5zcGFyZW50IDM5LjIlKSxcbiAgICByYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDM0JSA0MSUsICNmZmViYWMgMCAxMyUsIHRyYW5zcGFyZW50IDEzLjMlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQodmFyKC0tc2t5LCAjZWY5ODkzKSwgI2ZmYzM4MiA2NiUsICMzMjZiNzcgNjYlKTtcbn1cbltkYXRhLXByaW50PVwibWFyc2hcIl0sIC5tYXJzaCB7IC0tc2t5OiAjODBjNGI4OyAtLXJpZGdlOiAjMmY4ODgwIH1cbi5kdW5lcyB7IC0tc2t5OiAjZWI5MjYzOyAtLXJpZGdlOiAjYzM2MjM5IH1cbi5waW5lcyB7IC0tc2t5OiAjZDNkZDk0OyAtLXJpZGdlOiAjNTQ4MDU0IH1cbi5mYWxscyB7IC0tc2t5OiAjYTdkOGY4OyAtLXJpZGdlOiAjNTI3M2E1IH1cbltkYXRhLXByaW50PVwiZHVza1wiXSwgLmR1c2sgeyAtLXNreTogIzZiNjE5OTsgLS1yaWRnZTogIzU0NDc3NiB9XG4ifQ" referrerpolicy="no-referrer">Edit in Playground ↗</a>
-  <p class="edit-note">The editor uses simplified artwork. Use <strong>Copy link</strong> there to share your edits.</p>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBkb3duIHRvIHNlZSB0aGUgb3V0ZXIgY29sdW1ucyByZXZlcnNlLiBTd2l0Y2ggTW90aW9uIG9mZiBpbiBTZXR0aW5ncyB0byBjb21wYXJlLjwvcD5cbjxkaXYgY2xhc3M9XCJzdHVkeS1jb2x1bW5zXCIgZGF0YS1zY3JvbGw9XCJyZXZlcnNlLWNvbHVtbnNcIj5cbiAgPGRpdiBjbGFzcz1cInN0dWR5LWNvbHVtbnMtZWRnZVwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPlxuICAgIDxpbWcgZGF0YS1lYWNoPVwicHJpbnQgb2YgcHJpbnRzXCIgZGF0YS1wcmludD1cInt7IHByaW50LnNsdWcgfX1cIiBzcmM9XCJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzQnIGhlaWdodD0nMycvJTNFXCIgYWx0PVwiXCIgd2lkdGg9XCI5NjBcIiBoZWlnaHQ9XCI3MjBcIj5cbiAgPC9kaXY-XG4gIDxkaXYgY2xhc3M9XCJzdHVkeS1jb2x1bW5zLW1haW5cIj5cbiAgICA8ZmlndXJlIGRhdGEtZWFjaD1cInByaW50IG9mIHByaW50c1wiPlxuICAgICAgPGltZyBkYXRhLXByaW50PVwie3sgcHJpbnQuc2x1ZyB9fVwiIHNyYz1cImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nNCcgaGVpZ2h0PSczJy8lM0VcIiBhbHQ9XCJcIiB3aWR0aD1cIjk2MFwiIGhlaWdodD1cIjcyMFwiPlxuICAgICAgPGZpZ2NhcHRpb24-PHNwYW4-e3sgcHJpbnQubm8gfX08L3NwYW4-e3sgcHJpbnQudGl0bGUgfX08L2ZpZ2NhcHRpb24-XG4gICAgPC9maWd1cmU-XG4gIDwvZGl2PlxuICA8ZGl2IGNsYXNzPVwic3R1ZHktY29sdW1ucy1lZGdlXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI-XG4gICAgPGltZyBkYXRhLWVhY2g9XCJwcmludCBvZiBwcmludHNcIiBkYXRhLXByaW50PVwie3sgcHJpbnQuc2x1ZyB9fVwiIHNyYz1cImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nNCcgaGVpZ2h0PSczJy8lM0VcIiBhbHQ9XCJcIiB3aWR0aD1cIjk2MFwiIGhlaWdodD1cIjcyMFwiPlxuICA8L2Rpdj5cbjwvZGl2PlxuIiwiZGF0YSI6IntcbiAgXCJwcmludHNcIjogW1xuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZGF3blwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkZpcnN0IGxpZ2h0XCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMlwiLFxuICAgICAgXCJzbHVnXCI6IFwibWFyc2hcIixcbiAgICAgIFwidGl0bGVcIjogXCJTdGlsbCB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDNcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1bmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiV2luZCBsaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDRcIixcbiAgICAgIFwic2x1Z1wiOiBcInBpbmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiSW4gdGhlIHBpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZmFsbHNcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaGl0ZSB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDZcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1c2tcIixcbiAgICAgIFwidGl0bGVcIjogXCJUaGUgbGF0ZSB0aWRlXCJcbiAgICB9XG4gIF1cbn0iLCJjc3MiOiIuc3R1ZHktY29sdW1ucyB7XG4gIC0tZ2FwOiBjbGFtcCguNXJlbSwgMS42dncsIDEuNXJlbSk7XG4gIGRpc3BsYXk6IGdyaWQ7XG4gIGdyaWQtdGVtcGxhdGUtY29sdW1uczogMWZyIDJmciAxZnI7XG4gIGdhcDogdmFyKC0tZ2FwKTtcbn1cbi5zdHVkeS1jb2x1bW5zLW1haW4geyBkaXNwbGF5OiBncmlkOyBtaW4td2lkdGg6IDA7IGdhcDogdmFyKC0tZ2FwKSB9XG4uc3R1ZHktY29sdW1ucyBpbWcgeyBkaXNwbGF5OiBibG9jazsgd2lkdGg6IDEwMCU7IGhlaWdodDogYXV0bzsgb2JqZWN0LWZpdDogY292ZXIgfVxuLnN0dWR5LWNvbHVtbnMtbWFpbiBpbWcgeyBtaW4taGVpZ2h0OiAyNnN2aCB9XG4uc3R1ZHktY29sdW1ucy1lZGdlIHtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxleC1kaXJlY3Rpb246IGNvbHVtbi1yZXZlcnNlO1xuICBtaW4td2lkdGg6IDA7XG4gIGdhcDogdmFyKC0tZ2FwKTtcbn1cbi5zdHVkeS1jb2x1bW5zLWVkZ2UgaW1nIHsgZmxleDogMSAxIDA7IG1pbi1oZWlnaHQ6IDA7IGhlaWdodDogMDsgb2JqZWN0LXBvc2l0aW9uOiAyNSUgNTAlIH1cbi5zdHVkeS1jb2x1bW5zLWVkZ2U6bGFzdC1jaGlsZCBpbWcgeyBvYmplY3QtcG9zaXRpb246IDc1JSA1MCUgfVxuLnN0dWR5LWNvbHVtbnMtZWRnZTpmaXJzdC1jaGlsZCBpbWc6Zmlyc3QtY2hpbGQgeyBvcmRlcjogMSB9XG4uc3R1ZHktY29sdW1ucy1lZGdlOmxhc3QtY2hpbGQgaW1nOmxhc3QtY2hpbGQgeyBvcmRlcjogLTEgfVxuLnN0dWR5LWNvbHVtbnMgZmlnY2FwdGlvbiB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGFsaWduLWl0ZW1zOiBiYXNlbGluZTtcbiAgZ2FwOiAuNzVyZW07XG4gIHBhZGRpbmctYmxvY2s6IC43NXJlbTtcbiAgZm9udC1zaXplOiBjbGFtcCgxcmVtLCAydncsIDEuNzVyZW0pO1xuICBsZXR0ZXItc3BhY2luZzogLS4wMzVlbTtcbn1cbi5zdHVkeS1jb2x1bW5zIHNwYW4geyBmb250OiAuNzVyZW0gdmFyKC0tbW9ubykgfVxuQG1lZGlhIChtYXgtd2lkdGg6IDQ0cmVtKSB7XG4gIC5zdHVkeS1jb2x1bW5zIHsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiAxZnIgNGZyIDFmciB9XG59XG5cbi8qIFByZXZpZXcgbGF5b3V0ICovXG4qIHsgYm94LXNpemluZzogYm9yZGVyLWJveCB9XG46cm9vdCB7IC0taW5rOiAjMTEyZTI5OyAtLXBhcGVyOiAjZjdmNGU5OyAtLWxpbWU6ICNjN2Y4Nzk7IC0tbW9ubzogbW9ub3NwYWNlIH1cbmJvZHkgeyBjb2xvcjogdmFyKC0taW5rKTsgYmFja2dyb3VuZDogdmFyKC0tcGFwZXIpIH1cbmgxLCBoMywgZmlndXJlLCBwLCBvbCwgaGdyb3VwIHsgbWFyZ2luOiAwOyBwYWRkaW5nOiAwIH1cbi5oaW50IHsgcGFkZGluZzogMXJlbTsgdGV4dC1hbGlnbjogY2VudGVyOyB0ZXh0LXdyYXA6IGJhbGFuY2UgfVxuXG5ib2R5IHsgcGFkZGluZy1ib3R0b206IDI1c3ZoIH1cblxuLyogQ29tcGFjdCBsYW5kc2NhcGVzIGZvciB0aGUgc2VsZi1jb250YWluZWQgcHJldmlldy4gKi9cbmltZyB7XG4gIGJhY2tncm91bmQ6XG4gICAgbGluZWFyLWdyYWRpZW50KDE4ZGVnLCAjMTYzYzM3IDI4JSwgdHJhbnNwYXJlbnQgMjguMiUpLFxuICAgIGxpbmVhci1ncmFkaWVudCgtMzRkZWcsIHZhcigtLXJpZGdlLCAjNDA4MTdiKSAzOSUsIHRyYW5zcGFyZW50IDM5LjIlKSxcbiAgICByYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDM0JSA0MSUsICNmZmViYWMgMCAxMyUsIHRyYW5zcGFyZW50IDEzLjMlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQodmFyKC0tc2t5LCAjZWY5ODkzKSwgI2ZmYzM4MiA2NiUsICMzMjZiNzcgNjYlKTtcbn1cbltkYXRhLXByaW50PVwibWFyc2hcIl0geyAtLXNreTogIzgwYzRiODsgLS1yaWRnZTogIzJmODg4MCB9XG5bZGF0YS1wcmludD1cImR1bmVzXCJdIHsgLS1za3k6ICNlYjkyNjM7IC0tcmlkZ2U6ICNjMzYyMzkgfVxuW2RhdGEtcHJpbnQ9XCJwaW5lc1wiXSB7IC0tc2t5OiAjZDNkZDk0OyAtLXJpZGdlOiAjNTQ4MDU0IH1cbltkYXRhLXByaW50PVwiZmFsbHNcIl0geyAtLXNreTogI2E3ZDhmODsgLS1yaWRnZTogIzUyNzNhNSB9XG5bZGF0YS1wcmludD1cImR1c2tcIl0geyAtLXNreTogIzZiNjE5OTsgLS1yaWRnZTogIzU0NDc3NiB9IiwibW90aW9uIjp0cnVlfQ" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">Toggle <strong>Settings → Motion</strong> to compare. <strong>Copy link</strong> saves your setting and edits. The editor uses simplified artwork.</p>
   </div>
   <div class="stage">
 
@@ -220,7 +204,7 @@
   </div>
 
 
-  <div class="study-columns">
+  <div class="study-columns" data-scroll="reverse-columns">
   <div class="study-columns-edge" aria-hidden="true">
     <img src="/demos/kiem-scroll/prints/dawn.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/marsh.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/dunes.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/pines.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/falls.svg" alt="" width="960" height="720"><img src="/demos/kiem-scroll/prints/dusk.svg" alt="" width="960" height="720">
   </div>

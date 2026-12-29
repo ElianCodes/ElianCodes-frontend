@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>A scroll-driven timeline · Kiem Motion</title>
-    <meta name="description" content="Scroll from sunrise to dusk. Inspect how a timeline combines two Kiem presets with hand-written CSS.">
+    <meta name="description" content="Scroll from sunrise to dusk. Watch the dots fill as each entry rises into place. Inspect all three Motion presets in the playground.">
     <link rel="canonical" href="https://www.elian.codes/demos/kiem-scroll/timeline/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Elian Codes">
     <meta property="og:title" content="A scroll-driven timeline · Kiem Motion">
-    <meta property="og:description" content="Scroll from sunrise to dusk. Inspect how a timeline combines two Kiem presets with hand-written CSS.">
+    <meta property="og:description" content="Scroll from sunrise to dusk. Watch the dots fill as each entry rises into place. Inspect all three Motion presets in the playground.">
     <meta property="og:url" content="https://www.elian.codes/demos/kiem-scroll/timeline/">
     <meta property="og:image" content="https://www.elian.codes/v1/generate/og/kiem-scroll/timeline.png">
     <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
     <style>
 .field-notes { width: min(91%, 54rem); margin: 2rem auto 0; list-style: none }
 .field-notes li { position: relative; border-left: 1px solid #6c8376; padding: .5rem 0 4.5rem clamp(2rem, 6vw, 4rem) }
-.field-notes li::before {
-  content: "";
+.field-notes .milestone {
+  --kiem-milestone-from: var(--paper);
   position: absolute;
   left: -.58rem;
   top: .7rem;
@@ -37,16 +37,6 @@
 .field-notes p { max-width: 36ch; margin-top: .75rem }
 .final-print { width: min(91%, 54rem); margin-inline: auto }
 .final-print img { display: block; width: 100%; height: auto }
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-range: contain 10% contain 45%) and (animation-timeline: view()) {
-    .field-notes li::before {
-      animation: note-arrive auto linear backwards;
-      animation-timeline: view();
-      animation-range: contain 10% contain 45%;
-    }
-    @keyframes note-arrive { from { background: var(--paper); scale: .65 } }
-  }
-}
 </style>
   <meta name="generator" content="Kiem (experimental Motion prototype)">
   <style>
@@ -61,6 +51,23 @@
       animation-duration: auto;
       animation-timeline: view();
       animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: contain 10% contain 45%) {
+    @keyframes kiem-scroll-milestone {
+      from {
+        background-color: var(--kiem-milestone-from, transparent);
+        scale: var(--kiem-milestone-scale, .65);
+      }
+    }
+    span[data-scroll="milestone"]:not(:target, :focus-within, :has(:target)) {
+      display: inline-block;
+      animation: kiem-scroll-milestone auto linear backwards;
+      animation-timeline: view();
+      animation-range: contain 10% contain 45%;
     }
   }
 }
@@ -92,7 +99,7 @@
   <section class="study" id="timeline" aria-labelledby="heading-timeline">
   <div class="legend">
     <div>
-      <p class="eyebrow">Study 10 <span> / </span> 973 B Motion CSS</p>
+      <p class="eyebrow">Study 10 <span> / </span> 1,570 B Motion CSS</p>
       <h2 id="heading-timeline">A day in the field</h2>
     </div>
     <div class="instructions">
@@ -106,7 +113,7 @@
   <details class="source">
     <summary>View source</summary>
     <div class="source-body">
-      <p>The two original Kiem presets handle the entries and final print. A separate range times each dot on the line.</p>
+      <p>Each decorative dot uses milestone. The text follows its own fade-up timeline and the final print uses zoom-in. The label stays readable while the dot fills in.</p>
       <div class="references">
         <span>Bramus</span>
         <a href="https://scroll-driven-animations.style/demos/baseline-newly-available/css/">Road to Baseline ↗</a>
@@ -116,6 +123,7 @@
           <h3>Timeline.kiem</h3>
           <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">ol</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;field-notes&quot;</span><span class="tok-operator">&gt;</span>
   <span class="tok-operator">&lt;</span><span class="tok-tag">li</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;milestone&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;milestone&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;fade-up&quot;</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.time }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span>
@@ -129,8 +137,31 @@
 </code></pre>
         </div>
         <div>
-          <h3>Generated by Kiem · 973 B Motion CSS</h3>
-          <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+          <h3>timeline.css · 757 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.field-notes</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">91%</span>, <span class="tok-number">54rem</span>); <span class="tok-attr">margin</span>: <span class="tok-number">2rem</span> auto <span class="tok-number">0</span>; <span class="tok-attr">list-style</span>: none }
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">li</span> { <span class="tok-attr">position</span>: relative; <span class="tok-attr">border-left</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#6c8376</span>; <span class="tok-attr">padding</span>: .<span class="tok-number">5rem</span> <span class="tok-number">0</span> <span class="tok-number">4.5rem</span> <span class="tok-function">clamp</span>(<span class="tok-number">2rem</span>, <span class="tok-number">6vw</span>, <span class="tok-number">4rem</span>) }
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">.milestone</span> {
+  <span class="tok-attr">--kiem-milestone-from</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">left</span>: -.<span class="tok-number">58rem</span>;
+  <span class="tok-attr">top</span>: .<span class="tok-number">7rem</span>;
+  <span class="tok-attr">width</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">height</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+  <span class="tok-attr">border</span>: <span class="tok-number">1px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+  <span class="tok-attr">border-radius</span>: <span class="tok-number">100%</span>;
+}
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">span</span> { <span class="tok-attr">font</span>: .<span class="tok-number">9rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>) }
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">h3</span> { <span class="tok-attr">font</span>: italic <span class="tok-function">clamp</span>(<span class="tok-number">2.2rem</span>, <span class="tok-number">5vw</span>, <span class="tok-number">4rem</span>)/<span class="tok-number">1.2</span> Georgia, serif; <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">04em</span> }
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">p</span> { <span class="tok-attr">max-width</span>: <span class="tok-number">36ch</span>; <span class="tok-attr">margin-top</span>: .<span class="tok-number">75rem</span> }
+<span class="tok-tag">.final-print</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">91%</span>, <span class="tok-number">54rem</span>); <span class="tok-attr">margin-inline</span>: auto }
+<span class="tok-tag">.final-print</span> <span class="tok-tag">img</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto }
+</code></pre>
+        </div>
+      </div>
+      <details class="generated">
+        <summary>How Kiem does it · 1,570 B Motion CSS</summary>
+        <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
 <span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
   <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>) {
     <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-fade-up</span> {
@@ -141,6 +172,23 @@
       <span class="tok-attr">animation-duration</span>: auto;
       <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
       <span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>;
+    }
+  }
+}
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: contain <span class="tok-number">10%</span> contain <span class="tok-number">45%</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-milestone</span> {
+      <span class="tok-tag">from</span> {
+        <span class="tok-attr">background-color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-milestone-from</span>, transparent);
+        <span class="tok-attr">scale</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-milestone-scale</span>, .<span class="tok-number">65</span>);
+      }
+    }
+    span[data-scroll=<span class="tok-string">&quot;milestone&quot;</span>]:<span class="tok-function">not</span>(:target, :focus-within, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">display</span>: inline-block;
+      <span class="tok-attr">animation</span>: kiem-scroll-milestone auto linear backwards;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+      <span class="tok-attr">animation-range</span>: contain <span class="tok-number">10%</span> contain <span class="tok-number">45%</span>;
     }
   }
 }
@@ -160,44 +208,11 @@
 }
 }
 </code></pre>
-        </div>
-        <div>
-          <h3>timeline.css · 1,136 B authored CSS</h3>
-          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.field-notes</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">91%</span>, <span class="tok-number">54rem</span>); <span class="tok-attr">margin</span>: <span class="tok-number">2rem</span> auto <span class="tok-number">0</span>; <span class="tok-attr">list-style</span>: none }
-<span class="tok-tag">.field-notes</span> <span class="tok-tag">li</span> { <span class="tok-attr">position</span>: relative; <span class="tok-attr">border-left</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#6c8376</span>; <span class="tok-attr">padding</span>: .<span class="tok-number">5rem</span> <span class="tok-number">0</span> <span class="tok-number">4.5rem</span> <span class="tok-function">clamp</span>(<span class="tok-number">2rem</span>, <span class="tok-number">6vw</span>, <span class="tok-number">4rem</span>) }
-<span class="tok-tag">.field-notes</span> <span class="tok-attr">li</span>::<span class="tok-tag">before</span> {
-  <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
-  <span class="tok-attr">position</span>: absolute;
-  <span class="tok-attr">left</span>: -.<span class="tok-number">58rem</span>;
-  <span class="tok-attr">top</span>: .<span class="tok-number">7rem</span>;
-  <span class="tok-attr">width</span>: <span class="tok-number">1rem</span>;
-  <span class="tok-attr">height</span>: <span class="tok-number">1rem</span>;
-  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
-  <span class="tok-attr">border</span>: <span class="tok-number">1px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
-  <span class="tok-attr">border-radius</span>: <span class="tok-number">100%</span>;
-}
-<span class="tok-tag">.field-notes</span> <span class="tok-tag">span</span> { <span class="tok-attr">font</span>: .<span class="tok-number">9rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>) }
-<span class="tok-tag">.field-notes</span> <span class="tok-tag">h3</span> { <span class="tok-attr">font</span>: italic <span class="tok-function">clamp</span>(<span class="tok-number">2.2rem</span>, <span class="tok-number">5vw</span>, <span class="tok-number">4rem</span>)/<span class="tok-number">1.2</span> Georgia, serif; <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">04em</span> }
-<span class="tok-tag">.field-notes</span> <span class="tok-tag">p</span> { <span class="tok-attr">max-width</span>: <span class="tok-number">36ch</span>; <span class="tok-attr">margin-top</span>: .<span class="tok-number">75rem</span> }
-<span class="tok-tag">.final-print</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">91%</span>, <span class="tok-number">54rem</span>); <span class="tok-attr">margin-inline</span>: auto }
-<span class="tok-tag">.final-print</span> <span class="tok-tag">img</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto }
-<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-range</span>: contain <span class="tok-number">10%</span> contain <span class="tok-number">45%</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) {
-    <span class="tok-tag">.field-notes</span> <span class="tok-attr">li</span>::<span class="tok-tag">before</span> {
-      <span class="tok-attr">animation</span>: note-arrive auto linear backwards;
-      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
-      <span class="tok-attr">animation-range</span>: contain <span class="tok-number">10%</span> contain <span class="tok-number">45%</span>;
-    }
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">note-arrive</span> { <span class="tok-tag">from</span> { <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>); <span class="tok-attr">scale</span>: .<span class="tok-number">65</span> } }
-  }
-}
-</code></pre>
-        </div>
-      </div>
+      </details>
     </div>
   </details>
-  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBkb3duIHRvIGZvbGxvdyB0aGUgcHJpbnRzIGZyb20gZGF3biB0byBkdXNrLjwvcD5cbjxvbCBjbGFzcz1cImZpZWxkLW5vdGVzXCI-XG4gIDxsaSBkYXRhLWVhY2g9XCJwcmludCBvZiBwcmludHNcIj5cbiAgICA8ZGl2IGRhdGEtc2Nyb2xsPVwiZmFkZS11cFwiPlxuICAgICAgPHNwYW4-e3sgcHJpbnQudGltZSB9fTwvc3Bhbj5cbiAgICAgIDxoMz57eyBwcmludC50aXRsZSB9fTwvaDM-XG4gICAgICA8cD57eyBwcmludC5ub3RlIH19PC9wPlxuICAgIDwvZGl2PlxuICA8L2xpPlxuPC9vbD5cbjxmaWd1cmUgY2xhc3M9XCJmaW5hbC1wcmludFwiIGRhdGEtc2Nyb2xsPVwiem9vbS1pblwiPlxuICA8aW1nIHNyYz1cImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nNCcgaGVpZ2h0PSczJy8lM0VcIiBkYXRhLXByaW50PVwiZHVza1wiIGFsdD1cIlwiIHdpZHRoPVwiOTYwXCIgaGVpZ2h0PVwiNzIwXCI-XG48L2ZpZ3VyZT5cbiIsImRhdGEiOiJ7XG4gIFwicHJpbnRzXCI6IFtcbiAgICB7XG4gICAgICBcInRpbWVcIjogXCIwNTozNVwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkZpcnN0IGxpZ2h0XCIsXG4gICAgICBcIm5vdGVcIjogXCJXZSB0b29rIHRoZSBoaWdoIHBhc3Mgd2hpbGUgdGhlIHNoYWRvd3Mgc3RpbGwgaGVsZCBhIHRyYWNlIG9mIGJsdWUuXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwidGltZVwiOiBcIjA3OjEwXCIsXG4gICAgICBcInRpdGxlXCI6IFwiU3RpbGwgd2F0ZXJcIixcbiAgICAgIFwibm90ZVwiOiBcIkEgaGVyb24gd2FkZWQgaW50byB0aGUgcmVlZHMuIFdlIHdhdGNoZWQgdGhlIHdhdGVyIHNtb290aCBpdHNlbGYgb3V0IGJlaGluZCBpdC5cIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJ0aW1lXCI6IFwiMTA6NDVcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaW5kIGxpbmVzXCIsXG4gICAgICBcIm5vdGVcIjogXCJUaGUgd2luZCBlcmFzZWQgb3VyIGZvb3RwcmludHMgYWxtb3N0IGFzIHF1aWNrbHkgYXMgd2UgbGVmdCB0aGVtLlwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcInRpbWVcIjogXCIxMzoyMFwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkluIHRoZSBwaW5lc1wiLFxuICAgICAgXCJub3RlXCI6IFwiTWlzdCBzZXR0bGVkIGJldHdlZW4gdGhlIHRydW5rcy4gRWFjaCByaWRnZSB3YXMgb25lIHNoYWRlIGxpZ2h0ZXIgdGhhbiB0aGUgbGFzdC5cIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJ0aW1lXCI6IFwiMTY6NDBcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaGl0ZSB3YXRlclwiLFxuICAgICAgXCJub3RlXCI6IFwiQXQgdGhlIGZvb3Qgb2YgdGhlIGZhbGxzLCB0aGUgc3ByYXkgY2F1Z2h0IHRoZSBsYXN0IGRpcmVjdCBsaWdodC5cIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJ0aW1lXCI6IFwiMjE6MTVcIixcbiAgICAgIFwidGl0bGVcIjogXCJUaGUgbGF0ZSB0aWRlXCIsXG4gICAgICBcIm5vdGVcIjogXCJXZSBwdWxsZWQgdGhlIGJvYXQgYXNob3JlLiBUaGUgdGlkZSBsZWZ0IGEgc2lsdmVyIGxpbmUgb24gdGhlIHNhbmQuXCJcbiAgICB9XG4gIF1cbn0iLCJjc3MiOiIvKiBNb3Rpb24gQ1NTIGZyb20gdGhlIEtpZW0gcHJvdG90eXBlLCBpbmNsdWRlZCBkaXJlY3RseSBmb3IgYWxwaGEuNi4gKi9cbkBsYXllciBraWVtLW1vdGlvbiB7XG5AbWVkaWEgc2NyZWVuIGFuZCAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogbm8tcHJlZmVyZW5jZSkge1xuICBAc3VwcG9ydHMgKGFuaW1hdGlvbi10aW1lbGluZTogdmlldygpKSBhbmQgKGFuaW1hdGlvbi1yYW5nZTogZW50cnkgMCUgZW50cnkgNjUlKSB7XG4gICAgQGtleWZyYW1lcyBraWVtLXNjcm9sbC1mYWRlLXVwIHtcbiAgICAgIGZyb20geyBvcGFjaXR5OiAuNTU7IHRyYW5zbGF0ZTogMCAxcmVtOyB9XG4gICAgfVxuICAgIFtkYXRhLXNjcm9sbD1cImZhZGUtdXBcIl06bm90KDpmb2N1cy13aXRoaW4sIDp0YXJnZXQsIDpoYXMoOnRhcmdldCkpIHtcbiAgICAgIGFuaW1hdGlvbjoga2llbS1zY3JvbGwtZmFkZS11cCBsaW5lYXIgYmFja3dhcmRzO1xuICAgICAgYW5pbWF0aW9uLWR1cmF0aW9uOiBhdXRvO1xuICAgICAgYW5pbWF0aW9uLXRpbWVsaW5lOiB2aWV3KCk7XG4gICAgICBhbmltYXRpb24tcmFuZ2U6IGVudHJ5IDAlIGVudHJ5IDY1JTtcbiAgICB9XG4gIH1cbn1cblxuQG1lZGlhIHNjcmVlbiBhbmQgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IG5vLXByZWZlcmVuY2UpIHtcbiAgQHN1cHBvcnRzIChhbmltYXRpb24tdGltZWxpbmU6IHZpZXcoKSkgYW5kIChhbmltYXRpb24tcmFuZ2U6IGVudHJ5IDAlIGVudHJ5IDY1JSkge1xuICAgIEBrZXlmcmFtZXMga2llbS1zY3JvbGwtem9vbS1pbiB7XG4gICAgICBmcm9tIHsgc2NhbGU6IC45MjsgfVxuICAgIH1cbiAgICBbZGF0YS1zY3JvbGw9XCJ6b29tLWluXCJdOm5vdCg6Zm9jdXMtd2l0aGluLCA6dGFyZ2V0LCA6aGFzKDp0YXJnZXQpKSB7XG4gICAgICBhbmltYXRpb246IGtpZW0tc2Nyb2xsLXpvb20taW4gbGluZWFyIGJhY2t3YXJkcztcbiAgICAgIGFuaW1hdGlvbi1kdXJhdGlvbjogYXV0bztcbiAgICAgIGFuaW1hdGlvbi10aW1lbGluZTogdmlldygpO1xuICAgICAgYW5pbWF0aW9uLXJhbmdlOiBlbnRyeSAwJSBlbnRyeSA2NSU7XG4gICAgfVxuICB9XG59XG59XG5cbi5maWVsZC1ub3RlcyB7IHdpZHRoOiBtaW4oOTElLCA1NHJlbSk7IG1hcmdpbjogMnJlbSBhdXRvIDA7IGxpc3Qtc3R5bGU6IG5vbmUgfVxuLmZpZWxkLW5vdGVzIGxpIHsgcG9zaXRpb246IHJlbGF0aXZlOyBib3JkZXItbGVmdDogMXB4IHNvbGlkICM2YzgzNzY7IHBhZGRpbmc6IC41cmVtIDAgNC41cmVtIGNsYW1wKDJyZW0sIDZ2dywgNHJlbSkgfVxuLmZpZWxkLW5vdGVzIGxpOjpiZWZvcmUge1xuICBjb250ZW50OiBcIlwiO1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIGxlZnQ6IC0uNThyZW07XG4gIHRvcDogLjdyZW07XG4gIHdpZHRoOiAxcmVtO1xuICBoZWlnaHQ6IDFyZW07XG4gIGJhY2tncm91bmQ6IHZhcigtLWxpbWUpO1xuICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1pbmspO1xuICBib3JkZXItcmFkaXVzOiAxMDAlO1xufVxuLmZpZWxkLW5vdGVzIHNwYW4geyBmb250OiAuOXJlbSB2YXIoLS1tb25vKSB9XG4uZmllbGQtbm90ZXMgaDMgeyBmb250OiBpdGFsaWMgY2xhbXAoMi4ycmVtLCA1dncsIDRyZW0pLzEuMiBHZW9yZ2lhLCBzZXJpZjsgbGV0dGVyLXNwYWNpbmc6IC0uMDRlbSB9XG4uZmllbGQtbm90ZXMgcCB7IG1heC13aWR0aDogMzZjaDsgbWFyZ2luLXRvcDogLjc1cmVtIH1cbi5maW5hbC1wcmludCB7IHdpZHRoOiBtaW4oOTElLCA1NHJlbSk7IG1hcmdpbi1pbmxpbmU6IGF1dG8gfVxuLmZpbmFsLXByaW50IGltZyB7IGRpc3BsYXk6IGJsb2NrOyB3aWR0aDogMTAwJTsgaGVpZ2h0OiBhdXRvIH1cbkBtZWRpYSBzY3JlZW4gYW5kIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7XG4gIEBzdXBwb3J0cyAoYW5pbWF0aW9uLXJhbmdlOiBjb250YWluIDEwJSBjb250YWluIDQ1JSkgYW5kIChhbmltYXRpb24tdGltZWxpbmU6IHZpZXcoKSkge1xuICAgIC5maWVsZC1ub3RlcyBsaTo6YmVmb3JlIHtcbiAgICAgIGFuaW1hdGlvbjogbm90ZS1hcnJpdmUgYXV0byBsaW5lYXIgYmFja3dhcmRzO1xuICAgICAgYW5pbWF0aW9uLXRpbWVsaW5lOiB2aWV3KCk7XG4gICAgICBhbmltYXRpb24tcmFuZ2U6IGNvbnRhaW4gMTAlIGNvbnRhaW4gNDUlO1xuICAgIH1cbiAgICBAa2V5ZnJhbWVzIG5vdGUtYXJyaXZlIHsgZnJvbSB7IGJhY2tncm91bmQ6IHZhcigtLXBhcGVyKTsgc2NhbGU6IC42NSB9IH1cbiAgfVxufVxuXG4vKiBQcmV2aWV3IGxheW91dCAqL1xuKiB7IGJveC1zaXppbmc6IGJvcmRlci1ib3ggfVxuOnJvb3QgeyAtLWluazogIzExMmUyOTsgLS1wYXBlcjogI2Y3ZjRlOTsgLS1saW1lOiAjYzdmODc5OyAtLW1vbm86IG1vbm9zcGFjZSB9XG5ib2R5IHsgY29sb3I6IHZhcigtLWluayk7IGJhY2tncm91bmQ6IHZhcigtLXBhcGVyKSB9XG5oMSwgaDMsIGZpZ3VyZSwgcCwgb2wgeyBtYXJnaW46IDA7IHBhZGRpbmc6IDAgfVxuLmhpbnQgeyBwYWRkaW5nOiAxcmVtOyB0ZXh0LWFsaWduOiBjZW50ZXIgfVxuYm9keSB7IHBhZGRpbmctYm90dG9tOiA1NXN2aCB9XG4uaGludCB7IG1pbi1oZWlnaHQ6IDU1c3ZoOyBwYWRkaW5nLXRvcDogMThzdmggfVxuXG4vKiBUaGUgY29tcGFjdCBlZGl0b3IgdXNlcyBDU1MgbGFuZHNjYXBlcyBpbiBwbGFjZSBvZiBleHRlcm5hbCBhcnR3b3JrLiAqL1xuaW1nIHtcbiAgYmFja2dyb3VuZDpcbiAgICBsaW5lYXItZ3JhZGllbnQoMThkZWcsICMxNjNjMzcgMjglLCB0cmFuc3BhcmVudCAyOC4yJSksXG4gICAgbGluZWFyLWdyYWRpZW50KC0zNGRlZywgdmFyKC0tcmlkZ2UsICM0MDgxN2IpIDM5JSwgdHJhbnNwYXJlbnQgMzkuMiUpLFxuICAgIHJhZGlhbC1ncmFkaWVudChjaXJjbGUgYXQgMzQlIDQxJSwgI2ZmZWJhYyAwIDEzJSwgdHJhbnNwYXJlbnQgMTMuMyUpLFxuICAgIGxpbmVhci1ncmFkaWVudCh2YXIoLS1za3ksICNlZjk4OTMpLCAjZmZjMzgyIDY2JSwgIzMyNmI3NyA2NiUpO1xufVxuW2RhdGEtcHJpbnQ9XCJtYXJzaFwiXSwgLm1hcnNoIHsgLS1za3k6ICM4MGM0Yjg7IC0tcmlkZ2U6ICMyZjg4ODAgfVxuLmR1bmVzIHsgLS1za3k6ICNlYjkyNjM7IC0tcmlkZ2U6ICNjMzYyMzkgfVxuLnBpbmVzIHsgLS1za3k6ICNkM2RkOTQ7IC0tcmlkZ2U6ICM1NDgwNTQgfVxuLmZhbGxzIHsgLS1za3k6ICNhN2Q4Zjg7IC0tcmlkZ2U6ICM1MjczYTUgfVxuW2RhdGEtcHJpbnQ9XCJkdXNrXCJdLCAuZHVzayB7IC0tc2t5OiAjNmI2MTk5OyAtLXJpZGdlOiAjNTQ0Nzc2IH1cbiJ9" referrerpolicy="no-referrer">Edit in Playground ↗</a>
-  <p class="edit-note">The editor uses simplified artwork and the compiled Motion CSS. Use <strong>Copy link</strong> there to share your edits.</p>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBkb3duIHRvIGZvbGxvdyB0aGUgcHJpbnRzLiBSZW1vdmUgZGF0YS1zY3JvbGw9XCJtaWxlc3RvbmVcIiB0byBrZWVwIHRoZSBkb3RzIHN0aWxsLjwvcD5cbjxvbCBjbGFzcz1cImZpZWxkLW5vdGVzXCI-XG4gIDxsaSBkYXRhLWVhY2g9XCJwcmludCBvZiBwcmludHNcIj5cbiAgICA8c3BhbiBjbGFzcz1cIm1pbGVzdG9uZVwiIGRhdGEtc2Nyb2xsPVwibWlsZXN0b25lXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI-PC9zcGFuPlxuICAgIDxkaXYgZGF0YS1zY3JvbGw9XCJmYWRlLXVwXCI-XG4gICAgICA8c3Bhbj57eyBwcmludC50aW1lIH19PC9zcGFuPlxuICAgICAgPGgzPnt7IHByaW50LnRpdGxlIH19PC9oMz5cbiAgICAgIDxwPnt7IHByaW50Lm5vdGUgfX08L3A-XG4gICAgPC9kaXY-XG4gIDwvbGk-XG48L29sPlxuPGZpZ3VyZSBjbGFzcz1cImZpbmFsLXByaW50XCIgZGF0YS1zY3JvbGw9XCJ6b29tLWluXCI-XG4gIDxpbWcgc3JjPVwiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0JyBoZWlnaHQ9JzMnLyUzRVwiIGRhdGEtcHJpbnQ9XCJkdXNrXCIgYWx0PVwiXCIgd2lkdGg9XCI5NjBcIiBoZWlnaHQ9XCI3MjBcIj5cbjwvZmlndXJlPlxuIiwiZGF0YSI6IntcbiAgXCJwcmludHNcIjogW1xuICAgIHtcbiAgICAgIFwidGltZVwiOiBcIjA1OjM1XCIsXG4gICAgICBcInRpdGxlXCI6IFwiRmlyc3QgbGlnaHRcIixcbiAgICAgIFwibm90ZVwiOiBcIldlIHRvb2sgdGhlIGhpZ2ggcGFzcyB3aGlsZSB0aGUgc2hhZG93cyBzdGlsbCBoZWxkIGEgdHJhY2Ugb2YgYmx1ZS5cIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJ0aW1lXCI6IFwiMDc6MTBcIixcbiAgICAgIFwidGl0bGVcIjogXCJTdGlsbCB3YXRlclwiLFxuICAgICAgXCJub3RlXCI6IFwiQSBoZXJvbiB3YWRlZCBpbnRvIHRoZSByZWVkcy4gV2Ugd2F0Y2hlZCB0aGUgd2F0ZXIgc21vb3RoIGl0c2VsZiBvdXQgYmVoaW5kIGl0LlwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcInRpbWVcIjogXCIxMDo0NVwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIldpbmQgbGluZXNcIixcbiAgICAgIFwibm90ZVwiOiBcIlRoZSB3aW5kIGVyYXNlZCBvdXIgZm9vdHByaW50cyBhbG1vc3QgYXMgcXVpY2tseSBhcyB3ZSBsZWZ0IHRoZW0uXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwidGltZVwiOiBcIjEzOjIwXCIsXG4gICAgICBcInRpdGxlXCI6IFwiSW4gdGhlIHBpbmVzXCIsXG4gICAgICBcIm5vdGVcIjogXCJNaXN0IHNldHRsZWQgYmV0d2VlbiB0aGUgdHJ1bmtzLiBFYWNoIHJpZGdlIHdhcyBvbmUgc2hhZGUgbGlnaHRlciB0aGFuIHRoZSBsYXN0LlwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcInRpbWVcIjogXCIxNjo0MFwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIldoaXRlIHdhdGVyXCIsXG4gICAgICBcIm5vdGVcIjogXCJBdCB0aGUgZm9vdCBvZiB0aGUgZmFsbHMsIHRoZSBzcHJheSBjYXVnaHQgdGhlIGxhc3QgZGlyZWN0IGxpZ2h0LlwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcInRpbWVcIjogXCIyMToxNVwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIlRoZSBsYXRlIHRpZGVcIixcbiAgICAgIFwibm90ZVwiOiBcIldlIHB1bGxlZCB0aGUgYm9hdCBhc2hvcmUuIFRoZSB0aWRlIGxlZnQgYSBzaWx2ZXIgbGluZSBvbiB0aGUgc2FuZC5cIlxuICAgIH1cbiAgXVxufSIsImNzcyI6Ii5maWVsZC1ub3RlcyB7IHdpZHRoOiBtaW4oOTElLCA1NHJlbSk7IG1hcmdpbjogMnJlbSBhdXRvIDA7IGxpc3Qtc3R5bGU6IG5vbmUgfVxuLmZpZWxkLW5vdGVzIGxpIHsgcG9zaXRpb246IHJlbGF0aXZlOyBib3JkZXItbGVmdDogMXB4IHNvbGlkICM2YzgzNzY7IHBhZGRpbmc6IC41cmVtIDAgNC41cmVtIGNsYW1wKDJyZW0sIDZ2dywgNHJlbSkgfVxuLmZpZWxkLW5vdGVzIC5taWxlc3RvbmUge1xuICAtLWtpZW0tbWlsZXN0b25lLWZyb206IHZhcigtLXBhcGVyKTtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBsZWZ0OiAtLjU4cmVtO1xuICB0b3A6IC43cmVtO1xuICB3aWR0aDogMXJlbTtcbiAgaGVpZ2h0OiAxcmVtO1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1saW1lKTtcbiAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0taW5rKTtcbiAgYm9yZGVyLXJhZGl1czogMTAwJTtcbn1cbi5maWVsZC1ub3RlcyBzcGFuIHsgZm9udDogLjlyZW0gdmFyKC0tbW9ubykgfVxuLmZpZWxkLW5vdGVzIGgzIHsgZm9udDogaXRhbGljIGNsYW1wKDIuMnJlbSwgNXZ3LCA0cmVtKS8xLjIgR2VvcmdpYSwgc2VyaWY7IGxldHRlci1zcGFjaW5nOiAtLjA0ZW0gfVxuLmZpZWxkLW5vdGVzIHAgeyBtYXgtd2lkdGg6IDM2Y2g7IG1hcmdpbi10b3A6IC43NXJlbSB9XG4uZmluYWwtcHJpbnQgeyB3aWR0aDogbWluKDkxJSwgNTRyZW0pOyBtYXJnaW4taW5saW5lOiBhdXRvIH1cbi5maW5hbC1wcmludCBpbWcgeyBkaXNwbGF5OiBibG9jazsgd2lkdGg6IDEwMCU7IGhlaWdodDogYXV0byB9XG5cbi8qIFByZXZpZXcgbGF5b3V0ICovXG4qIHsgYm94LXNpemluZzogYm9yZGVyLWJveCB9XG46cm9vdCB7IC0taW5rOiAjMTEyZTI5OyAtLXBhcGVyOiAjZjdmNGU5OyAtLWxpbWU6ICNjN2Y4Nzk7IC0tbW9ubzogbW9ub3NwYWNlIH1cbmJvZHkgeyBjb2xvcjogdmFyKC0taW5rKTsgYmFja2dyb3VuZDogdmFyKC0tcGFwZXIpIH1cbmgxLCBoMywgZmlndXJlLCBwLCBvbCwgaGdyb3VwIHsgbWFyZ2luOiAwOyBwYWRkaW5nOiAwIH1cbi5oaW50IHsgcGFkZGluZzogMXJlbTsgdGV4dC1hbGlnbjogY2VudGVyOyB0ZXh0LXdyYXA6IGJhbGFuY2UgfVxuXG5ib2R5IHsgcGFkZGluZy1ib3R0b206IDY1c3ZoIH1cbi5oaW50IHsgbWluLWhlaWdodDogNTBzdmg7IHBhZGRpbmctdG9wOiAxNnN2aCB9XG5cbi8qIENvbXBhY3QgbGFuZHNjYXBlcyBmb3IgdGhlIHNlbGYtY29udGFpbmVkIHByZXZpZXcuICovXG5pbWcge1xuICBiYWNrZ3JvdW5kOlxuICAgIGxpbmVhci1ncmFkaWVudCgxOGRlZywgIzE2M2MzNyAyOCUsIHRyYW5zcGFyZW50IDI4LjIlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQoLTM0ZGVnLCB2YXIoLS1yaWRnZSwgIzQwODE3YikgMzklLCB0cmFuc3BhcmVudCAzOS4yJSksXG4gICAgcmFkaWFsLWdyYWRpZW50KGNpcmNsZSBhdCAzNCUgNDElLCAjZmZlYmFjIDAgMTMlLCB0cmFuc3BhcmVudCAxMy4zJSksXG4gICAgbGluZWFyLWdyYWRpZW50KHZhcigtLXNreSwgI2VmOTg5MyksICNmZmMzODIgNjYlLCAjMzI2Yjc3IDY2JSk7XG59XG5bZGF0YS1wcmludD1cImR1c2tcIl0geyAtLXNreTogIzZiNjE5OTsgLS1yaWRnZTogIzU0NDc3NiB9IiwibW90aW9uIjp0cnVlfQ" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">Toggle <strong>Settings → Motion</strong> to compare. <strong>Copy link</strong> saves your setting and edits. The editor uses simplified artwork.</p>
   </div>
   <div class="stage">
 
@@ -211,36 +226,42 @@
 
   <ol class="field-notes">
   <li>
+    <span class="milestone" data-scroll="milestone" aria-hidden="true"></span>
     <div data-scroll="fade-up">
       <span>05:35</span>
       <h3>First light</h3>
       <p>We took the high pass while the shadows still held a trace of blue.</p>
     </div>
   </li><li>
+    <span class="milestone" data-scroll="milestone" aria-hidden="true"></span>
     <div data-scroll="fade-up">
       <span>07:10</span>
       <h3>Still water</h3>
       <p>A heron waded into the reeds. We watched the water smooth itself out behind it.</p>
     </div>
   </li><li>
+    <span class="milestone" data-scroll="milestone" aria-hidden="true"></span>
     <div data-scroll="fade-up">
       <span>10:45</span>
       <h3>Wind lines</h3>
       <p>The wind erased our footprints almost as quickly as we left them.</p>
     </div>
   </li><li>
+    <span class="milestone" data-scroll="milestone" aria-hidden="true"></span>
     <div data-scroll="fade-up">
       <span>13:20</span>
       <h3>In the pines</h3>
       <p>Mist settled between the trunks. Each ridge was one shade lighter than the last.</p>
     </div>
   </li><li>
+    <span class="milestone" data-scroll="milestone" aria-hidden="true"></span>
     <div data-scroll="fade-up">
       <span>16:40</span>
       <h3>White water</h3>
       <p>At the foot of the falls, the spray caught the last direct light.</p>
     </div>
   </li><li>
+    <span class="milestone" data-scroll="milestone" aria-hidden="true"></span>
     <div data-scroll="fade-up">
       <span>21:15</span>
       <h3>The late tide</h3>

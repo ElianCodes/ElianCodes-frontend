@@ -20,28 +20,20 @@
     <link rel="stylesheet" href="/demos/kiem-scroll/demo.css">
     <style>
 .print-carousel {
-  --plates: 6;
+  --kiem-carousel-active: var(--lime);
   color: var(--ink);
   background: var(--paper);
   border: 1px solid currentColor;
 }
 
 .print-carousel__track {
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: inline mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--ink) var(--paper);
 }
 
 .print-carousel__plate {
-  flex: 0 0 100%;
-  min-width: 0;
-  margin: 0;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  scroll-snap-align: center;
   scroll-margin-block-start: 6rem;
 }
 
@@ -85,12 +77,12 @@
 }
 
 /* A different strip of printer's inks accompanies each impression. */
-.print-carousel__plate:nth-child(1) { --stock: #f6c2a9; --mid: #ff915f; --dark: #646197 }
-.print-carousel__plate:nth-child(2) { --stock: #bee5ce; --mid: #ffae39; --dark: #27847e }
-.print-carousel__plate:nth-child(3) { --stock: #ffdeb0; --mid: #ffb049; --dark: #c3432a }
-.print-carousel__plate:nth-child(4) { --stock: #c8e3be; --mid: #70a389; --dark: #286253 }
-.print-carousel__plate:nth-child(5) { --stock: #b0e8d7; --mid: #e4845f; --dark: #145961 }
-.print-carousel__plate:nth-child(6) { --stock: #dcd9ef; --mid: #ec969e; --dark: #453879 }
+.print-carousel__plate:nth-child(6n+1) { --stock: #f6c2a9; --mid: #ff915f; --dark: #646197 }
+.print-carousel__plate:nth-child(6n+2) { --stock: #bee5ce; --mid: #ffae39; --dark: #27847e }
+.print-carousel__plate:nth-child(6n+3) { --stock: #ffdeb0; --mid: #ffb049; --dark: #c3432a }
+.print-carousel__plate:nth-child(6n+4) { --stock: #c8e3be; --mid: #70a389; --dark: #286253 }
+.print-carousel__plate:nth-child(6n+5) { --stock: #b0e8d7; --mid: #e4845f; --dark: #145961 }
+.print-carousel__plate:nth-child(6n+6) { --stock: #dcd9ef; --mid: #ec969e; --dark: #453879 }
 
 .print-carousel__inks {
   width: min(100%, 10rem);
@@ -100,7 +92,8 @@
 
 .print-carousel__markers {
   display: grid;
-  grid-template-columns: repeat(var(--plates), 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   position: relative;
   isolation: isolate;
   border-top: 1px solid currentColor;
@@ -133,69 +126,85 @@
   .print-carousel__title { grid-row: 2; font-size: clamp(1.85rem, 7vw, 2.5rem) }
   .print-carousel__inks { grid-row: 1 / 3; grid-column: 2; width: clamp(4rem, 17vw, 6rem); aspect-ratio: 4 }
 }
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .print-carousel__track { scroll-behavior: smooth }
-
-  /* Each print drifts inside its own aperture as the plate crosses the track. */
-  @supports (view-timeline: --plate inline) and (animation-timeline: --plate) {
-    .print-carousel__plate { view-timeline: --plate inline }
-    .print-carousel__window img {
-      animation: print-carousel-pan auto linear both;
-      animation-timeline: --plate;
-    }
-    @keyframes print-carousel-pan {
-      from { transform: translateX(-8%) scale(1.17) }
-      to { transform: translateX(8%) scale(1.17) }
-    }
-  }
-
-  /* The marker strip is a sibling of the scroller. Both indicators use its
-     timeline. One follows the drag and the other picks the nearest plate. */
-  @supports (timeline-scope: --plates) and (scroll-timeline: --plates inline) and (animation-timeline: --plates) {
-    .print-carousel { timeline-scope: --plates }
-    .print-carousel__track { scroll-timeline: --plates inline }
-    .print-carousel__markers::before,
-    .print-carousel__markers::after {
-      content: "";
-      position: absolute;
-      inset-inline-start: 0;
-      inset-block-end: 0;
-      pointer-events: none;
-      animation: print-carousel-progress auto linear both;
-      animation-timeline: --plates;
-    }
-    .print-carousel__markers::before {
-      width: 100%;
-      height: 3px;
-      background: currentColor;
-      transform-origin: left;
-    }
-    .print-carousel__markers::after {
-      z-index: -1;
-      width: calc(100% / var(--plates));
-      height: 100%;
-      background: var(--lime);
-      animation-name: print-carousel-current;
-      animation-timing-function: step-end;
-    }
-    @keyframes print-carousel-progress {
-      from { transform: scaleX(calc(1 / var(--plates))) }
-      to { transform: scaleX(1) }
-    }
-    @keyframes print-carousel-current {
-      0% { transform: translateX(0) }
-      10% { transform: translateX(100%) }
-      30% { transform: translateX(200%) }
-      50% { transform: translateX(300%) }
-      70% { transform: translateX(400%) }
-      90%, 100% { transform: translateX(500%) }
+</style>
+  <meta name="generator" content="Kiem (experimental Motion prototype)">
+  <style>
+@layer kiem-motion {
+@media screen {
+  [data-scroll="carousel"] > :first-child {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    & > * {
+      box-sizing: border-box;
+      flex: 0 0 100%;
+      min-width: 0;
+      margin: 0;
+      scroll-snap-align: center;
     }
   }
 }
-</style>
-  <meta name="generator" content="Kiem (experimental Motion prototype)">
-  </head>
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-scroll="carousel"] > :first-child { scroll-behavior: smooth; }
+  @supports (timeline-scope: --kiem-slides) and (scroll-timeline: --kiem-slides inline) and (animation-timeline: --kiem-slides) {
+    [data-scroll="carousel"]:has(> :first-child + nav) {
+      timeline-scope: --kiem-slides;
+      & > :first-child { scroll-timeline: --kiem-slides inline; }
+      & > nav {
+        position: relative;
+        &::before {
+          content: "";
+          position: absolute;
+          inset: auto 0 0;
+          height: var(--kiem-carousel-line, 3px);
+          background: currentColor;
+          pointer-events: none;
+          transform-origin: left;
+          animation: kiem-scroll-track auto linear both;
+          animation-timeline: --kiem-slides;
+        }
+        &:dir(rtl)::before { transform-origin: right; }
+      }
+    }
+    @keyframes kiem-scroll-track { from { scale: 0 1; } to { scale: 1 1; } }
+    @supports (animation-range: 0% calc(100% * sibling-index() / sibling-count())) {
+      [data-scroll="carousel"] > :first-child + nav > a:not(:only-child) {
+        --_kiem-step: calc(100% / (sibling-count() - 1));
+        --_kiem-center: calc((sibling-index() - 1) * var(--_kiem-step));
+        animation: kiem-scroll-current auto linear;
+        animation-timeline: --kiem-slides;
+        animation-range: calc(var(--_kiem-center) - var(--_kiem-step) / 2)
+                         calc(var(--_kiem-center) + var(--_kiem-step) / 2);
+      }
+      @keyframes kiem-scroll-current {
+        from, to { background-color: var(--kiem-carousel-active, color-mix(in srgb, currentColor 12%, transparent)); }
+      }
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(block)) {
+    @keyframes kiem-scroll-parallax {
+      from, to { scale: 1.17; }
+      from { translate: var(--kiem-parallax-from, 0 -8%); }
+      to { translate: var(--kiem-parallax-to, 0 8%); }
+    }
+    img[data-scroll="parallax"]:not(:target, :focus-within, :any-link:focus-within img) {
+      animation: kiem-scroll-parallax auto linear both;
+      animation-timeline: view(var(--kiem-parallax-axis, block));
+    }
+  }
+}
+
+[data-scroll="carousel"] > :first-child {
+  --kiem-parallax-axis: inline;
+  --kiem-parallax-from: -8% 0;
+  --kiem-parallax-to: 8% 0;
+}
+}
+</style></head>
   <body id="top">
     <a class="skip" href="#main">Skip to demo</a>
 
@@ -208,7 +217,7 @@
   <section class="study" id="carousel" aria-labelledby="heading-carousel">
   <div class="legend">
     <div>
-      <p class="eyebrow">Study 04 <span> / </span> Custom CSS</p>
+      <p class="eyebrow">Study 04 <span> / </span> 2,710 B Motion CSS</p>
       <h2 id="heading-carousel">A moving window</h2>
     </div>
     <div class="instructions">
@@ -222,7 +231,7 @@
   <details class="source">
     <summary>View source</summary>
     <div class="source-body">
-      <p>The step size depends on the number of slides. The moving crop follows each picture while the line and markers follow the entire track.</p>
+      <p>The carousel snaps one slide at a time. Give the nav one link per slide and Kiem uses the link count to time each marker. Parallax on an image follows the horizontal axis here.</p>
       <div class="references">
         <span>Bramus</span>
         <a href="https://scroll-driven-animations.style/demos/horizontal-carousel/css/">Step indicator ↗</a><a href="https://scroll-driven-animations.style/demos/carousel-with-markers/css/">Markers ↗</a><a href="https://scroll-driven-animations.style/demos/parallax-carousel/css/">Window carousel ↗</a>
@@ -230,11 +239,11 @@
       <div class="source-grid">
         <div>
           <h3>Carousel.kiem</h3>
-          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel&quot;</span><span class="tok-operator">&gt;</span>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;carousel&quot;</span><span class="tok-operator">&gt;</span>
   <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__track&quot;</span> <span class="tok-attr">role</span><span class="tok-operator">=</span><span class="tok-string">&quot;region&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Landscape plates. Use the left and right arrow keys to browse.&quot;</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__plate&quot;</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span> <span class="tok-attr">id</span><span class="tok-operator">=</span><span class="tok-string">&quot;carousel-</span><span class="tok-binding">{{ print.slug }}</span><span class="tok-string">&quot;</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__window&quot;</span><span class="tok-operator">&gt;</span>
-        <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+        <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;parallax&quot;</span> <span class="tok-attr">data-bind-src</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.src&quot;</span> <span class="tok-attr">data-bind-alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;print.alt&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__caption&quot;</span><span class="tok-operator">&gt;</span>
         <span class="tok-operator">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;print-carousel__number&quot;</span><span class="tok-operator">&gt;</span>Plate <span class="tok-binding">{{ print.no }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
@@ -249,32 +258,23 @@
 <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
 </code></pre>
         </div>
-
         <div>
-          <h3>carousel.css · 5,482 B authored CSS</h3>
+          <h3>carousel.css · 3,204 B authored CSS</h3>
           <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.print-carousel</span> {
-  <span class="tok-attr">--plates</span>: <span class="tok-number">6</span>;
+  <span class="tok-attr">--kiem-carousel-active</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
   <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
   <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
   <span class="tok-attr">border</span>: <span class="tok-number">1px</span> solid currentColor;
 }
 
 <span class="tok-tag">.print-carousel__track</span> {
-  <span class="tok-attr">display</span>: flex;
-  <span class="tok-attr">overflow-x</span>: auto;
-  <span class="tok-attr">overscroll-behavior-inline</span>: contain;
-  <span class="tok-attr">scroll-snap-type</span>: inline mandatory;
   <span class="tok-attr">scrollbar-width</span>: thin;
   <span class="tok-attr">scrollbar-color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>) <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
 }
 
 <span class="tok-tag">.print-carousel__plate</span> {
-  <span class="tok-attr">flex</span>: <span class="tok-number">0</span> <span class="tok-number">0</span> <span class="tok-number">100%</span>;
-  <span class="tok-attr">min-width</span>: <span class="tok-number">0</span>;
-  <span class="tok-attr">margin</span>: <span class="tok-number">0</span>;
   <span class="tok-attr">display</span>: grid;
   <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">2fr</span>) <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>);
-  <span class="tok-attr">scroll-snap-align</span>: center;
   <span class="tok-attr">scroll-margin-block-start</span>: <span class="tok-number">6rem</span>;
 }
 
@@ -318,12 +318,12 @@
 }
 
 <span class="tok-comment">/* A different strip of printer's inks accompanies each impression. */</span>
-<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">1</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#f6c2a9</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ff915f</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#646197</span> }
-<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">2</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#bee5ce</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ffae39</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#27847e</span> }
-<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#ffdeb0</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ffb049</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#c3432a</span> }
-<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">4</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#c8e3be</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#70a389</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#286253</span> }
-<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">5</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#b0e8d7</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#e4845f</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#145961</span> }
-<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#dcd9ef</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ec969e</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#453879</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6n</span>+<span class="tok-number">1</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#f6c2a9</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ff915f</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#646197</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6n</span>+<span class="tok-number">2</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#bee5ce</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ffae39</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#27847e</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6n</span>+<span class="tok-number">3</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#ffdeb0</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ffb049</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#c3432a</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6n</span>+<span class="tok-number">4</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#c8e3be</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#70a389</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#286253</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6n</span>+<span class="tok-number">5</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#b0e8d7</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#e4845f</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#145961</span> }
+<span class="tok-attr">.print-carousel__plate</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6n</span>+<span class="tok-number">6</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#dcd9ef</span>; <span class="tok-attr">--mid</span>: <span class="tok-number">#ec969e</span>; <span class="tok-attr">--dark</span>: <span class="tok-number">#453879</span> }
 
 <span class="tok-tag">.print-carousel__inks</span> {
   <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">100%</span>, <span class="tok-number">10rem</span>);
@@ -333,7 +333,8 @@
 
 <span class="tok-tag">.print-carousel__markers</span> {
   <span class="tok-attr">display</span>: grid;
-  <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">repeat</span>(<span class="tok-function">var</span>(<span class="tok-attr">--plates</span>), <span class="tok-number">1fr</span>);
+  <span class="tok-attr">grid-auto-flow</span>: column;
+  <span class="tok-attr">grid-auto-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>);
   <span class="tok-attr">position</span>: relative;
   <span class="tok-attr">isolation</span>: isolate;
   <span class="tok-attr">border-top</span>: <span class="tok-number">1px</span> solid currentColor;
@@ -366,82 +367,101 @@
   <span class="tok-tag">.print-carousel__title</span> { <span class="tok-attr">grid-row</span>: <span class="tok-number">2</span>; <span class="tok-attr">font-size</span>: <span class="tok-function">clamp</span>(<span class="tok-number">1.85rem</span>, <span class="tok-number">7vw</span>, <span class="tok-number">2.5rem</span>) }
   <span class="tok-tag">.print-carousel__inks</span> { <span class="tok-attr">grid-row</span>: <span class="tok-number">1</span> / <span class="tok-number">3</span>; <span class="tok-attr">grid-column</span>: <span class="tok-number">2</span>; <span class="tok-attr">width</span>: <span class="tok-function">clamp</span>(<span class="tok-number">4rem</span>, <span class="tok-number">17vw</span>, <span class="tok-number">6rem</span>); <span class="tok-attr">aspect-ratio</span>: <span class="tok-number">4</span> }
 }
-
-<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
-  <span class="tok-tag">.print-carousel__track</span> { <span class="tok-attr">scroll-behavior</span>: smooth }
-
-  <span class="tok-comment">/* Each print drifts inside its own aperture as the plate crosses the track. */</span>
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--plate</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--plate</span>) {
-    <span class="tok-tag">.print-carousel__plate</span> { <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--plate</span> inline }
-    <span class="tok-tag">.print-carousel__window</span> <span class="tok-tag">img</span> {
-      <span class="tok-attr">animation</span>: print-carousel-pan auto linear both;
-      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--plate</span>;
-    }
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">print-carousel-pan</span> {
-      <span class="tok-tag">from</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">-8%</span>) <span class="tok-function">scale</span>(<span class="tok-number">1.17</span>) }
-      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">8%</span>) <span class="tok-function">scale</span>(<span class="tok-number">1.17</span>) }
-    }
-  }
-
-  <span class="tok-comment">/* The marker strip is a sibling of the scroller. Both indicators use its
-     timeline. One follows the drag and the other picks the nearest plate. */</span>
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">timeline-scope</span>: <span class="tok-attr">--plates</span>) <span class="tok-function">and</span> (<span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--plates</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--plates</span>) {
-    <span class="tok-tag">.print-carousel</span> { <span class="tok-attr">timeline-scope</span>: <span class="tok-attr">--plates</span> }
-    <span class="tok-tag">.print-carousel__track</span> { <span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--plates</span> inline }
-    <span class="tok-attr">.print-carousel__markers</span>::before,
-    <span class="tok-attr">.print-carousel__markers</span>::<span class="tok-tag">after</span> {
-      <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
-      <span class="tok-attr">position</span>: absolute;
-      <span class="tok-attr">inset-inline-start</span>: <span class="tok-number">0</span>;
-      <span class="tok-attr">inset-block-end</span>: <span class="tok-number">0</span>;
-      <span class="tok-attr">pointer-events</span>: none;
-      <span class="tok-attr">animation</span>: print-carousel-progress auto linear both;
-      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--plates</span>;
-    }
-    <span class="tok-attr">.print-carousel__markers</span>::<span class="tok-tag">before</span> {
-      <span class="tok-attr">width</span>: <span class="tok-number">100%</span>;
-      <span class="tok-attr">height</span>: <span class="tok-number">3px</span>;
-      <span class="tok-attr">background</span>: currentColor;
-      <span class="tok-attr">transform-origin</span>: left;
-    }
-    <span class="tok-attr">.print-carousel__markers</span>::<span class="tok-tag">after</span> {
-      <span class="tok-attr">z-index</span>: <span class="tok-number">-1</span>;
-      <span class="tok-attr">width</span>: <span class="tok-function">calc</span>(<span class="tok-number">100%</span> / <span class="tok-function">var</span>(<span class="tok-attr">--plates</span>));
-      <span class="tok-attr">height</span>: <span class="tok-number">100%</span>;
-      <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
-      <span class="tok-attr">animation-name</span>: print-carousel-current;
-      <span class="tok-attr">animation-timing-function</span>: step-end;
-    }
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">print-carousel-progress</span> {
-      <span class="tok-tag">from</span> { <span class="tok-attr">transform</span>: <span class="tok-function">scaleX</span>(<span class="tok-function">calc</span>(<span class="tok-number">1</span> / <span class="tok-function">var</span>(<span class="tok-attr">--plates</span>))) }
-      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">scaleX</span>(<span class="tok-number">1</span>) }
-    }
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">print-carousel-current</span> {
-      <span class="tok-number">0%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">0</span>) }
-      <span class="tok-number">10%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">100%</span>) }
-      <span class="tok-number">30%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">200%</span>) }
-      <span class="tok-number">50%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">300%</span>) }
-      <span class="tok-number">70%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">400%</span>) }
-      <span class="tok-number">90%</span>, <span class="tok-number">100%</span> { <span class="tok-attr">transform</span>: <span class="tok-function">translateX</span>(<span class="tok-number">500%</span>) }
-    }
-  }
-}
 </code></pre>
         </div>
       </div>
+      <details class="generated">
+        <summary>How Kiem does it · 2,710 B Motion CSS</summary>
+        <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> <span class="tok-tag">screen</span> {
+  [data-scroll=<span class="tok-string">&quot;carousel&quot;</span>] &gt; :<span class="tok-tag">first-child</span> {
+    <span class="tok-attr">display</span>: flex;
+    <span class="tok-attr">overflow-x</span>: auto;
+    <span class="tok-attr">overscroll-behavior-inline</span>: contain;
+    <span class="tok-attr">scroll-snap-type</span>: inline mandatory;
+    &amp; &gt; * {
+      <span class="tok-attr">box-sizing</span>: border-box;
+      <span class="tok-attr">flex</span>: <span class="tok-number">0</span> <span class="tok-number">0</span> <span class="tok-number">100%</span>;
+      <span class="tok-attr">min-width</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">margin</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">scroll-snap-align</span>: center;
+    }
+  }
+}
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  [data-scroll=<span class="tok-string">&quot;carousel&quot;</span>] &gt; :<span class="tok-tag">first-child</span> { <span class="tok-attr">scroll-behavior</span>: smooth; }
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">timeline-scope</span>: <span class="tok-attr">--kiem-slides</span>) <span class="tok-function">and</span> (<span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--kiem-slides</span> inline) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-slides</span>) {
+    [data-scroll=<span class="tok-string">&quot;carousel&quot;</span>]:<span class="tok-function">has</span>(&gt; :first-child + nav) {
+      <span class="tok-attr">timeline-scope</span>: <span class="tok-attr">--kiem-slides</span>;
+      &amp; &gt; :<span class="tok-tag">first-child</span> { <span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--kiem-slides</span> inline; }
+      &amp; &gt; <span class="tok-tag">nav</span> {
+        <span class="tok-attr">position</span>: relative;
+        &amp;::<span class="tok-tag">before</span> {
+          <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+          <span class="tok-attr">position</span>: absolute;
+          <span class="tok-attr">inset</span>: auto <span class="tok-number">0</span> <span class="tok-number">0</span>;
+          <span class="tok-attr">height</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-carousel-line</span>, <span class="tok-number">3px</span>);
+          <span class="tok-attr">background</span>: currentColor;
+          <span class="tok-attr">pointer-events</span>: none;
+          <span class="tok-attr">transform-origin</span>: left;
+          <span class="tok-attr">animation</span>: kiem-scroll-track auto linear both;
+          <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-slides</span>;
+        }
+        &amp;:<span class="tok-function">dir</span>(rtl)::<span class="tok-tag">before</span> { <span class="tok-attr">transform-origin</span>: right; }
+      }
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-track</span> { <span class="tok-tag">from</span> { <span class="tok-attr">scale</span>: <span class="tok-number">0</span> <span class="tok-number">1</span>; } <span class="tok-tag">to</span> { <span class="tok-attr">scale</span>: <span class="tok-number">1</span> <span class="tok-number">1</span>; } }
+    <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-range</span>: <span class="tok-number">0%</span> <span class="tok-function">calc</span>(<span class="tok-number">100%</span> * <span class="tok-function">sibling-index</span>() / <span class="tok-function">sibling-count</span>())) {
+      [data-scroll=<span class="tok-string">&quot;carousel&quot;</span>] &gt; :first-child + nav &gt; <span class="tok-attr">a</span>:<span class="tok-function">not</span>(:only-child) {
+        <span class="tok-attr">--_kiem-step</span>: <span class="tok-function">calc</span>(<span class="tok-number">100%</span> / (<span class="tok-function">sibling-count</span>() - <span class="tok-number">1</span>));
+        <span class="tok-attr">--_kiem-center</span>: <span class="tok-function">calc</span>((<span class="tok-function">sibling-index</span>() - <span class="tok-number">1</span>) * <span class="tok-function">var</span>(<span class="tok-attr">--_kiem-step</span>));
+        <span class="tok-attr">animation</span>: kiem-scroll-current auto linear;
+        <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-slides</span>;
+        <span class="tok-attr">animation-range</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--_kiem-center</span>) - <span class="tok-function">var</span>(<span class="tok-attr">--_kiem-step</span>) / <span class="tok-number">2</span>)
+                         <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--_kiem-center</span>) + <span class="tok-function">var</span>(<span class="tok-attr">--_kiem-step</span>) / <span class="tok-number">2</span>);
+      }
+      <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-current</span> {
+        from, <span class="tok-tag">to</span> { <span class="tok-attr">background-color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-carousel-active</span>, <span class="tok-function">color-mix</span>(in srgb, currentColor <span class="tok-number">12%</span>, transparent)); }
+      }
+    }
+  }
+}
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>(block)) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-parallax</span> {
+      from, <span class="tok-tag">to</span> { <span class="tok-attr">scale</span>: <span class="tok-number">1.17</span>; }
+      <span class="tok-tag">from</span> { <span class="tok-attr">translate</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-parallax-from</span>, <span class="tok-number">0</span> <span class="tok-number">-8%</span>); }
+      <span class="tok-tag">to</span> { <span class="tok-attr">translate</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-parallax-to</span>, <span class="tok-number">0</span> <span class="tok-number">8%</span>); }
+    }
+    img[data-scroll=<span class="tok-string">&quot;parallax&quot;</span>]:<span class="tok-function">not</span>(:target, :focus-within, :<span class="tok-attr">any-link</span>:focus-within img) {
+      <span class="tok-attr">animation</span>: kiem-scroll-parallax auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-parallax-axis</span>, block));
+    }
+  }
+}
+
+[data-scroll=<span class="tok-string">&quot;carousel&quot;</span>] &gt; :<span class="tok-tag">first-child</span> {
+  <span class="tok-attr">--kiem-parallax-axis</span>: inline;
+  <span class="tok-attr">--kiem-parallax-from</span>: <span class="tok-number">-8%</span> <span class="tok-number">0</span>;
+  <span class="tok-attr">--kiem-parallax-to</span>: <span class="tok-number">8%</span> <span class="tok-number">0</span>;
+}
+}
+</code></pre>
+      </details>
     </div>
   </details>
-  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBzaWRld2F5cyBvciBjaG9vc2UgYSBudW1iZXIgdG8gc2VlIHRoZSBjcm9wIHNoaWZ0LjwvcD5cbjxkaXYgY2xhc3M9XCJwcmludC1jYXJvdXNlbFwiPlxuICA8ZGl2IGNsYXNzPVwicHJpbnQtY2Fyb3VzZWxfX3RyYWNrXCIgcm9sZT1cInJlZ2lvblwiIGFyaWEtbGFiZWw9XCJMYW5kc2NhcGUgcGxhdGVzLiBVc2UgdGhlIGxlZnQgYW5kIHJpZ2h0IGFycm93IGtleXMgdG8gYnJvd3NlLlwiIHRhYmluZGV4PVwiMFwiPlxuICAgIDxmaWd1cmUgY2xhc3M9XCJwcmludC1jYXJvdXNlbF9fcGxhdGVcIiBkYXRhLWVhY2g9XCJwcmludCBvZiBwcmludHNcIiBpZD1cImNhcm91c2VsLXt7IHByaW50LnNsdWcgfX1cIj5cbiAgICAgIDxkaXYgY2xhc3M9XCJwcmludC1jYXJvdXNlbF9fd2luZG93XCI-XG4gICAgICAgIDxpbWcgY2xhc3M9XCJ7eyBwcmludC5zbHVnIH19XCIgc3JjPVwiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0JyBoZWlnaHQ9JzMnLyUzRVwiIGFsdD1cIlwiIHdpZHRoPVwiOTYwXCIgaGVpZ2h0PVwiNzIwXCI-XG4gICAgICA8L2Rpdj5cbiAgICAgIDxmaWdjYXB0aW9uIGNsYXNzPVwicHJpbnQtY2Fyb3VzZWxfX2NhcHRpb25cIj5cbiAgICAgICAgPHNwYW4gY2xhc3M9XCJwcmludC1jYXJvdXNlbF9fbnVtYmVyXCI-UGxhdGUge3sgcHJpbnQubm8gfX08L3NwYW4-XG4gICAgICAgIDxzcGFuIGNsYXNzPVwicHJpbnQtY2Fyb3VzZWxfX3RpdGxlXCI-e3sgcHJpbnQudGl0bGUgfX08L3NwYW4-XG4gICAgICAgIDxzcGFuIGNsYXNzPVwicHJpbnQtY2Fyb3VzZWxfX2lua3NcIiBhcmlhLWhpZGRlbj1cInRydWVcIj48L3NwYW4-XG4gICAgICA8L2ZpZ2NhcHRpb24-XG4gICAgPC9maWd1cmU-XG4gIDwvZGl2PlxuICA8bmF2IGNsYXNzPVwicHJpbnQtY2Fyb3VzZWxfX21hcmtlcnNcIiBhcmlhLWxhYmVsPVwiU2VsZWN0IGEgbGFuZHNjYXBlIHBsYXRlXCI-XG4gICAgPGEgZGF0YS1lYWNoPVwicHJpbnQgb2YgcHJpbnRzXCIgaHJlZj1cIiNjYXJvdXNlbC17eyBwcmludC5zbHVnIH19XCIgYXJpYS1sYWJlbD1cIlBsYXRlIHt7IHByaW50Lm5vIH19LCB7eyBwcmludC50aXRsZSB9fVwiPnt7IHByaW50Lm5vIH19PC9hPlxuICA8L25hdj5cbjwvZGl2PlxuIiwiZGF0YSI6IntcbiAgXCJwcmludHNcIjogW1xuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZGF3blwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkZpcnN0IGxpZ2h0XCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMlwiLFxuICAgICAgXCJzbHVnXCI6IFwibWFyc2hcIixcbiAgICAgIFwidGl0bGVcIjogXCJTdGlsbCB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDNcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1bmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiV2luZCBsaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDRcIixcbiAgICAgIFwic2x1Z1wiOiBcInBpbmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiSW4gdGhlIHBpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZmFsbHNcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaGl0ZSB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDZcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1c2tcIixcbiAgICAgIFwidGl0bGVcIjogXCJUaGUgbGF0ZSB0aWRlXCJcbiAgICB9XG4gIF1cbn0iLCJjc3MiOiIucHJpbnQtY2Fyb3VzZWwge1xuICAtLXBsYXRlczogNjtcbiAgY29sb3I6IHZhcigtLWluayk7XG4gIGJhY2tncm91bmQ6IHZhcigtLXBhcGVyKTtcbiAgYm9yZGVyOiAxcHggc29saWQgY3VycmVudENvbG9yO1xufVxuXG4ucHJpbnQtY2Fyb3VzZWxfX3RyYWNrIHtcbiAgZGlzcGxheTogZmxleDtcbiAgb3ZlcmZsb3cteDogYXV0bztcbiAgb3ZlcnNjcm9sbC1iZWhhdmlvci1pbmxpbmU6IGNvbnRhaW47XG4gIHNjcm9sbC1zbmFwLXR5cGU6IGlubGluZSBtYW5kYXRvcnk7XG4gIHNjcm9sbGJhci13aWR0aDogdGhpbjtcbiAgc2Nyb2xsYmFyLWNvbG9yOiB2YXIoLS1pbmspIHZhcigtLXBhcGVyKTtcbn1cblxuLnByaW50LWNhcm91c2VsX19wbGF0ZSB7XG4gIGZsZXg6IDAgMCAxMDAlO1xuICBtaW4td2lkdGg6IDA7XG4gIG1hcmdpbjogMDtcbiAgZGlzcGxheTogZ3JpZDtcbiAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiBtaW5tYXgoMCwgMmZyKSBtaW5tYXgoMCwgMWZyKTtcbiAgc2Nyb2xsLXNuYXAtYWxpZ246IGNlbnRlcjtcbiAgc2Nyb2xsLW1hcmdpbi1ibG9jay1zdGFydDogNnJlbTtcbn1cblxuLnByaW50LWNhcm91c2VsX193aW5kb3cge1xuICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIG92ZXJmbG93OiBjbGlwO1xuICBhc3BlY3QtcmF0aW86IDcgLyA1O1xuICBhbGlnbi1zZWxmOiBzdHJldGNoO1xuICB3aWR0aDogMTAwJTtcbn1cblxuLnByaW50LWNhcm91c2VsX193aW5kb3cgaW1nIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBpbnNldDogMDtcbiAgd2lkdGg6IDEwMCU7XG4gIGhlaWdodDogMTAwJTtcbiAgb2JqZWN0LWZpdDogY292ZXI7XG59XG5cbi5wcmludC1jYXJvdXNlbF9fY2FwdGlvbiB7XG4gIGRpc3BsYXk6IGdyaWQ7XG4gIGdyaWQtdGVtcGxhdGUtcm93czogYXV0byAxZnIgYXV0bztcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgZ2FwOiAxcmVtO1xuICBwYWRkaW5nOiBjbGFtcCgxLjI1cmVtLCAzLjJ2dywgMi43NXJlbSk7XG4gIGJhY2tncm91bmQ6IHZhcigtLXN0b2NrKTtcbn1cblxuLnByaW50LWNhcm91c2VsX19udW1iZXIge1xuICBmb250OiAuOHJlbS8xLjMgdmFyKC0tbW9ubyk7XG4gIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7XG4gIGxldHRlci1zcGFjaW5nOiAuMWVtO1xufVxuXG4ucHJpbnQtY2Fyb3VzZWxfX3RpdGxlIHtcbiAgZm9udDogaXRhbGljIGNsYW1wKDIuNHJlbSwgNXZ3LCA0Ljc1cmVtKS8uOTggR2VvcmdpYSwgc2VyaWY7XG4gIGxldHRlci1zcGFjaW5nOiAtLjA1NWVtO1xuICBvdmVyZmxvdy13cmFwOiBhbnl3aGVyZTtcbiAgdGV4dC13cmFwOiBiYWxhbmNlO1xufVxuXG4vKiBBIGRpZmZlcmVudCBzdHJpcCBvZiBwcmludGVyJ3MgaW5rcyBhY2NvbXBhbmllcyBlYWNoIGltcHJlc3Npb24uICovXG4ucHJpbnQtY2Fyb3VzZWxfX3BsYXRlOm50aC1jaGlsZCgxKSB7IC0tc3RvY2s6ICNmNmMyYTk7IC0tbWlkOiAjZmY5MTVmOyAtLWRhcms6ICM2NDYxOTcgfVxuLnByaW50LWNhcm91c2VsX19wbGF0ZTpudGgtY2hpbGQoMikgeyAtLXN0b2NrOiAjYmVlNWNlOyAtLW1pZDogI2ZmYWUzOTsgLS1kYXJrOiAjMjc4NDdlIH1cbi5wcmludC1jYXJvdXNlbF9fcGxhdGU6bnRoLWNoaWxkKDMpIHsgLS1zdG9jazogI2ZmZGViMDsgLS1taWQ6ICNmZmIwNDk7IC0tZGFyazogI2MzNDMyYSB9XG4ucHJpbnQtY2Fyb3VzZWxfX3BsYXRlOm50aC1jaGlsZCg0KSB7IC0tc3RvY2s6ICNjOGUzYmU7IC0tbWlkOiAjNzBhMzg5OyAtLWRhcms6ICMyODYyNTMgfVxuLnByaW50LWNhcm91c2VsX19wbGF0ZTpudGgtY2hpbGQoNSkgeyAtLXN0b2NrOiAjYjBlOGQ3OyAtLW1pZDogI2U0ODQ1ZjsgLS1kYXJrOiAjMTQ1OTYxIH1cbi5wcmludC1jYXJvdXNlbF9fcGxhdGU6bnRoLWNoaWxkKDYpIHsgLS1zdG9jazogI2RjZDllZjsgLS1taWQ6ICNlYzk2OWU7IC0tZGFyazogIzQ1Mzg3OSB9XG5cbi5wcmludC1jYXJvdXNlbF9faW5rcyB7XG4gIHdpZHRoOiBtaW4oMTAwJSwgMTByZW0pO1xuICBhc3BlY3QtcmF0aW86IDYgLyAxO1xuICBiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQoOTBkZWcsIHZhcigtLXBhcGVyKSAyNSUsIHZhcigtLW1pZCkgMjUlIDUwJSwgdmFyKC0tZGFyaykgNTAlIDc1JSwgdmFyKC0taW5rKSA3NSUpO1xufVxuXG4ucHJpbnQtY2Fyb3VzZWxfX21hcmtlcnMge1xuICBkaXNwbGF5OiBncmlkO1xuICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHJlcGVhdCh2YXIoLS1wbGF0ZXMpLCAxZnIpO1xuICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gIGlzb2xhdGlvbjogaXNvbGF0ZTtcbiAgYm9yZGVyLXRvcDogMXB4IHNvbGlkIGN1cnJlbnRDb2xvcjtcbn1cblxuLnByaW50LWNhcm91c2VsX19tYXJrZXJzIGEge1xuICBkaXNwbGF5OiBncmlkO1xuICBwbGFjZS1pdGVtczogY2VudGVyO1xuICBtaW4taGVpZ2h0OiAzLjI1cmVtO1xuICBjb2xvcjogaW5oZXJpdDtcbiAgZm9udDogNjAwIC45cmVtLzEgdmFyKC0tbW9ubyk7XG4gIHRleHQtZGVjb3JhdGlvbjogbm9uZTtcbn1cblxuLnByaW50LWNhcm91c2VsX19tYXJrZXJzIGEgKyBhIHsgYm9yZGVyLWlubGluZS1zdGFydDogMXB4IHNvbGlkICMxMTJlMjk0MCB9XG4ucHJpbnQtY2Fyb3VzZWxfX21hcmtlcnMgYTpob3ZlciB7IHRleHQtZGVjb3JhdGlvbjogdW5kZXJsaW5lOyB0ZXh0LXVuZGVybGluZS1vZmZzZXQ6IC4zZW0gfVxuLnByaW50LWNhcm91c2VsX19tYXJrZXJzIGE6Zm9jdXMtdmlzaWJsZSB7IG91dGxpbmU6IDNweCBzb2xpZCB2YXIoLS1pbmspOyBvdXRsaW5lLW9mZnNldDogLTVweCB9XG4ucHJpbnQtY2Fyb3VzZWxfX3RyYWNrOmZvY3VzLXZpc2libGUgeyBvdXRsaW5lOiAzcHggc29saWQgdmFyKC0taW5rKTsgb3V0bGluZS1vZmZzZXQ6IDRweCB9XG5cbkBtZWRpYSAobWF4LXdpZHRoOiA0MnJlbSkge1xuICAucHJpbnQtY2Fyb3VzZWxfX3BsYXRlIHsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiBtaW5tYXgoMCwgMWZyKSB9XG4gIC5wcmludC1jYXJvdXNlbF9fd2luZG93IHsgYXNwZWN0LXJhdGlvOiA0IC8gMyB9XG4gIC5wcmludC1jYXJvdXNlbF9fY2FwdGlvbiB7XG4gICAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiBtaW5tYXgoMCwgMWZyKSBhdXRvO1xuICAgIGdyaWQtdGVtcGxhdGUtcm93czogYXV0byBhdXRvO1xuICAgIGdhcDogLjQ1cmVtIC44cmVtO1xuICAgIHBhZGRpbmc6IDEuMTVyZW07XG4gIH1cbiAgLnByaW50LWNhcm91c2VsX19udW1iZXIgeyBmb250LXNpemU6IC43MnJlbSB9XG4gIC5wcmludC1jYXJvdXNlbF9fdGl0bGUgeyBncmlkLXJvdzogMjsgZm9udC1zaXplOiBjbGFtcCgxLjg1cmVtLCA3dncsIDIuNXJlbSkgfVxuICAucHJpbnQtY2Fyb3VzZWxfX2lua3MgeyBncmlkLXJvdzogMSAvIDM7IGdyaWQtY29sdW1uOiAyOyB3aWR0aDogY2xhbXAoNHJlbSwgMTd2dywgNnJlbSk7IGFzcGVjdC1yYXRpbzogNCB9XG59XG5cbkBtZWRpYSBzY3JlZW4gYW5kIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7XG4gIC5wcmludC1jYXJvdXNlbF9fdHJhY2sgeyBzY3JvbGwtYmVoYXZpb3I6IHNtb290aCB9XG5cbiAgLyogRWFjaCBwcmludCBkcmlmdHMgaW5zaWRlIGl0cyBvd24gYXBlcnR1cmUgYXMgdGhlIHBsYXRlIGNyb3NzZXMgdGhlIHRyYWNrLiAqL1xuICBAc3VwcG9ydHMgKHZpZXctdGltZWxpbmU6IC0tcGxhdGUgaW5saW5lKSBhbmQgKGFuaW1hdGlvbi10aW1lbGluZTogLS1wbGF0ZSkge1xuICAgIC5wcmludC1jYXJvdXNlbF9fcGxhdGUgeyB2aWV3LXRpbWVsaW5lOiAtLXBsYXRlIGlubGluZSB9XG4gICAgLnByaW50LWNhcm91c2VsX193aW5kb3cgaW1nIHtcbiAgICAgIGFuaW1hdGlvbjogcHJpbnQtY2Fyb3VzZWwtcGFuIGF1dG8gbGluZWFyIGJvdGg7XG4gICAgICBhbmltYXRpb24tdGltZWxpbmU6IC0tcGxhdGU7XG4gICAgfVxuICAgIEBrZXlmcmFtZXMgcHJpbnQtY2Fyb3VzZWwtcGFuIHtcbiAgICAgIGZyb20geyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVgoLTglKSBzY2FsZSgxLjE3KSB9XG4gICAgICB0byB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCg4JSkgc2NhbGUoMS4xNykgfVxuICAgIH1cbiAgfVxuXG4gIC8qIFRoZSBtYXJrZXIgc3RyaXAgaXMgYSBzaWJsaW5nIG9mIHRoZSBzY3JvbGxlci4gQm90aCBpbmRpY2F0b3JzIHVzZSBpdHNcbiAgICAgdGltZWxpbmUuIE9uZSBmb2xsb3dzIHRoZSBkcmFnIGFuZCB0aGUgb3RoZXIgcGlja3MgdGhlIG5lYXJlc3QgcGxhdGUuICovXG4gIEBzdXBwb3J0cyAodGltZWxpbmUtc2NvcGU6IC0tcGxhdGVzKSBhbmQgKHNjcm9sbC10aW1lbGluZTogLS1wbGF0ZXMgaW5saW5lKSBhbmQgKGFuaW1hdGlvbi10aW1lbGluZTogLS1wbGF0ZXMpIHtcbiAgICAucHJpbnQtY2Fyb3VzZWwgeyB0aW1lbGluZS1zY29wZTogLS1wbGF0ZXMgfVxuICAgIC5wcmludC1jYXJvdXNlbF9fdHJhY2sgeyBzY3JvbGwtdGltZWxpbmU6IC0tcGxhdGVzIGlubGluZSB9XG4gICAgLnByaW50LWNhcm91c2VsX19tYXJrZXJzOjpiZWZvcmUsXG4gICAgLnByaW50LWNhcm91c2VsX19tYXJrZXJzOjphZnRlciB7XG4gICAgICBjb250ZW50OiBcIlwiO1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgaW5zZXQtaW5saW5lLXN0YXJ0OiAwO1xuICAgICAgaW5zZXQtYmxvY2stZW5kOiAwO1xuICAgICAgcG9pbnRlci1ldmVudHM6IG5vbmU7XG4gICAgICBhbmltYXRpb246IHByaW50LWNhcm91c2VsLXByb2dyZXNzIGF1dG8gbGluZWFyIGJvdGg7XG4gICAgICBhbmltYXRpb24tdGltZWxpbmU6IC0tcGxhdGVzO1xuICAgIH1cbiAgICAucHJpbnQtY2Fyb3VzZWxfX21hcmtlcnM6OmJlZm9yZSB7XG4gICAgICB3aWR0aDogMTAwJTtcbiAgICAgIGhlaWdodDogM3B4O1xuICAgICAgYmFja2dyb3VuZDogY3VycmVudENvbG9yO1xuICAgICAgdHJhbnNmb3JtLW9yaWdpbjogbGVmdDtcbiAgICB9XG4gICAgLnByaW50LWNhcm91c2VsX19tYXJrZXJzOjphZnRlciB7XG4gICAgICB6LWluZGV4OiAtMTtcbiAgICAgIHdpZHRoOiBjYWxjKDEwMCUgLyB2YXIoLS1wbGF0ZXMpKTtcbiAgICAgIGhlaWdodDogMTAwJTtcbiAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpbWUpO1xuICAgICAgYW5pbWF0aW9uLW5hbWU6IHByaW50LWNhcm91c2VsLWN1cnJlbnQ7XG4gICAgICBhbmltYXRpb24tdGltaW5nLWZ1bmN0aW9uOiBzdGVwLWVuZDtcbiAgICB9XG4gICAgQGtleWZyYW1lcyBwcmludC1jYXJvdXNlbC1wcm9ncmVzcyB7XG4gICAgICBmcm9tIHsgdHJhbnNmb3JtOiBzY2FsZVgoY2FsYygxIC8gdmFyKC0tcGxhdGVzKSkpIH1cbiAgICAgIHRvIHsgdHJhbnNmb3JtOiBzY2FsZVgoMSkgfVxuICAgIH1cbiAgICBAa2V5ZnJhbWVzIHByaW50LWNhcm91c2VsLWN1cnJlbnQge1xuICAgICAgMCUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVgoMCkgfVxuICAgICAgMTAlIHsgdHJhbnNmb3JtOiB0cmFuc2xhdGVYKDEwMCUpIH1cbiAgICAgIDMwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCgyMDAlKSB9XG4gICAgICA1MCUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVgoMzAwJSkgfVxuICAgICAgNzAlIHsgdHJhbnNmb3JtOiB0cmFuc2xhdGVYKDQwMCUpIH1cbiAgICAgIDkwJSwgMTAwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCg1MDAlKSB9XG4gICAgfVxuICB9XG59XG5cbi8qIFByZXZpZXcgbGF5b3V0ICovXG4qIHsgYm94LXNpemluZzogYm9yZGVyLWJveCB9XG46cm9vdCB7IC0taW5rOiAjMTEyZTI5OyAtLXBhcGVyOiAjZjdmNGU5OyAtLWxpbWU6ICNjN2Y4Nzk7IC0tbW9ubzogbW9ub3NwYWNlIH1cbmJvZHkgeyBjb2xvcjogdmFyKC0taW5rKTsgYmFja2dyb3VuZDogdmFyKC0tcGFwZXIpIH1cbmgxLCBoMywgZmlndXJlLCBwLCBvbCB7IG1hcmdpbjogMDsgcGFkZGluZzogMCB9XG4uaGludCB7IHBhZGRpbmc6IDFyZW07IHRleHQtYWxpZ246IGNlbnRlciB9XG5cbi8qIFRoZSBjb21wYWN0IGVkaXRvciB1c2VzIENTUyBsYW5kc2NhcGVzIGluIHBsYWNlIG9mIGV4dGVybmFsIGFydHdvcmsuICovXG5pbWcge1xuICBiYWNrZ3JvdW5kOlxuICAgIGxpbmVhci1ncmFkaWVudCgxOGRlZywgIzE2M2MzNyAyOCUsIHRyYW5zcGFyZW50IDI4LjIlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQoLTM0ZGVnLCB2YXIoLS1yaWRnZSwgIzQwODE3YikgMzklLCB0cmFuc3BhcmVudCAzOS4yJSksXG4gICAgcmFkaWFsLWdyYWRpZW50KGNpcmNsZSBhdCAzNCUgNDElLCAjZmZlYmFjIDAgMTMlLCB0cmFuc3BhcmVudCAxMy4zJSksXG4gICAgbGluZWFyLWdyYWRpZW50KHZhcigtLXNreSwgI2VmOTg5MyksICNmZmMzODIgNjYlLCAjMzI2Yjc3IDY2JSk7XG59XG5bZGF0YS1wcmludD1cIm1hcnNoXCJdLCAubWFyc2ggeyAtLXNreTogIzgwYzRiODsgLS1yaWRnZTogIzJmODg4MCB9XG4uZHVuZXMgeyAtLXNreTogI2ViOTI2MzsgLS1yaWRnZTogI2MzNjIzOSB9XG4ucGluZXMgeyAtLXNreTogI2QzZGQ5NDsgLS1yaWRnZTogIzU0ODA1NCB9XG4uZmFsbHMgeyAtLXNreTogI2E3ZDhmODsgLS1yaWRnZTogIzUyNzNhNSB9XG5bZGF0YS1wcmludD1cImR1c2tcIl0sIC5kdXNrIHsgLS1za3k6ICM2YjYxOTk7IC0tcmlkZ2U6ICM1NDQ3NzYgfVxuIn0" referrerpolicy="no-referrer">Edit in Playground ↗</a>
-  <p class="edit-note">The editor uses simplified artwork. Use <strong>Copy link</strong> there to share your edits.</p>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlN3aXBlIG9yIGNob29zZSBhIHByaW50LiBSZW1vdmUgZGF0YS1zY3JvbGw9XCJwYXJhbGxheFwiIHRvIGtlZXAgdGhlIGNyb3Agc3RpbGwuPC9wPlxuPGRpdiBjbGFzcz1cInByaW50LWNhcm91c2VsXCIgZGF0YS1zY3JvbGw9XCJjYXJvdXNlbFwiPlxuICA8ZGl2IGNsYXNzPVwicHJpbnQtY2Fyb3VzZWxfX3RyYWNrXCIgcm9sZT1cInJlZ2lvblwiIGFyaWEtbGFiZWw9XCJMYW5kc2NhcGUgcGxhdGVzLiBVc2UgdGhlIGxlZnQgYW5kIHJpZ2h0IGFycm93IGtleXMgdG8gYnJvd3NlLlwiIHRhYmluZGV4PVwiMFwiPlxuICAgIDxmaWd1cmUgY2xhc3M9XCJwcmludC1jYXJvdXNlbF9fcGxhdGVcIiBkYXRhLWVhY2g9XCJwcmludCBvZiBwcmludHNcIiBpZD1cImNhcm91c2VsLXt7IHByaW50LnNsdWcgfX1cIj5cbiAgICAgIDxkaXYgY2xhc3M9XCJwcmludC1jYXJvdXNlbF9fd2luZG93XCI-XG4gICAgICAgIDxpbWcgZGF0YS1zY3JvbGw9XCJwYXJhbGxheFwiIGRhdGEtcHJpbnQ9XCJ7eyBwcmludC5zbHVnIH19XCIgc3JjPVwiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0JyBoZWlnaHQ9JzMnLyUzRVwiIGFsdD1cIlwiIHdpZHRoPVwiOTYwXCIgaGVpZ2h0PVwiNzIwXCI-XG4gICAgICA8L2Rpdj5cbiAgICAgIDxmaWdjYXB0aW9uIGNsYXNzPVwicHJpbnQtY2Fyb3VzZWxfX2NhcHRpb25cIj5cbiAgICAgICAgPHNwYW4gY2xhc3M9XCJwcmludC1jYXJvdXNlbF9fbnVtYmVyXCI-UGxhdGUge3sgcHJpbnQubm8gfX08L3NwYW4-XG4gICAgICAgIDxzcGFuIGNsYXNzPVwicHJpbnQtY2Fyb3VzZWxfX3RpdGxlXCI-e3sgcHJpbnQudGl0bGUgfX08L3NwYW4-XG4gICAgICAgIDxzcGFuIGNsYXNzPVwicHJpbnQtY2Fyb3VzZWxfX2lua3NcIiBhcmlhLWhpZGRlbj1cInRydWVcIj48L3NwYW4-XG4gICAgICA8L2ZpZ2NhcHRpb24-XG4gICAgPC9maWd1cmU-XG4gIDwvZGl2PlxuICA8bmF2IGNsYXNzPVwicHJpbnQtY2Fyb3VzZWxfX21hcmtlcnNcIiBhcmlhLWxhYmVsPVwiU2VsZWN0IGEgbGFuZHNjYXBlIHBsYXRlXCI-XG4gICAgPGEgZGF0YS1lYWNoPVwicHJpbnQgb2YgcHJpbnRzXCIgaHJlZj1cIiNjYXJvdXNlbC17eyBwcmludC5zbHVnIH19XCIgYXJpYS1sYWJlbD1cIlBsYXRlIHt7IHByaW50Lm5vIH19LCB7eyBwcmludC50aXRsZSB9fVwiPnt7IHByaW50Lm5vIH19PC9hPlxuICA8L25hdj5cbjwvZGl2PlxuIiwiZGF0YSI6IntcbiAgXCJwcmludHNcIjogW1xuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZGF3blwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkZpcnN0IGxpZ2h0XCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMlwiLFxuICAgICAgXCJzbHVnXCI6IFwibWFyc2hcIixcbiAgICAgIFwidGl0bGVcIjogXCJTdGlsbCB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDNcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1bmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiV2luZCBsaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDRcIixcbiAgICAgIFwic2x1Z1wiOiBcInBpbmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiSW4gdGhlIHBpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZmFsbHNcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaGl0ZSB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDZcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1c2tcIixcbiAgICAgIFwidGl0bGVcIjogXCJUaGUgbGF0ZSB0aWRlXCJcbiAgICB9XG4gIF1cbn0iLCJjc3MiOiIucHJpbnQtY2Fyb3VzZWwge1xuICAtLWtpZW0tY2Fyb3VzZWwtYWN0aXZlOiB2YXIoLS1saW1lKTtcbiAgY29sb3I6IHZhcigtLWluayk7XG4gIGJhY2tncm91bmQ6IHZhcigtLXBhcGVyKTtcbiAgYm9yZGVyOiAxcHggc29saWQgY3VycmVudENvbG9yO1xufVxuXG4ucHJpbnQtY2Fyb3VzZWxfX3RyYWNrIHtcbiAgc2Nyb2xsYmFyLXdpZHRoOiB0aGluO1xuICBzY3JvbGxiYXItY29sb3I6IHZhcigtLWluaykgdmFyKC0tcGFwZXIpO1xufVxuXG4ucHJpbnQtY2Fyb3VzZWxfX3BsYXRlIHtcbiAgZGlzcGxheTogZ3JpZDtcbiAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiBtaW5tYXgoMCwgMmZyKSBtaW5tYXgoMCwgMWZyKTtcbiAgc2Nyb2xsLW1hcmdpbi1ibG9jay1zdGFydDogNnJlbTtcbn1cblxuLnByaW50LWNhcm91c2VsX193aW5kb3cge1xuICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIG92ZXJmbG93OiBjbGlwO1xuICBhc3BlY3QtcmF0aW86IDcgLyA1O1xuICBhbGlnbi1zZWxmOiBzdHJldGNoO1xuICB3aWR0aDogMTAwJTtcbn1cblxuLnByaW50LWNhcm91c2VsX193aW5kb3cgaW1nIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBpbnNldDogMDtcbiAgd2lkdGg6IDEwMCU7XG4gIGhlaWdodDogMTAwJTtcbiAgb2JqZWN0LWZpdDogY292ZXI7XG59XG5cbi5wcmludC1jYXJvdXNlbF9fY2FwdGlvbiB7XG4gIGRpc3BsYXk6IGdyaWQ7XG4gIGdyaWQtdGVtcGxhdGUtcm93czogYXV0byAxZnIgYXV0bztcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgZ2FwOiAxcmVtO1xuICBwYWRkaW5nOiBjbGFtcCgxLjI1cmVtLCAzLjJ2dywgMi43NXJlbSk7XG4gIGJhY2tncm91bmQ6IHZhcigtLXN0b2NrKTtcbn1cblxuLnByaW50LWNhcm91c2VsX19udW1iZXIge1xuICBmb250OiAuOHJlbS8xLjMgdmFyKC0tbW9ubyk7XG4gIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7XG4gIGxldHRlci1zcGFjaW5nOiAuMWVtO1xufVxuXG4ucHJpbnQtY2Fyb3VzZWxfX3RpdGxlIHtcbiAgZm9udDogaXRhbGljIGNsYW1wKDIuNHJlbSwgNXZ3LCA0Ljc1cmVtKS8uOTggR2VvcmdpYSwgc2VyaWY7XG4gIGxldHRlci1zcGFjaW5nOiAtLjA1NWVtO1xuICBvdmVyZmxvdy13cmFwOiBhbnl3aGVyZTtcbiAgdGV4dC13cmFwOiBiYWxhbmNlO1xufVxuXG4vKiBBIGRpZmZlcmVudCBzdHJpcCBvZiBwcmludGVyJ3MgaW5rcyBhY2NvbXBhbmllcyBlYWNoIGltcHJlc3Npb24uICovXG4ucHJpbnQtY2Fyb3VzZWxfX3BsYXRlOm50aC1jaGlsZCg2bisxKSB7IC0tc3RvY2s6ICNmNmMyYTk7IC0tbWlkOiAjZmY5MTVmOyAtLWRhcms6ICM2NDYxOTcgfVxuLnByaW50LWNhcm91c2VsX19wbGF0ZTpudGgtY2hpbGQoNm4rMikgeyAtLXN0b2NrOiAjYmVlNWNlOyAtLW1pZDogI2ZmYWUzOTsgLS1kYXJrOiAjMjc4NDdlIH1cbi5wcmludC1jYXJvdXNlbF9fcGxhdGU6bnRoLWNoaWxkKDZuKzMpIHsgLS1zdG9jazogI2ZmZGViMDsgLS1taWQ6ICNmZmIwNDk7IC0tZGFyazogI2MzNDMyYSB9XG4ucHJpbnQtY2Fyb3VzZWxfX3BsYXRlOm50aC1jaGlsZCg2bis0KSB7IC0tc3RvY2s6ICNjOGUzYmU7IC0tbWlkOiAjNzBhMzg5OyAtLWRhcms6ICMyODYyNTMgfVxuLnByaW50LWNhcm91c2VsX19wbGF0ZTpudGgtY2hpbGQoNm4rNSkgeyAtLXN0b2NrOiAjYjBlOGQ3OyAtLW1pZDogI2U0ODQ1ZjsgLS1kYXJrOiAjMTQ1OTYxIH1cbi5wcmludC1jYXJvdXNlbF9fcGxhdGU6bnRoLWNoaWxkKDZuKzYpIHsgLS1zdG9jazogI2RjZDllZjsgLS1taWQ6ICNlYzk2OWU7IC0tZGFyazogIzQ1Mzg3OSB9XG5cbi5wcmludC1jYXJvdXNlbF9faW5rcyB7XG4gIHdpZHRoOiBtaW4oMTAwJSwgMTByZW0pO1xuICBhc3BlY3QtcmF0aW86IDYgLyAxO1xuICBiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQoOTBkZWcsIHZhcigtLXBhcGVyKSAyNSUsIHZhcigtLW1pZCkgMjUlIDUwJSwgdmFyKC0tZGFyaykgNTAlIDc1JSwgdmFyKC0taW5rKSA3NSUpO1xufVxuXG4ucHJpbnQtY2Fyb3VzZWxfX21hcmtlcnMge1xuICBkaXNwbGF5OiBncmlkO1xuICBncmlkLWF1dG8tZmxvdzogY29sdW1uO1xuICBncmlkLWF1dG8tY29sdW1uczogbWlubWF4KDAsIDFmcik7XG4gIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgaXNvbGF0aW9uOiBpc29sYXRlO1xuICBib3JkZXItdG9wOiAxcHggc29saWQgY3VycmVudENvbG9yO1xufVxuXG4ucHJpbnQtY2Fyb3VzZWxfX21hcmtlcnMgYSB7XG4gIGRpc3BsYXk6IGdyaWQ7XG4gIHBsYWNlLWl0ZW1zOiBjZW50ZXI7XG4gIG1pbi1oZWlnaHQ6IDMuMjVyZW07XG4gIGNvbG9yOiBpbmhlcml0O1xuICBmb250OiA2MDAgLjlyZW0vMSB2YXIoLS1tb25vKTtcbiAgdGV4dC1kZWNvcmF0aW9uOiBub25lO1xufVxuXG4ucHJpbnQtY2Fyb3VzZWxfX21hcmtlcnMgYSArIGEgeyBib3JkZXItaW5saW5lLXN0YXJ0OiAxcHggc29saWQgIzExMmUyOTQwIH1cbi5wcmludC1jYXJvdXNlbF9fbWFya2VycyBhOmhvdmVyIHsgdGV4dC1kZWNvcmF0aW9uOiB1bmRlcmxpbmU7IHRleHQtdW5kZXJsaW5lLW9mZnNldDogLjNlbSB9XG4ucHJpbnQtY2Fyb3VzZWxfX21hcmtlcnMgYTpmb2N1cy12aXNpYmxlIHsgb3V0bGluZTogM3B4IHNvbGlkIHZhcigtLWluayk7IG91dGxpbmUtb2Zmc2V0OiAtNXB4IH1cbi5wcmludC1jYXJvdXNlbF9fdHJhY2s6Zm9jdXMtdmlzaWJsZSB7IG91dGxpbmU6IDNweCBzb2xpZCB2YXIoLS1pbmspOyBvdXRsaW5lLW9mZnNldDogNHB4IH1cblxuQG1lZGlhIChtYXgtd2lkdGg6IDQycmVtKSB7XG4gIC5wcmludC1jYXJvdXNlbF9fcGxhdGUgeyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IG1pbm1heCgwLCAxZnIpIH1cbiAgLnByaW50LWNhcm91c2VsX193aW5kb3cgeyBhc3BlY3QtcmF0aW86IDQgLyAzIH1cbiAgLnByaW50LWNhcm91c2VsX19jYXB0aW9uIHtcbiAgICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IG1pbm1heCgwLCAxZnIpIGF1dG87XG4gICAgZ3JpZC10ZW1wbGF0ZS1yb3dzOiBhdXRvIGF1dG87XG4gICAgZ2FwOiAuNDVyZW0gLjhyZW07XG4gICAgcGFkZGluZzogMS4xNXJlbTtcbiAgfVxuICAucHJpbnQtY2Fyb3VzZWxfX251bWJlciB7IGZvbnQtc2l6ZTogLjcycmVtIH1cbiAgLnByaW50LWNhcm91c2VsX190aXRsZSB7IGdyaWQtcm93OiAyOyBmb250LXNpemU6IGNsYW1wKDEuODVyZW0sIDd2dywgMi41cmVtKSB9XG4gIC5wcmludC1jYXJvdXNlbF9faW5rcyB7IGdyaWQtcm93OiAxIC8gMzsgZ3JpZC1jb2x1bW46IDI7IHdpZHRoOiBjbGFtcCg0cmVtLCAxN3Z3LCA2cmVtKTsgYXNwZWN0LXJhdGlvOiA0IH1cbn1cblxuLyogUHJldmlldyBsYXlvdXQgKi9cbiogeyBib3gtc2l6aW5nOiBib3JkZXItYm94IH1cbjpyb290IHsgLS1pbms6ICMxMTJlMjk7IC0tcGFwZXI6ICNmN2Y0ZTk7IC0tbGltZTogI2M3Zjg3OTsgLS1tb25vOiBtb25vc3BhY2UgfVxuYm9keSB7IGNvbG9yOiB2YXIoLS1pbmspOyBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcikgfVxuaDEsIGgzLCBmaWd1cmUsIHAsIG9sLCBoZ3JvdXAgeyBtYXJnaW46IDA7IHBhZGRpbmc6IDAgfVxuLmhpbnQgeyBwYWRkaW5nOiAxcmVtOyB0ZXh0LWFsaWduOiBjZW50ZXI7IHRleHQtd3JhcDogYmFsYW5jZSB9XG5cbkBtZWRpYSAobWF4LWhlaWdodDogMjdyZW0pIHtcbiAgLnByaW50LWNhcm91c2VsX193aW5kb3cgeyBtYXgtaGVpZ2h0OiA0M3N2aCB9XG59XG5cbi8qIENvbXBhY3QgbGFuZHNjYXBlcyBmb3IgdGhlIHNlbGYtY29udGFpbmVkIHByZXZpZXcuICovXG5pbWcge1xuICBiYWNrZ3JvdW5kOlxuICAgIGxpbmVhci1ncmFkaWVudCgxOGRlZywgIzE2M2MzNyAyOCUsIHRyYW5zcGFyZW50IDI4LjIlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQoLTM0ZGVnLCB2YXIoLS1yaWRnZSwgIzQwODE3YikgMzklLCB0cmFuc3BhcmVudCAzOS4yJSksXG4gICAgcmFkaWFsLWdyYWRpZW50KGNpcmNsZSBhdCAzNCUgNDElLCAjZmZlYmFjIDAgMTMlLCB0cmFuc3BhcmVudCAxMy4zJSksXG4gICAgbGluZWFyLWdyYWRpZW50KHZhcigtLXNreSwgI2VmOTg5MyksICNmZmMzODIgNjYlLCAjMzI2Yjc3IDY2JSk7XG59XG5bZGF0YS1wcmludD1cIm1hcnNoXCJdIHsgLS1za3k6ICM4MGM0Yjg7IC0tcmlkZ2U6ICMyZjg4ODAgfVxuW2RhdGEtcHJpbnQ9XCJkdW5lc1wiXSB7IC0tc2t5OiAjZWI5MjYzOyAtLXJpZGdlOiAjYzM2MjM5IH1cbltkYXRhLXByaW50PVwicGluZXNcIl0geyAtLXNreTogI2QzZGQ5NDsgLS1yaWRnZTogIzU0ODA1NCB9XG5bZGF0YS1wcmludD1cImZhbGxzXCJdIHsgLS1za3k6ICNhN2Q4Zjg7IC0tcmlkZ2U6ICM1MjczYTUgfVxuW2RhdGEtcHJpbnQ9XCJkdXNrXCJdIHsgLS1za3k6ICM2YjYxOTk7IC0tcmlkZ2U6ICM1NDQ3NzYgfSIsIm1vdGlvbiI6dHJ1ZX0" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">Toggle <strong>Settings → Motion</strong> to compare. <strong>Copy link</strong> saves your setting and edits. The editor uses simplified artwork.</p>
   </div>
   <div class="stage">
 
 
-    <div class="print-carousel">
+    <div class="print-carousel" data-scroll="carousel">
   <div class="print-carousel__track" role="region" aria-label="Landscape plates. Use the left and right arrow keys to browse." tabindex="0">
     <figure class="print-carousel__plate" id="carousel-dawn">
       <div class="print-carousel__window">
-        <img src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720">
+        <img data-scroll="parallax" src="/demos/kiem-scroll/prints/dawn.svg" alt="A golden river beneath a snowy mountain at sunrise" width="960" height="720">
       </div>
       <figcaption class="print-carousel__caption">
         <span class="print-carousel__number">Plate 01</span>
@@ -450,7 +470,7 @@
       </figcaption>
     </figure><figure class="print-carousel__plate" id="carousel-marsh">
       <div class="print-carousel__window">
-        <img src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720">
+        <img data-scroll="parallax" src="/demos/kiem-scroll/prints/marsh.svg" alt="A white heron among reeds and reflections in a teal marsh" width="960" height="720">
       </div>
       <figcaption class="print-carousel__caption">
         <span class="print-carousel__number">Plate 02</span>
@@ -459,7 +479,7 @@
       </figcaption>
     </figure><figure class="print-carousel__plate" id="carousel-dunes">
       <div class="print-carousel__window">
-        <img src="/demos/kiem-scroll/prints/dunes.svg" alt="Sunlit ridges of sand sweeping across the dunes" width="960" height="720">
+        <img data-scroll="parallax" src="/demos/kiem-scroll/prints/dunes.svg" alt="Sunlit ridges of sand sweeping across the dunes" width="960" height="720">
       </div>
       <figcaption class="print-carousel__caption">
         <span class="print-carousel__number">Plate 03</span>
@@ -468,7 +488,7 @@
       </figcaption>
     </figure><figure class="print-carousel__plate" id="carousel-pines">
       <div class="print-carousel__window">
-        <img src="/demos/kiem-scroll/prints/pines.svg" alt="Birds flying over misty layers of pine trees" width="960" height="720">
+        <img data-scroll="parallax" src="/demos/kiem-scroll/prints/pines.svg" alt="Birds flying over misty layers of pine trees" width="960" height="720">
       </div>
       <figcaption class="print-carousel__caption">
         <span class="print-carousel__number">Plate 04</span>
@@ -477,7 +497,7 @@
       </figcaption>
     </figure><figure class="print-carousel__plate" id="carousel-falls">
       <div class="print-carousel__window">
-        <img src="/demos/kiem-scroll/prints/falls.svg" alt="A waterfall between sandstone cliffs" width="960" height="720">
+        <img data-scroll="parallax" src="/demos/kiem-scroll/prints/falls.svg" alt="A waterfall between sandstone cliffs" width="960" height="720">
       </div>
       <figcaption class="print-carousel__caption">
         <span class="print-carousel__number">Plate 05</span>
@@ -486,7 +506,7 @@
       </figcaption>
     </figure><figure class="print-carousel__plate" id="carousel-dusk">
       <div class="print-carousel__window">
-        <img src="/demos/kiem-scroll/prints/dusk.svg" alt="A sailboat below a full moon and a shooting star" width="960" height="720">
+        <img data-scroll="parallax" src="/demos/kiem-scroll/prints/dusk.svg" alt="A sailboat below a full moon and a shooting star" width="960" height="720">
       </div>
       <figcaption class="print-carousel__caption">
         <span class="print-carousel__number">Plate 06</span>

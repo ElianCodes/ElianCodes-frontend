@@ -21,7 +21,10 @@
     <style>
 .reading { color: var(--lime); --kiem-progress-layer: 16 }
 .cover {
-  position: relative;
+  --kiem-fold-height: 60px;
+  --kiem-fold-layer: 12;
+  --kiem-fold-shadow: 0 .3rem 1.5rem #091d242b;
+  contain: layout;
   height: max(25rem, 100svh);
   overflow: clip;
   color: var(--paper);
@@ -38,13 +41,14 @@
   content: "";
   background: linear-gradient(#0e252ac4, transparent 22%, transparent 42%, #061f25db 100%);
 }
-.cover-title { pointer-events: none;
+.cover-title {
+  pointer-events: none;
   position: absolute;
   inset: auto 4.5vw 0;
   padding-bottom: 5svh;
   z-index: 1;
 }
-.cover-title p { font: .8rem var(--mono); letter-spacing: .11em; text-transform: uppercase }
+.cover-title > p:first-child { font: .8rem var(--mono); letter-spacing: .11em; text-transform: uppercase }
 .cover-title h1 {
   font-size: min(13.8vw, 24svh);
   line-height: 1;
@@ -59,34 +63,49 @@
   .cover-title h1 { font-size: min(26vw, 18svh); line-height: .96; margin-top: .16em }
   .cover-title em { display: block }
 }
-@media screen and (prefers-reduced-motion: no-preference) and (height > 27rem) {
-  @supports (animation-timeline: scroll(root block)) and (animation-range: 0px calc(100svh - 60px)) {
-    body:has(> .cover) { padding-top: 100svh }
-    .cover {
-      position: fixed;
-      z-index: 12;
-      inset: 0 0 auto;
-      animation: cover-fold auto linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0px calc(100svh - 60px);
-    }
-    .cover-title, .cover-view {
-      animation: cover-away auto linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0px 42svh;
-    }
-    .cover-view { animation-range: 50svh calc(100svh - 60px) }
-    @keyframes cover-fold {
-      from { height: 100svh; box-shadow: none }
-      to { height: 60px; box-shadow: 0 .3rem 1.5rem #091d242b }
-    }
-    @keyframes cover-away { to { opacity: 0 } }
-  }
+@media (max-height: 27rem) {
+  .cover-title h1 { font-size: min(13.8vw, 14svh) }
+  .cover .colophon { display: none }
 }
 </style>
   <meta name="generator" content="Kiem (experimental Motion prototype)">
   <style>
 @layer kiem-motion {
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 14rem) {
+  @supports (position: sticky) and (animation-timeline: scroll(root block)) and (animation-range: 0px 100svh) {
+    @keyframes kiem-scroll-fold {
+      from { height: 100svh; margin-bottom: 0; box-shadow: none; }
+      to {
+        height: var(--kiem-fold-height, 4rem);
+        margin-bottom: var(--_kiem-fold-distance);
+        box-shadow: var(--kiem-fold-shadow, 0 .25rem 1rem #0002);
+      }
+    }
+    @keyframes kiem-scroll-fold-away { to { opacity: 0; } }
+    header[data-scroll="fold"]:has(> nav:first-child):not(:has(
+      > :not(nav, h1, hgroup, img[alt=""]), > :not(nav):focus-within, > :not(nav):target, > :not(nav) :target
+    )) {
+      --_kiem-fold-distance: calc(100svh - var(--kiem-fold-height, 4rem));
+      position: sticky;
+      top: 0;
+      z-index: var(--kiem-fold-layer, 2);
+      box-sizing: border-box;
+      overflow: clip;
+      animation: kiem-scroll-fold auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--_kiem-fold-distance);
+      & > :is(h1, hgroup, img[alt=""]) {
+        animation: kiem-scroll-fold-away auto linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px calc(var(--_kiem-fold-distance) / 2);
+      }
+      & > img[alt=""] {
+        animation-range: calc(var(--_kiem-fold-distance) / 2) var(--_kiem-fold-distance);
+      }
+    }
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll(root block)) {
     @keyframes kiem-scroll-progress {
@@ -113,21 +132,21 @@
   <body id="top">
     <a class="skip" href="#main">Skip to demo</a>
     <div class="reading" data-scroll="progress" aria-hidden="true"></div>
-<header class="cover">
-  <img class="cover-view" src="/demos/kiem-scroll/prints/dawn.svg" alt="" width="960" height="720" fetchpriority="high">
-  <div class="mast-line">
+<header data-scroll="fold" class="cover">
+  <nav class="mast-line">
     <a class="wordmark" href="/blog/26-12-29-scroll-driven-animations-in-kiem">← Blog</a>
     <span>Motion / Experimental</span>
     <a href="/demos/kiem-scroll/#index">All demos ↗</a>
-  </div>
-  <div class="cover-title">
+  </nav>
+  <img class="cover-view" src="/demos/kiem-scroll/prints/dawn.svg" alt="" width="960" height="720" fetchpriority="high">
+  <hgroup class="cover-title">
     <p>Field notes on native CSS</p>
     <h1>Scroll <em>studies</em></h1>
-    <div class="colophon">
+    <p class="colophon">
       <span>After Bramus Van Damme</span>
       <span>Scroll to explore ↓</span>
-    </div>
-  </div>
+    </p>
+  </hgroup>
 </header>
 
 
@@ -135,7 +154,7 @@
   <section class="study" id="opening" aria-labelledby="heading-opening">
   <div class="legend">
     <div>
-      <p class="eyebrow">Study 01 <span> / </span> 701 B Motion CSS</p>
+      <p class="eyebrow">Study 01 <span> / </span> 2,148 B Motion CSS</p>
       <h2 id="heading-opening">From cover to header</h2>
     </div>
     <div class="instructions">
@@ -149,7 +168,7 @@
   <details class="source">
     <summary>View source</summary>
     <div class="source-body">
-      <p>One attribute draws the reading line. The cover has its own timing, typography and shadow, so those stay in opening.css.</p>
+      <p>Progress follows the entire page. Fold finishes as soon as the cover reaches the height of the navigation. Set --kiem-fold-height to match the bar.</p>
       <div class="references">
         <span>Bramus</span>
         <a href="https://scroll-driven-animations.style/demos/progress-bar/css/">Reading progress ↗</a><a href="https://scroll-driven-animations.style/demos/cover-to-fixed-header/css/">Cover to header ↗</a><a href="https://scroll-driven-animations.style/demos/shrinking-header-shadow/css/">Shrinking header ↗</a>
@@ -158,27 +177,115 @@
         <div>
           <h3>Opening.kiem</h3>
           <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;reading&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;progress&quot;</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
-<span class="tok-operator">&lt;</span><span class="tok-tag">header</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;cover&quot;</span><span class="tok-operator">&gt;</span>
-  <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;cover-view&quot;</span> <span class="tok-attr">src</span><span class="tok-operator">=</span><span class="tok-string">&quot;/prints/dawn.svg&quot;</span> <span class="tok-attr">alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span> <span class="tok-attr">fetchpriority</span><span class="tok-operator">=</span><span class="tok-string">&quot;high&quot;</span><span class="tok-operator">&gt;</span>
-  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;mast-line&quot;</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;</span><span class="tok-tag">header</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;fold&quot;</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;cover&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">nav</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;mast-line&quot;</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;wordmark&quot;</span> <span class="tok-attr">href</span><span class="tok-operator">=</span><span class="tok-string">&quot;#top&quot;</span><span class="tok-operator">&gt;</span>Kiem<span class="tok-operator">&lt;/</span><span class="tok-tag">a</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>Motion / Experimental<span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">a</span> <span class="tok-attr">data-bind-href</span><span class="tok-operator">=</span><span class="tok-string">&quot;props.guide&quot;</span><span class="tok-operator">&gt;</span>Index ↓<span class="tok-operator">&lt;/</span><span class="tok-tag">a</span><span class="tok-operator">&gt;</span>
-  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
-  <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;cover-title&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">nav</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;cover-view&quot;</span> <span class="tok-attr">src</span><span class="tok-operator">=</span><span class="tok-string">&quot;/prints/dawn.svg&quot;</span> <span class="tok-attr">alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span> <span class="tok-attr">fetchpriority</span><span class="tok-operator">=</span><span class="tok-string">&quot;high&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">hgroup</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;cover-title&quot;</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">p</span><span class="tok-operator">&gt;</span>Field notes on native CSS<span class="tok-operator">&lt;/</span><span class="tok-tag">p</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">h1</span><span class="tok-operator">&gt;</span>Scroll <span class="tok-operator">&lt;</span><span class="tok-tag">em</span><span class="tok-operator">&gt;</span>studies<span class="tok-operator">&lt;/</span><span class="tok-tag">em</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">h1</span><span class="tok-operator">&gt;</span>
-    <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;colophon&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">p</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;colophon&quot;</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>After Bramus Van Damme<span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>Scroll to explore ↓<span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
-    <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
-  <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">p</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">hgroup</span><span class="tok-operator">&gt;</span>
 <span class="tok-operator">&lt;/</span><span class="tok-tag">header</span><span class="tok-operator">&gt;</span>
 </code></pre>
         </div>
         <div>
-          <h3>Generated by Kiem · 701 B Motion CSS</h3>
-          <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+          <h3>opening.css · 1,456 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.reading</span> { <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>); <span class="tok-attr">--kiem-progress-layer</span>: <span class="tok-number">16</span> }
+<span class="tok-tag">.cover</span> {
+  <span class="tok-attr">--kiem-fold-height</span>: <span class="tok-number">60px</span>;
+  <span class="tok-attr">--kiem-fold-layer</span>: <span class="tok-number">12</span>;
+  <span class="tok-attr">--kiem-fold-shadow</span>: <span class="tok-number">0</span> .<span class="tok-number">3rem</span> <span class="tok-number">1.5rem</span> <span class="tok-number">#091d242b</span>;
+  <span class="tok-attr">contain</span>: layout;
+  <span class="tok-attr">height</span>: <span class="tok-function">max</span>(<span class="tok-number">25rem</span>, <span class="tok-number">100svh</span>);
+  <span class="tok-attr">overflow</span>: clip;
+  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+}
+<span class="tok-tag">.cover-view</span>, <span class="tok-attr">.cover</span>::<span class="tok-tag">after</span> {
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">inset</span>: <span class="tok-number">0</span>;
+  <span class="tok-attr">width</span>: <span class="tok-number">100%</span>;
+  <span class="tok-attr">height</span>: <span class="tok-number">100%</span>;
+}
+<span class="tok-tag">.cover-view</span> { <span class="tok-attr">object-fit</span>: cover; <span class="tok-attr">object-position</span>: <span class="tok-number">50%</span> <span class="tok-number">43%</span> }
+<span class="tok-attr">.cover</span>::<span class="tok-tag">after</span> {
+  <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+  <span class="tok-attr">background</span>: <span class="tok-function">linear-gradient</span>(<span class="tok-number">#0e252ac4</span>, transparent <span class="tok-number">22%</span>, transparent <span class="tok-number">42%</span>, <span class="tok-number">#061f25db</span> <span class="tok-number">100%</span>);
+}
+<span class="tok-tag">.cover-title</span> {
+  <span class="tok-attr">pointer-events</span>: none;
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">inset</span>: auto <span class="tok-number">4.5vw</span> <span class="tok-number">0</span>;
+  <span class="tok-attr">padding-bottom</span>: <span class="tok-number">5svh</span>;
+  <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+}
+<span class="tok-tag">.cover-title</span> &gt; <span class="tok-attr">p</span>:<span class="tok-tag">first-child</span> { <span class="tok-attr">font</span>: .<span class="tok-number">8rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>); <span class="tok-attr">letter-spacing</span>: .<span class="tok-number">11em</span>; <span class="tok-attr">text-transform</span>: uppercase }
+<span class="tok-tag">.cover-title</span> <span class="tok-tag">h1</span> {
+  <span class="tok-attr">font-size</span>: <span class="tok-function">min</span>(<span class="tok-number">13.8vw</span>, <span class="tok-number">24svh</span>);
+  <span class="tok-attr">line-height</span>: <span class="tok-number">1</span>;
+  <span class="tok-attr">font-weight</span>: <span class="tok-number">500</span>;
+  <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">08em</span>;
+  <span class="tok-attr">margin</span>: .<span class="tok-number">05em</span> <span class="tok-number">0</span> .<span class="tok-number">24em</span> -.<span class="tok-number">045em</span>;
+}
+<span class="tok-tag">.cover-title</span> <span class="tok-tag">em</span> { <span class="tok-attr">font</span>: italic <span class="tok-number">400</span> <span class="tok-number">1.05em</span>/<span class="tok-number">1</span> Georgia, serif; <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">065em</span>; <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>) }
+<span class="tok-tag">.cover</span> <span class="tok-tag">.colophon</span> { <span class="tok-attr">padding</span>: <span class="tok-number">1.15rem</span> <span class="tok-number">0</span> <span class="tok-number">0</span>; <span class="tok-attr">border-top</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#f7f4e980</span> }
+<span class="tok-tag">.cover</span> <span class="tok-tag">.colophon</span> <span class="tok-attr">span</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">text-align</span>: right }
+<span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">39rem</span>) {
+  <span class="tok-tag">.cover-title</span> <span class="tok-tag">h1</span> { <span class="tok-attr">font-size</span>: <span class="tok-function">min</span>(<span class="tok-number">26vw</span>, <span class="tok-number">18svh</span>); <span class="tok-attr">line-height</span>: .<span class="tok-number">96</span>; <span class="tok-attr">margin-top</span>: .<span class="tok-number">16em</span> }
+  <span class="tok-tag">.cover-title</span> <span class="tok-tag">em</span> { <span class="tok-attr">display</span>: block }
+}
+<span class="tok-keyword">@media</span> (<span class="tok-attr">max-height</span>: <span class="tok-number">27rem</span>) {
+  <span class="tok-tag">.cover-title</span> <span class="tok-tag">h1</span> { <span class="tok-attr">font-size</span>: <span class="tok-function">min</span>(<span class="tok-number">13.8vw</span>, <span class="tok-number">14svh</span>) }
+  <span class="tok-tag">.cover</span> <span class="tok-tag">.colophon</span> { <span class="tok-attr">display</span>: none }
+}
+</code></pre>
+        </div>
+      </div>
+      <details class="generated">
+        <summary>How Kiem does it · 2,148 B Motion CSS</summary>
+        <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) <span class="tok-function">and</span> (<span class="tok-attr">min-height</span>: <span class="tok-number">14rem</span>) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">position</span>: sticky) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block)) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">100svh</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-fold</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">height</span>: <span class="tok-number">100svh</span>; <span class="tok-attr">margin-bottom</span>: <span class="tok-number">0</span>; <span class="tok-attr">box-shadow</span>: none; }
+      <span class="tok-tag">to</span> {
+        <span class="tok-attr">height</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-fold-height</span>, <span class="tok-number">4rem</span>);
+        <span class="tok-attr">margin-bottom</span>: <span class="tok-function">var</span>(<span class="tok-attr">--_kiem-fold-distance</span>);
+        <span class="tok-attr">box-shadow</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-fold-shadow</span>, <span class="tok-number">0</span> .<span class="tok-number">25rem</span> <span class="tok-number">1rem</span> <span class="tok-number">#0002</span>);
+      }
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-fold-away</span> { <span class="tok-tag">to</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">0</span>; } }
+    header[data-scroll=<span class="tok-string">&quot;fold&quot;</span>]:<span class="tok-function">has</span>(&gt; <span class="tok-attr">nav</span>:first-child):<span class="tok-function">not</span>(:<span class="tok-function">has</span>(
+      &gt; :<span class="tok-function">not</span>(nav, h1, hgroup, img[alt=<span class="tok-string">&quot;&quot;</span>]), &gt; :<span class="tok-function">not</span>(nav):focus-within, &gt; :<span class="tok-function">not</span>(nav):target, &gt; :<span class="tok-function">not</span>(nav) :target
+    )) {
+      <span class="tok-attr">--_kiem-fold-distance</span>: <span class="tok-function">calc</span>(<span class="tok-number">100svh</span> - <span class="tok-function">var</span>(<span class="tok-attr">--kiem-fold-height</span>, <span class="tok-number">4rem</span>));
+      <span class="tok-attr">position</span>: sticky;
+      <span class="tok-attr">top</span>: <span class="tok-number">0</span>;
+      <span class="tok-attr">z-index</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-fold-layer</span>, <span class="tok-number">2</span>);
+      <span class="tok-attr">box-sizing</span>: border-box;
+      <span class="tok-attr">overflow</span>: clip;
+      <span class="tok-attr">animation</span>: kiem-scroll-fold auto linear both;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block);
+      <span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-function">var</span>(<span class="tok-attr">--_kiem-fold-distance</span>);
+      &amp; &gt; :<span class="tok-function">is</span>(h1, hgroup, img[alt=<span class="tok-string">&quot;&quot;</span>]) {
+        <span class="tok-attr">animation</span>: kiem-scroll-fold-away auto linear both;
+        <span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block);
+        <span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--_kiem-fold-distance</span>) / <span class="tok-number">2</span>);
+      }
+      &amp; &gt; img[alt=<span class="tok-string">&quot;&quot;</span>] {
+        <span class="tok-attr">animation-range</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--_kiem-fold-distance</span>) / <span class="tok-number">2</span>) <span class="tok-function">var</span>(<span class="tok-attr">--_kiem-fold-distance</span>);
+      }
+    }
+  }
+}
+
 <span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
   <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block)) {
     <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-progress</span> {
@@ -202,80 +309,11 @@
 }
 }
 </code></pre>
-        </div>
-        <div>
-          <h3>opening.css · 2,103 B authored CSS</h3>
-          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.reading</span> { <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>); <span class="tok-attr">--kiem-progress-layer</span>: <span class="tok-number">16</span> }
-<span class="tok-tag">.cover</span> {
-  <span class="tok-attr">position</span>: relative;
-  <span class="tok-attr">height</span>: <span class="tok-function">max</span>(<span class="tok-number">25rem</span>, <span class="tok-number">100svh</span>);
-  <span class="tok-attr">overflow</span>: clip;
-  <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>);
-  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
-}
-<span class="tok-tag">.cover-view</span>, <span class="tok-attr">.cover</span>::<span class="tok-tag">after</span> {
-  <span class="tok-attr">position</span>: absolute;
-  <span class="tok-attr">inset</span>: <span class="tok-number">0</span>;
-  <span class="tok-attr">width</span>: <span class="tok-number">100%</span>;
-  <span class="tok-attr">height</span>: <span class="tok-number">100%</span>;
-}
-<span class="tok-tag">.cover-view</span> { <span class="tok-attr">object-fit</span>: cover; <span class="tok-attr">object-position</span>: <span class="tok-number">50%</span> <span class="tok-number">43%</span> }
-<span class="tok-attr">.cover</span>::<span class="tok-tag">after</span> {
-  <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
-  <span class="tok-attr">background</span>: <span class="tok-function">linear-gradient</span>(<span class="tok-number">#0e252ac4</span>, transparent <span class="tok-number">22%</span>, transparent <span class="tok-number">42%</span>, <span class="tok-number">#061f25db</span> <span class="tok-number">100%</span>);
-}
-<span class="tok-tag">.cover-title</span> { <span class="tok-attr">pointer-events</span>: none;
-  <span class="tok-attr">position</span>: absolute;
-  <span class="tok-attr">inset</span>: auto <span class="tok-number">4.5vw</span> <span class="tok-number">0</span>;
-  <span class="tok-attr">padding-bottom</span>: <span class="tok-number">5svh</span>;
-  <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
-}
-<span class="tok-tag">.cover-title</span> <span class="tok-tag">p</span> { <span class="tok-attr">font</span>: .<span class="tok-number">8rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>); <span class="tok-attr">letter-spacing</span>: .<span class="tok-number">11em</span>; <span class="tok-attr">text-transform</span>: uppercase }
-<span class="tok-tag">.cover-title</span> <span class="tok-tag">h1</span> {
-  <span class="tok-attr">font-size</span>: <span class="tok-function">min</span>(<span class="tok-number">13.8vw</span>, <span class="tok-number">24svh</span>);
-  <span class="tok-attr">line-height</span>: <span class="tok-number">1</span>;
-  <span class="tok-attr">font-weight</span>: <span class="tok-number">500</span>;
-  <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">08em</span>;
-  <span class="tok-attr">margin</span>: .<span class="tok-number">05em</span> <span class="tok-number">0</span> .<span class="tok-number">24em</span> -.<span class="tok-number">045em</span>;
-}
-<span class="tok-tag">.cover-title</span> <span class="tok-tag">em</span> { <span class="tok-attr">font</span>: italic <span class="tok-number">400</span> <span class="tok-number">1.05em</span>/<span class="tok-number">1</span> Georgia, serif; <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">065em</span>; <span class="tok-attr">color</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>) }
-<span class="tok-tag">.cover</span> <span class="tok-tag">.colophon</span> { <span class="tok-attr">padding</span>: <span class="tok-number">1.15rem</span> <span class="tok-number">0</span> <span class="tok-number">0</span>; <span class="tok-attr">border-top</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#f7f4e980</span> }
-<span class="tok-tag">.cover</span> <span class="tok-tag">.colophon</span> <span class="tok-attr">span</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">text-align</span>: right }
-<span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">39rem</span>) {
-  <span class="tok-tag">.cover-title</span> <span class="tok-tag">h1</span> { <span class="tok-attr">font-size</span>: <span class="tok-function">min</span>(<span class="tok-number">26vw</span>, <span class="tok-number">18svh</span>); <span class="tok-attr">line-height</span>: .<span class="tok-number">96</span>; <span class="tok-attr">margin-top</span>: .<span class="tok-number">16em</span> }
-  <span class="tok-tag">.cover-title</span> <span class="tok-tag">em</span> { <span class="tok-attr">display</span>: block }
-}
-<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) <span class="tok-function">and</span> (height &gt; <span class="tok-number">27rem</span>) {
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block)) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-function">calc</span>(<span class="tok-number">100svh</span> - <span class="tok-number">60px</span>)) {
-    <span class="tok-attr">body</span>:<span class="tok-function">has</span>(&gt; <span class="tok-tag">.cover</span>) { <span class="tok-attr">padding-top</span>: <span class="tok-number">100svh</span> }
-    <span class="tok-tag">.cover</span> {
-      <span class="tok-attr">position</span>: fixed;
-      <span class="tok-attr">z-index</span>: <span class="tok-number">12</span>;
-      <span class="tok-attr">inset</span>: <span class="tok-number">0</span> <span class="tok-number">0</span> auto;
-      <span class="tok-attr">animation</span>: cover-fold auto linear both;
-      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block);
-      <span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-function">calc</span>(<span class="tok-number">100svh</span> - <span class="tok-number">60px</span>);
-    }
-    <span class="tok-tag">.cover-title</span>, <span class="tok-tag">.cover-view</span> {
-      <span class="tok-attr">animation</span>: cover-away auto linear both;
-      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">scroll</span>(root block);
-      <span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">42svh</span>;
-    }
-    <span class="tok-tag">.cover-view</span> { <span class="tok-attr">animation-range</span>: <span class="tok-number">50svh</span> <span class="tok-function">calc</span>(<span class="tok-number">100svh</span> - <span class="tok-number">60px</span>) }
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">cover-fold</span> {
-      <span class="tok-tag">from</span> { <span class="tok-attr">height</span>: <span class="tok-number">100svh</span>; <span class="tok-attr">box-shadow</span>: none }
-      <span class="tok-tag">to</span> { <span class="tok-attr">height</span>: <span class="tok-number">60px</span>; <span class="tok-attr">box-shadow</span>: <span class="tok-number">0</span> .<span class="tok-number">3rem</span> <span class="tok-number">1.5rem</span> <span class="tok-number">#091d242b</span> }
-    }
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">cover-away</span> { <span class="tok-tag">to</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">0</span> } }
-  }
-}
-</code></pre>
-        </div>
-      </div>
+      </details>
     </div>
   </details>
-  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxkaXYgY2xhc3M9XCJyZWFkaW5nXCIgZGF0YS1zY3JvbGw9XCJwcm9ncmVzc1wiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPjwvZGl2PlxuPGhlYWRlciBpZD1cInRvcFwiIGNsYXNzPVwiY292ZXJcIj5cbiAgPGltZyBjbGFzcz1cImNvdmVyLXZpZXdcIiBzcmM9XCJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzQnIGhlaWdodD0nMycvJTNFXCIgZGF0YS1wcmludD1cImRhd25cIiBhbHQ9XCJcIiB3aWR0aD1cIjk2MFwiIGhlaWdodD1cIjcyMFwiIGZldGNocHJpb3JpdHk9XCJoaWdoXCI-XG4gIDxkaXYgY2xhc3M9XCJtYXN0LWxpbmVcIj5cbiAgICA8YSBjbGFzcz1cIndvcmRtYXJrXCIgaHJlZj1cIiN0b3BcIj5LaWVtPC9hPlxuICAgIDxhIGhyZWY9XCIjZW5kXCI-RW5kIOKGkzwvYT5cbiAgPC9kaXY-XG4gIDxkaXYgY2xhc3M9XCJjb3Zlci10aXRsZVwiPlxuICAgIDxwPkZpZWxkIG5vdGVzIG9uIG5hdGl2ZSBDU1M8L3A-XG4gICAgPGgxPlNjcm9sbCA8ZW0-c3R1ZGllczwvZW0-PC9oMT5cbiAgICA8ZGl2IGNsYXNzPVwiY29sb3Bob25cIj5cbiAgICAgIDxzcGFuPkFmdGVyIEJyYW11cyBWYW4gRGFtbWU8L3NwYW4-XG4gICAgICA8c3Bhbj5TY3JvbGwgdG8gZXhwbG9yZSDihpM8L3NwYW4-XG4gICAgPC9kaXY-XG4gIDwvZGl2PlxuPC9oZWFkZXI-XG48cCBjbGFzcz1cImhpbnRcIj5UaGUgY292ZXIgZm9sZHMgYXdheSBhcyB5b3Ugc2Nyb2xsLiBUaGUgZ3JlZW4gbGluZSB0cmFja3MgdGhlIHdob2xlIHBhZ2UuPC9wPlxuPHAgY2xhc3M9XCJoaW50XCIgaWQ9XCJlbmRcIj5TY3JvbGwgdXAgdG8gdW5mb2xkIHRoZSBjb3Zlci48L3A-XG4iLCJkYXRhIjoie30iLCJjc3MiOiIvKiBNb3Rpb24gQ1NTIGZyb20gdGhlIEtpZW0gcHJvdG90eXBlLCBpbmNsdWRlZCBkaXJlY3RseSBmb3IgYWxwaGEuNi4gKi9cbkBsYXllciBraWVtLW1vdGlvbiB7XG5AbWVkaWEgc2NyZWVuIGFuZCAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogbm8tcHJlZmVyZW5jZSkge1xuICBAc3VwcG9ydHMgKGFuaW1hdGlvbi10aW1lbGluZTogc2Nyb2xsKHJvb3QgYmxvY2spKSB7XG4gICAgQGtleWZyYW1lcyBraWVtLXNjcm9sbC1wcm9ncmVzcyB7XG4gICAgICB0byB7IHNjYWxlOiAxIDE7IH1cbiAgICB9XG4gICAgW2RhdGEtc2Nyb2xsPVwicHJvZ3Jlc3NcIl06OmJlZm9yZSB7XG4gICAgICBjb250ZW50OiBcIlwiO1xuICAgICAgcG9zaXRpb246IGZpeGVkO1xuICAgICAgaW5zZXQ6IDAgMCBhdXRvO1xuICAgICAgaGVpZ2h0OiB2YXIoLS1raWVtLXByb2dyZXNzLXNpemUsIDRweCk7XG4gICAgICB6LWluZGV4OiB2YXIoLS1raWVtLXByb2dyZXNzLWxheWVyLCAxMCk7XG4gICAgICBwb2ludGVyLWV2ZW50czogbm9uZTtcbiAgICAgIGJhY2tncm91bmQ6IGN1cnJlbnRDb2xvcjtcbiAgICAgIHRyYW5zZm9ybS1vcmlnaW46IGxlZnQ7XG4gICAgICBzY2FsZTogMCAxO1xuICAgICAgYW5pbWF0aW9uOiBraWVtLXNjcm9sbC1wcm9ncmVzcyBhdXRvIGxpbmVhciBib3RoO1xuICAgICAgYW5pbWF0aW9uLXRpbWVsaW5lOiBzY3JvbGwocm9vdCBibG9jayk7XG4gICAgfVxuICAgIFtkYXRhLXNjcm9sbD1cInByb2dyZXNzXCJdOmRpcihydGwpOjpiZWZvcmUgeyB0cmFuc2Zvcm0tb3JpZ2luOiByaWdodDsgfVxuICB9XG59XG59XG5cbi5yZWFkaW5nIHsgY29sb3I6IHZhcigtLWxpbWUpOyAtLWtpZW0tcHJvZ3Jlc3MtbGF5ZXI6IDE2IH1cbi5jb3ZlciB7XG4gIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgaGVpZ2h0OiBtYXgoMjVyZW0sIDEwMHN2aCk7XG4gIG92ZXJmbG93OiBjbGlwO1xuICBjb2xvcjogdmFyKC0tcGFwZXIpO1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1pbmspO1xufVxuLmNvdmVyLXZpZXcsIC5jb3Zlcjo6YWZ0ZXIge1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIGluc2V0OiAwO1xuICB3aWR0aDogMTAwJTtcbiAgaGVpZ2h0OiAxMDAlO1xufVxuLmNvdmVyLXZpZXcgeyBvYmplY3QtZml0OiBjb3Zlcjsgb2JqZWN0LXBvc2l0aW9uOiA1MCUgNDMlIH1cbi5jb3Zlcjo6YWZ0ZXIge1xuICBjb250ZW50OiBcIlwiO1xuICBiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQoIzBlMjUyYWM0LCB0cmFuc3BhcmVudCAyMiUsIHRyYW5zcGFyZW50IDQyJSwgIzA2MWYyNWRiIDEwMCUpO1xufVxuLmNvdmVyLXRpdGxlIHsgcG9pbnRlci1ldmVudHM6IG5vbmU7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgaW5zZXQ6IGF1dG8gNC41dncgMDtcbiAgcGFkZGluZy1ib3R0b206IDVzdmg7XG4gIHotaW5kZXg6IDE7XG59XG4uY292ZXItdGl0bGUgcCB7IGZvbnQ6IC44cmVtIHZhcigtLW1vbm8pOyBsZXR0ZXItc3BhY2luZzogLjExZW07IHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2UgfVxuLmNvdmVyLXRpdGxlIGgxIHtcbiAgZm9udC1zaXplOiBtaW4oMTMuOHZ3LCAyNHN2aCk7XG4gIGxpbmUtaGVpZ2h0OiAxO1xuICBmb250LXdlaWdodDogNTAwO1xuICBsZXR0ZXItc3BhY2luZzogLS4wOGVtO1xuICBtYXJnaW46IC4wNWVtIDAgLjI0ZW0gLS4wNDVlbTtcbn1cbi5jb3Zlci10aXRsZSBlbSB7IGZvbnQ6IGl0YWxpYyA0MDAgMS4wNWVtLzEgR2VvcmdpYSwgc2VyaWY7IGxldHRlci1zcGFjaW5nOiAtLjA2NWVtOyBjb2xvcjogdmFyKC0tbGltZSkgfVxuLmNvdmVyIC5jb2xvcGhvbiB7IHBhZGRpbmc6IDEuMTVyZW0gMCAwOyBib3JkZXItdG9wOiAxcHggc29saWQgI2Y3ZjRlOTgwIH1cbi5jb3ZlciAuY29sb3Bob24gc3BhbjpsYXN0LWNoaWxkIHsgdGV4dC1hbGlnbjogcmlnaHQgfVxuQG1lZGlhIChtYXgtd2lkdGg6IDM5cmVtKSB7XG4gIC5jb3Zlci10aXRsZSBoMSB7IGZvbnQtc2l6ZTogbWluKDI2dncsIDE4c3ZoKTsgbGluZS1oZWlnaHQ6IC45NjsgbWFyZ2luLXRvcDogLjE2ZW0gfVxuICAuY292ZXItdGl0bGUgZW0geyBkaXNwbGF5OiBibG9jayB9XG59XG5AbWVkaWEgc2NyZWVuIGFuZCAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogbm8tcHJlZmVyZW5jZSkgYW5kIChtaW4taGVpZ2h0OiAxNHJlbSkge1xuICBAc3VwcG9ydHMgKGFuaW1hdGlvbi10aW1lbGluZTogc2Nyb2xsKHJvb3QgYmxvY2spKSBhbmQgKGFuaW1hdGlvbi1yYW5nZTogMHB4IGNhbGMoMTAwc3ZoIC0gNjBweCkpIHtcbiAgICBib2R5Omhhcyg-IC5jb3ZlcikgeyBwYWRkaW5nLXRvcDogMTAwc3ZoIH1cbiAgICAuY292ZXIge1xuICAgICAgcG9zaXRpb246IGZpeGVkO1xuICAgICAgei1pbmRleDogMTI7XG4gICAgICBpbnNldDogMCAwIGF1dG87XG4gICAgICBhbmltYXRpb246IGNvdmVyLWZvbGQgYXV0byBsaW5lYXIgYm90aDtcbiAgICAgIGFuaW1hdGlvbi10aW1lbGluZTogc2Nyb2xsKHJvb3QgYmxvY2spO1xuICAgICAgYW5pbWF0aW9uLXJhbmdlOiAwcHggY2FsYygxMDBzdmggLSA2MHB4KTtcbiAgICB9XG4gICAgLmNvdmVyLXRpdGxlLCAuY292ZXItdmlldyB7XG4gICAgICBhbmltYXRpb246IGNvdmVyLWF3YXkgYXV0byBsaW5lYXIgYm90aDtcbiAgICAgIGFuaW1hdGlvbi10aW1lbGluZTogc2Nyb2xsKHJvb3QgYmxvY2spO1xuICAgICAgYW5pbWF0aW9uLXJhbmdlOiAwcHggNDJzdmg7XG4gICAgfVxuICAgIC5jb3Zlci12aWV3IHsgYW5pbWF0aW9uLXJhbmdlOiA1MHN2aCBjYWxjKDEwMHN2aCAtIDYwcHgpIH1cbiAgICBAa2V5ZnJhbWVzIGNvdmVyLWZvbGQge1xuICAgICAgZnJvbSB7IGhlaWdodDogMTAwc3ZoOyBib3gtc2hhZG93OiBub25lIH1cbiAgICAgIHRvIHsgaGVpZ2h0OiA2MHB4OyBib3gtc2hhZG93OiAwIC4zcmVtIDEuNXJlbSAjMDkxZDI0MmIgfVxuICAgIH1cbiAgICBAa2V5ZnJhbWVzIGNvdmVyLWF3YXkgeyB0byB7IG9wYWNpdHk6IDAgfSB9XG4gIH1cbn1cblxuLyogUHJldmlldyBsYXlvdXQgKi9cbiogeyBib3gtc2l6aW5nOiBib3JkZXItYm94IH1cbjpyb290IHsgLS1pbms6ICMxMTJlMjk7IC0tcGFwZXI6ICNmN2Y0ZTk7IC0tbGltZTogI2M3Zjg3OTsgLS1tb25vOiBtb25vc3BhY2UgfVxuYm9keSB7IGNvbG9yOiB2YXIoLS1pbmspOyBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcikgfVxuaDEsIGgzLCBmaWd1cmUsIHAsIG9sIHsgbWFyZ2luOiAwOyBwYWRkaW5nOiAwIH1cbi5oaW50IHsgcGFkZGluZzogMXJlbTsgdGV4dC1hbGlnbjogY2VudGVyIH1cbi5tYXN0LWxpbmUsIC5jb2xvcGhvbiB7XG4gIGRpc3BsYXk6IGZsZXg7IGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgZm9udDogLjhyZW0gdmFyKC0tbW9ubyk7IGNvbG9yOiB2YXIoLS1wYXBlcik7XG59XG4ubWFzdC1saW5lIHsgcGFkZGluZy1pbmxpbmU6IDV2dzsgcG9zaXRpb246IHJlbGF0aXZlOyB6LWluZGV4OiAxOyBoZWlnaHQ6IDYwcHggfVxuLm1hc3QtbGluZSBhIHsgY29sb3I6IGluaGVyaXQgfVxuLmhpbnQgeyBwYWRkaW5nLXRvcDogMzVzdmg7IG1pbi1oZWlnaHQ6IDE2NXN2aCB9XG4uY292ZXIgeyBoZWlnaHQ6IDEwMHN2aCB9XG5cbi8qIFRoZSBjb21wYWN0IGVkaXRvciB1c2VzIENTUyBsYW5kc2NhcGVzIGluIHBsYWNlIG9mIGV4dGVybmFsIGFydHdvcmsuICovXG5pbWcge1xuICBiYWNrZ3JvdW5kOlxuICAgIGxpbmVhci1ncmFkaWVudCgxOGRlZywgIzE2M2MzNyAyOCUsIHRyYW5zcGFyZW50IDI4LjIlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQoLTM0ZGVnLCB2YXIoLS1yaWRnZSwgIzQwODE3YikgMzklLCB0cmFuc3BhcmVudCAzOS4yJSksXG4gICAgcmFkaWFsLWdyYWRpZW50KGNpcmNsZSBhdCAzNCUgNDElLCAjZmZlYmFjIDAgMTMlLCB0cmFuc3BhcmVudCAxMy4zJSksXG4gICAgbGluZWFyLWdyYWRpZW50KHZhcigtLXNreSwgI2VmOTg5MyksICNmZmMzODIgNjYlLCAjMzI2Yjc3IDY2JSk7XG59XG5bZGF0YS1wcmludD1cIm1hcnNoXCJdLCAubWFyc2ggeyAtLXNreTogIzgwYzRiODsgLS1yaWRnZTogIzJmODg4MCB9XG4uZHVuZXMgeyAtLXNreTogI2ViOTI2MzsgLS1yaWRnZTogI2MzNjIzOSB9XG4ucGluZXMgeyAtLXNreTogI2QzZGQ5NDsgLS1yaWRnZTogIzU0ODA1NCB9XG4uZmFsbHMgeyAtLXNreTogI2E3ZDhmODsgLS1yaWRnZTogIzUyNzNhNSB9XG5bZGF0YS1wcmludD1cImR1c2tcIl0sIC5kdXNrIHsgLS1za3k6ICM2YjYxOTk7IC0tcmlkZ2U6ICM1NDQ3NzYgfVxuIn0" referrerpolicy="no-referrer">Edit in Playground ↗</a>
-  <p class="edit-note">The editor uses simplified artwork and the compiled Motion CSS. Use <strong>Copy link</strong> there to share your edits.</p>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxkaXYgaWQ9XCJ0b3BcIiBjbGFzcz1cInJlYWRpbmdcIiBkYXRhLXNjcm9sbD1cInByb2dyZXNzXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI-PC9kaXY-XG48aGVhZGVyIGRhdGEtc2Nyb2xsPVwiZm9sZFwiIGNsYXNzPVwiY292ZXJcIj5cbiAgPG5hdiBjbGFzcz1cIm1hc3QtbGluZVwiPlxuICAgIDxhIGNsYXNzPVwid29yZG1hcmtcIiBocmVmPVwiI3RvcFwiPktpZW08L2E-XG4gICAgPGEgaHJlZj1cIiNlbmRcIj5FbmQg4oaTPC9hPlxuICA8L25hdj5cbiAgPGltZyBjbGFzcz1cImNvdmVyLXZpZXdcIiBzcmM9XCJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzQnIGhlaWdodD0nMycvJTNFXCIgZGF0YS1wcmludD1cImRhd25cIiBhbHQ9XCJcIiB3aWR0aD1cIjk2MFwiIGhlaWdodD1cIjcyMFwiIGZldGNocHJpb3JpdHk9XCJoaWdoXCI-XG4gIDxoZ3JvdXAgY2xhc3M9XCJjb3Zlci10aXRsZVwiPlxuICAgIDxwPkZpZWxkIG5vdGVzIG9uIG5hdGl2ZSBDU1M8L3A-XG4gICAgPGgxPlNjcm9sbCA8ZW0-c3R1ZGllczwvZW0-PC9oMT5cbiAgICA8cCBjbGFzcz1cImNvbG9waG9uXCI-XG4gICAgICA8c3Bhbj5BZnRlciBCcmFtdXMgVmFuIERhbW1lPC9zcGFuPlxuICAgICAgPHNwYW4-U2Nyb2xsIHRvIGV4cGxvcmUg4oaTPC9zcGFuPlxuICAgIDwvcD5cbiAgPC9oZ3JvdXA-XG48L2hlYWRlcj5cbjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBiYWNrIHVwIHRvIHVuZm9sZCB0aGUgY292ZXIuIFJlbW92ZSBkYXRhLXNjcm9sbD1cInByb2dyZXNzXCIgdG8ga2VlcCBvbmx5IHRoZSBmb2xkLjwvcD5cbjxwIGlkPVwiZW5kXCIgY2xhc3M9XCJoaW50XCI-U2Nyb2xsIHVwIHRvIHVuZm9sZCB0aGUgY292ZXIuPC9wPlxuIiwiZGF0YSI6Int9IiwiY3NzIjoiLnJlYWRpbmcgeyBjb2xvcjogdmFyKC0tbGltZSk7IC0ta2llbS1wcm9ncmVzcy1sYXllcjogMTYgfVxuLmNvdmVyIHtcbiAgLS1raWVtLWZvbGQtaGVpZ2h0OiA2MHB4O1xuICAtLWtpZW0tZm9sZC1sYXllcjogMTI7XG4gIC0ta2llbS1mb2xkLXNoYWRvdzogMCAuM3JlbSAxLjVyZW0gIzA5MWQyNDJiO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIGhlaWdodDogbWF4KDI1cmVtLCAxMDBzdmgpO1xuICBvdmVyZmxvdzogY2xpcDtcbiAgY29sb3I6IHZhcigtLXBhcGVyKTtcbiAgYmFja2dyb3VuZDogdmFyKC0taW5rKTtcbn1cbi5jb3Zlci12aWV3LCAuY292ZXI6OmFmdGVyIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBpbnNldDogMDtcbiAgd2lkdGg6IDEwMCU7XG4gIGhlaWdodDogMTAwJTtcbn1cbi5jb3Zlci12aWV3IHsgb2JqZWN0LWZpdDogY292ZXI7IG9iamVjdC1wb3NpdGlvbjogNTAlIDQzJSB9XG4uY292ZXI6OmFmdGVyIHtcbiAgY29udGVudDogXCJcIjtcbiAgYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KCMwZTI1MmFjNCwgdHJhbnNwYXJlbnQgMjIlLCB0cmFuc3BhcmVudCA0MiUsICMwNjFmMjVkYiAxMDAlKTtcbn1cbi5jb3Zlci10aXRsZSB7XG4gIHBvaW50ZXItZXZlbnRzOiBub25lO1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIGluc2V0OiBhdXRvIDQuNXZ3IDA7XG4gIHBhZGRpbmctYm90dG9tOiA1c3ZoO1xuICB6LWluZGV4OiAxO1xufVxuLmNvdmVyLXRpdGxlID4gcDpmaXJzdC1jaGlsZCB7IGZvbnQ6IC44cmVtIHZhcigtLW1vbm8pOyBsZXR0ZXItc3BhY2luZzogLjExZW07IHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2UgfVxuLmNvdmVyLXRpdGxlIGgxIHtcbiAgZm9udC1zaXplOiBtaW4oMTMuOHZ3LCAyNHN2aCk7XG4gIGxpbmUtaGVpZ2h0OiAxO1xuICBmb250LXdlaWdodDogNTAwO1xuICBsZXR0ZXItc3BhY2luZzogLS4wOGVtO1xuICBtYXJnaW46IC4wNWVtIDAgLjI0ZW0gLS4wNDVlbTtcbn1cbi5jb3Zlci10aXRsZSBlbSB7IGZvbnQ6IGl0YWxpYyA0MDAgMS4wNWVtLzEgR2VvcmdpYSwgc2VyaWY7IGxldHRlci1zcGFjaW5nOiAtLjA2NWVtOyBjb2xvcjogdmFyKC0tbGltZSkgfVxuLmNvdmVyIC5jb2xvcGhvbiB7IHBhZGRpbmc6IDEuMTVyZW0gMCAwOyBib3JkZXItdG9wOiAxcHggc29saWQgI2Y3ZjRlOTgwIH1cbi5jb3ZlciAuY29sb3Bob24gc3BhbjpsYXN0LWNoaWxkIHsgdGV4dC1hbGlnbjogcmlnaHQgfVxuQG1lZGlhIChtYXgtd2lkdGg6IDM5cmVtKSB7XG4gIC5jb3Zlci10aXRsZSBoMSB7IGZvbnQtc2l6ZTogbWluKDI2dncsIDE4c3ZoKTsgbGluZS1oZWlnaHQ6IC45NjsgbWFyZ2luLXRvcDogLjE2ZW0gfVxuICAuY292ZXItdGl0bGUgZW0geyBkaXNwbGF5OiBibG9jayB9XG59XG5AbWVkaWEgKG1heC1oZWlnaHQ6IDI3cmVtKSB7XG4gIC5jb3Zlci10aXRsZSBoMSB7IGZvbnQtc2l6ZTogbWluKDEzLjh2dywgMTRzdmgpIH1cbiAgLmNvdmVyIC5jb2xvcGhvbiB7IGRpc3BsYXk6IG5vbmUgfVxufVxuXG4vKiBQcmV2aWV3IGxheW91dCAqL1xuKiB7IGJveC1zaXppbmc6IGJvcmRlci1ib3ggfVxuOnJvb3QgeyAtLWluazogIzExMmUyOTsgLS1wYXBlcjogI2Y3ZjRlOTsgLS1saW1lOiAjYzdmODc5OyAtLW1vbm86IG1vbm9zcGFjZSB9XG5ib2R5IHsgY29sb3I6IHZhcigtLWluayk7IGJhY2tncm91bmQ6IHZhcigtLXBhcGVyKSB9XG5oMSwgaDMsIGZpZ3VyZSwgcCwgb2wsIGhncm91cCB7IG1hcmdpbjogMDsgcGFkZGluZzogMCB9XG4uaGludCB7IHBhZGRpbmc6IDFyZW07IHRleHQtYWxpZ246IGNlbnRlcjsgdGV4dC13cmFwOiBiYWxhbmNlIH1cblxuLm1hc3QtbGluZSwgLmNvbG9waG9uIHtcbiAgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyBhbGlnbi1pdGVtczogY2VudGVyO1xuICBmb250OiAuOHJlbSB2YXIoLS1tb25vKTsgY29sb3I6IHZhcigtLXBhcGVyKTtcbn1cbi5tYXN0LWxpbmUgeyBwYWRkaW5nLWlubGluZTogNXZ3OyBwb3NpdGlvbjogcmVsYXRpdmU7IHotaW5kZXg6IDE7IGhlaWdodDogNjBweCB9XG4ubWFzdC1saW5lIGEgeyBjb2xvcjogaW5oZXJpdCB9XG4uaGludCB7IHBhZGRpbmctdG9wOiAyNnN2aDsgbWluLWhlaWdodDogMTQ1c3ZoIH1cbiNlbmQgeyBzY3JvbGwtbWFyZ2luLWJsb2NrLXN0YXJ0OiA0cmVtIH1cblxuLyogQ29tcGFjdCBsYW5kc2NhcGVzIGZvciB0aGUgc2VsZi1jb250YWluZWQgcHJldmlldy4gKi9cbmltZyB7XG4gIGJhY2tncm91bmQ6XG4gICAgbGluZWFyLWdyYWRpZW50KDE4ZGVnLCAjMTYzYzM3IDI4JSwgdHJhbnNwYXJlbnQgMjguMiUpLFxuICAgIGxpbmVhci1ncmFkaWVudCgtMzRkZWcsIHZhcigtLXJpZGdlLCAjNDA4MTdiKSAzOSUsIHRyYW5zcGFyZW50IDM5LjIlKSxcbiAgICByYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDM0JSA0MSUsICNmZmViYWMgMCAxMyUsIHRyYW5zcGFyZW50IDEzLjMlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQodmFyKC0tc2t5LCAjZWY5ODkzKSwgI2ZmYzM4MiA2NiUsICMzMjZiNzcgNjYlKTtcbn0iLCJtb3Rpb24iOnRydWV9" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">Toggle <strong>Settings → Motion</strong> to compare. <strong>Copy link</strong> saves your setting and edits. The editor uses simplified artwork.</p>
   </div>
   <div class="stage">
 

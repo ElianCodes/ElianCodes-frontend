@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Stacking cards in CSS · Kiem Motion</title>
-    <meta name="description" content="Stack six landscape prints with sticky positioning and one CSS view timeline. What happens when you add a seventh?">
+    <meta name="description" content="Stack six landscape prints with sticky positioning and one CSS view timeline. Add a seventh in the playground without changing the CSS.">
     <link rel="canonical" href="https://www.elian.codes/demos/kiem-scroll/stack/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Elian Codes">
     <meta property="og:title" content="Stacking cards in CSS · Kiem Motion">
-    <meta property="og:description" content="Stack six landscape prints with sticky positioning and one CSS view timeline. What happens when you add a seventh?">
+    <meta property="og:description" content="Stack six landscape prints with sticky positioning and one CSS view timeline. Add a seventh in the playground without changing the CSS.">
     <meta property="og:url" content="https://www.elian.codes/demos/kiem-scroll/stack/">
     <meta property="og:image" content="https://www.elian.codes/v1/generate/og/kiem-scroll/stack.png">
     <meta property="og:image:width" content="1200">
@@ -20,16 +20,17 @@
     <link rel="stylesheet" href="/demos/kiem-scroll/demo.css">
     <style>
 .study-stack {
-  width: min(90%, 72rem);
+  width: min(90%, 72rem, 123svh);
+  --kiem-stack-top: max(5rem, 14svh);
   margin-inline: auto;
   list-style: none;
 }
 .study-stack > li { padding-bottom: 2rem; --stock: #ffcd8b }
-.study-stack > li:nth-child(2) { --stock: #bbdfd6; --row: 1 }
-.study-stack > li:nth-child(3) { --stock: #fed899; --row: 2 }
-.study-stack > li:nth-child(4) { --stock: var(--lime); --row: 3 }
-.study-stack > li:nth-child(5) { --stock: #b7d6ef; --row: 4 }
-.study-stack > li:nth-child(6) { --stock: #d3c7f5; --row: 5 }
+.study-stack > li:nth-child(2) { --stock: #bbdfd6 }
+.study-stack > li:nth-child(3) { --stock: #fed899 }
+.study-stack > li:nth-child(4) { --stock: var(--lime) }
+.study-stack > li:nth-child(5) { --stock: #b7d6ef }
+.study-stack > li:nth-child(6) { --stock: #d3c7f5 }
 .study-stack figure {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -58,46 +59,44 @@
 }
 .study-stack img { width: 100%; height: auto; display: block; align-self: stretch; object-fit: cover }
 @media (width < 44rem) {
+  .study-stack { width: min(90%, 54svh) }
   .study-stack figure { grid-template-columns: minmax(0, 1fr) }
   .study-stack figcaption { flex-direction: row; align-items: center; gap: .75rem }
   .study-stack span:first-child { white-space: nowrap; font-size: .65rem }
   .study-stack span:last-child { display: none }
   .study-stack strong { text-align: right }
 }
-
-@media screen and (prefers-reduced-motion: no-preference) and (min-height: 32rem) {
-  @supports (view-timeline: --stack block) and (animation-timeline: --stack) and (animation-range: exit-crossing 0% exit-crossing 100%) {
-    .study-stack {
-      --lead: max(5rem, 14svh);
-      width: min(90%, 72rem, 123svh);
-      view-timeline: --stack block;
-      view-timeline-inset: var(--lead) 0;
+</style>
+  <meta name="generator" content="Kiem (experimental Motion prototype)">
+  <style>
+@layer kiem-motion {
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline: --kiem-stack block) and (animation-timeline: --kiem-stack)
+    and (animation-range: exit-crossing 0% exit-crossing calc(100% * sibling-index() / sibling-count())) {
+    @keyframes kiem-scroll-stack {
+      to { scale: calc(1 - (1 - var(--kiem-stack-scale, .8)) * (sibling-count() - sibling-index()) / (sibling-count() - 1)); }
     }
-    @media (width < 44rem) {
-      .study-stack { width: min(90%, 54svh) }
-    }
-    .study-stack > li {
-      --row: 0;
-      position: sticky;
-      top: calc(var(--lead) + var(--row) * 2.4svh);
-      padding-bottom: 12svh;
-    }
-    /* Each of the six equal rows gets one sixth of the list's crossing. */
-    .study-stack figure {
-      transform-origin: 50% 0;
-      animation: stack-recede 1ms linear forwards;
-      animation-timeline: --stack;
-      animation-range: exit-crossing calc(var(--row) * 100% / 6)
-                      exit-crossing calc((var(--row) + 1) * 100% / 6);
-    }
-    @keyframes stack-recede {
-      to { transform: scale(calc(.80 + var(--row) * .04)) }
+    [data-scroll="stack"]:has(> li + li):not(:focus-within, :target, :has(:target, > :not(li), > [hidden])) {
+      display: grid;
+      grid-auto-rows: 1fr;
+      row-gap: 8svh;
+      view-timeline: --kiem-stack block;
+      view-timeline-inset: var(--kiem-stack-top, 10svh) 0;
+      & > li:last-child { position: relative; }
+      & > li:not(:last-child) {
+        position: sticky;
+        top: calc(var(--kiem-stack-top, 10svh) + (sibling-index() - 1) * min(var(--kiem-stack-gap, 2.4svh), 16svh / sibling-count()));
+        transform-origin: 50% 0;
+        animation: kiem-scroll-stack auto linear forwards;
+        animation-timeline: --kiem-stack;
+        animation-range: exit-crossing calc((sibling-index() - 1) * 100% / sibling-count())
+                         exit-crossing calc(sibling-index() * 100% / sibling-count());
+      }
     }
   }
 }
-</style>
-  <meta name="generator" content="Kiem (experimental Motion prototype)">
-  </head>
+}
+</style></head>
   <body id="top">
     <a class="skip" href="#main">Skip to demo</a>
 
@@ -110,8 +109,8 @@
   <section class="study" id="stack" aria-labelledby="heading-stack">
   <div class="legend">
     <div>
-      <p class="eyebrow">Study 06 <span> / </span> Custom CSS</p>
-      <h2 id="heading-stack">Six in a stack</h2>
+      <p class="eyebrow">Study 06 <span> / </span> 1,298 B Motion CSS</p>
+      <h2 id="heading-stack">Stacking cards</h2>
     </div>
     <div class="instructions">
       <p>Scroll down slowly. Look for the top edge of each print as the next one settles over it.</p>
@@ -124,7 +123,7 @@
   <details class="source">
     <summary>View source</summary>
     <div class="source-body">
-      <p>Sticky positioning keeps the stack in place. The amount each card shrinks depends on how many cards still have to arrive.</p>
+      <p>Add a seventh print without touching the CSS. Each li reads its index and the number of siblings. Browsers without sibling-index() and sibling-count() show the regular list.</p>
       <div class="references">
         <span>Bramus</span>
         <a href="https://scroll-driven-animations.style/demos/stacking-cards/css/">Stacking cards ↗</a>
@@ -132,7 +131,7 @@
       <div class="source-grid">
         <div>
           <h3>Stack.kiem</h3>
-          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">ol</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-stack&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Print collection&quot;</span><span class="tok-operator">&gt;</span>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">ol</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;stack&quot;</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;study-stack&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Print collection&quot;</span><span class="tok-operator">&gt;</span>
   <span class="tok-operator">&lt;</span><span class="tok-tag">li</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">figcaption</span><span class="tok-operator">&gt;</span>
@@ -146,20 +145,20 @@
 <span class="tok-operator">&lt;/</span><span class="tok-tag">ol</span><span class="tok-operator">&gt;</span>
 </code></pre>
         </div>
-
         <div>
-          <h3>stack.css · 2,651 B authored CSS</h3>
+          <h3>stack.css · 1,598 B authored CSS</h3>
           <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.study-stack</span> {
-  <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">90%</span>, <span class="tok-number">72rem</span>);
+  <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">90%</span>, <span class="tok-number">72rem</span>, <span class="tok-number">123svh</span>);
+  <span class="tok-attr">--kiem-stack-top</span>: <span class="tok-function">max</span>(<span class="tok-number">5rem</span>, <span class="tok-number">14svh</span>);
   <span class="tok-attr">margin-inline</span>: auto;
   <span class="tok-attr">list-style</span>: none;
 }
 <span class="tok-tag">.study-stack</span> &gt; <span class="tok-tag">li</span> { <span class="tok-attr">padding-bottom</span>: <span class="tok-number">2rem</span>; <span class="tok-attr">--stock</span>: <span class="tok-number">#ffcd8b</span> }
-<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">2</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#bbdfd6</span>; <span class="tok-attr">--row</span>: <span class="tok-number">1</span> }
-<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#fed899</span>; <span class="tok-attr">--row</span>: <span class="tok-number">2</span> }
-<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">4</span>) { <span class="tok-attr">--stock</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>); <span class="tok-attr">--row</span>: <span class="tok-number">3</span> }
-<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">5</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#b7d6ef</span>; <span class="tok-attr">--row</span>: <span class="tok-number">4</span> }
-<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#d3c7f5</span>; <span class="tok-attr">--row</span>: <span class="tok-number">5</span> }
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">2</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#bbdfd6</span> }
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">3</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#fed899</span> }
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">4</span>) { <span class="tok-attr">--stock</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>) }
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">5</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#b7d6ef</span> }
+<span class="tok-tag">.study-stack</span> &gt; <span class="tok-attr">li</span>:<span class="tok-function">nth-child</span>(<span class="tok-number">6</span>) { <span class="tok-attr">--stock</span>: <span class="tok-number">#d3c7f5</span> }
 <span class="tok-tag">.study-stack</span> <span class="tok-tag">figure</span> {
   <span class="tok-attr">display</span>: grid;
   <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">2fr</span>) <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">3fr</span>);
@@ -188,50 +187,51 @@
 }
 <span class="tok-tag">.study-stack</span> <span class="tok-tag">img</span> { <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto; <span class="tok-attr">display</span>: block; <span class="tok-attr">align-self</span>: stretch; <span class="tok-attr">object-fit</span>: cover }
 <span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">44rem</span>) {
+  <span class="tok-tag">.study-stack</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">90%</span>, <span class="tok-number">54svh</span>) }
   <span class="tok-tag">.study-stack</span> <span class="tok-tag">figure</span> { <span class="tok-attr">grid-template-columns</span>: <span class="tok-function">minmax</span>(<span class="tok-number">0</span>, <span class="tok-number">1fr</span>) }
   <span class="tok-tag">.study-stack</span> <span class="tok-tag">figcaption</span> { <span class="tok-attr">flex-direction</span>: row; <span class="tok-attr">align-items</span>: center; <span class="tok-attr">gap</span>: .<span class="tok-number">75rem</span> }
   <span class="tok-tag">.study-stack</span> <span class="tok-attr">span</span>:<span class="tok-tag">first-child</span> { <span class="tok-attr">white-space</span>: nowrap; <span class="tok-attr">font-size</span>: .<span class="tok-number">65rem</span> }
   <span class="tok-tag">.study-stack</span> <span class="tok-attr">span</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">display</span>: none }
   <span class="tok-tag">.study-stack</span> <span class="tok-tag">strong</span> { <span class="tok-attr">text-align</span>: right }
 }
-
-<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) <span class="tok-function">and</span> (<span class="tok-attr">min-height</span>: <span class="tok-number">32rem</span>) {
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--stack</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--stack</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: exit-crossing <span class="tok-number">0%</span> exit-crossing <span class="tok-number">100%</span>) {
-    <span class="tok-tag">.study-stack</span> {
-      <span class="tok-attr">--lead</span>: <span class="tok-function">max</span>(<span class="tok-number">5rem</span>, <span class="tok-number">14svh</span>);
-      <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">90%</span>, <span class="tok-number">72rem</span>, <span class="tok-number">123svh</span>);
-      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--stack</span> block;
-      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lead</span>) <span class="tok-number">0</span>;
-    }
-    <span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">44rem</span>) {
-      <span class="tok-tag">.study-stack</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">90%</span>, <span class="tok-number">54svh</span>) }
-    }
-    <span class="tok-tag">.study-stack</span> &gt; <span class="tok-tag">li</span> {
-      <span class="tok-attr">--row</span>: <span class="tok-number">0</span>;
-      <span class="tok-attr">position</span>: sticky;
-      <span class="tok-attr">top</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--lead</span>) + <span class="tok-function">var</span>(<span class="tok-attr">--row</span>) * <span class="tok-number">2.4svh</span>);
-      <span class="tok-attr">padding-bottom</span>: <span class="tok-number">12svh</span>;
-    }
-    <span class="tok-comment">/* Each of the six equal rows gets one sixth of the list's crossing. */</span>
-    <span class="tok-tag">.study-stack</span> <span class="tok-tag">figure</span> {
-      <span class="tok-attr">transform-origin</span>: <span class="tok-number">50%</span> <span class="tok-number">0</span>;
-      <span class="tok-attr">animation</span>: stack-recede <span class="tok-number">1ms</span> linear forwards;
-      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--stack</span>;
-      <span class="tok-attr">animation-range</span>: exit-crossing <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--row</span>) * <span class="tok-number">100%</span> / <span class="tok-number">6</span>)
-                      exit-crossing <span class="tok-function">calc</span>((<span class="tok-function">var</span>(<span class="tok-attr">--row</span>) + <span class="tok-number">1</span>) * <span class="tok-number">100%</span> / <span class="tok-number">6</span>);
-    }
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">stack-recede</span> {
-      <span class="tok-tag">to</span> { <span class="tok-attr">transform</span>: <span class="tok-function">scale</span>(<span class="tok-function">calc</span>(.<span class="tok-number">80</span> + <span class="tok-function">var</span>(<span class="tok-attr">--row</span>) * .<span class="tok-number">04</span>)) }
-    }
-  }
-}
 </code></pre>
         </div>
       </div>
+      <details class="generated">
+        <summary>How Kiem does it · 1,298 B Motion CSS</summary>
+        <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">view-timeline</span>: <span class="tok-attr">--kiem-stack</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-stack</span>)
+    <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: exit-crossing <span class="tok-number">0%</span> exit-crossing <span class="tok-function">calc</span>(<span class="tok-number">100%</span> * <span class="tok-function">sibling-index</span>() / <span class="tok-function">sibling-count</span>())) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-stack</span> {
+      <span class="tok-tag">to</span> { <span class="tok-attr">scale</span>: <span class="tok-function">calc</span>(<span class="tok-number">1</span> <span class="tok-function">-</span> (<span class="tok-number">1</span> - <span class="tok-function">var</span>(<span class="tok-attr">--kiem-stack-scale</span>, .<span class="tok-number">8</span>)) * (<span class="tok-function">sibling-count</span>() - <span class="tok-function">sibling-index</span>()) / (<span class="tok-function">sibling-count</span>() - <span class="tok-number">1</span>)); }
+    }
+    [data-scroll=<span class="tok-string">&quot;stack&quot;</span>]:<span class="tok-function">has</span>(&gt; li + li):<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target, &gt; :<span class="tok-function">not</span>(li), &gt; [hidden])) {
+      <span class="tok-attr">display</span>: grid;
+      <span class="tok-attr">grid-auto-rows</span>: <span class="tok-number">1fr</span>;
+      <span class="tok-attr">row-gap</span>: <span class="tok-number">8svh</span>;
+      <span class="tok-attr">view-timeline</span>: <span class="tok-attr">--kiem-stack</span> block;
+      <span class="tok-attr">view-timeline-inset</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-stack-top</span>, <span class="tok-number">10svh</span>) <span class="tok-number">0</span>;
+      &amp; &gt; <span class="tok-attr">li</span>:<span class="tok-tag">last-child</span> { <span class="tok-attr">position</span>: relative; }
+      &amp; &gt; <span class="tok-attr">li</span>:<span class="tok-function">not</span>(:last-child) {
+        <span class="tok-attr">position</span>: sticky;
+        <span class="tok-attr">top</span>: <span class="tok-function">calc</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-stack-top</span>, <span class="tok-number">10svh</span>) + (<span class="tok-function">sibling-index</span>() - <span class="tok-number">1</span>) * <span class="tok-function">min</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-stack-gap</span>, <span class="tok-number">2.4svh</span>), <span class="tok-number">16svh</span> / <span class="tok-function">sibling-count</span>()));
+        <span class="tok-attr">transform-origin</span>: <span class="tok-number">50%</span> <span class="tok-number">0</span>;
+        <span class="tok-attr">animation</span>: kiem-scroll-stack auto linear forwards;
+        <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-stack</span>;
+        <span class="tok-attr">animation-range</span>: exit-crossing <span class="tok-function">calc</span>((<span class="tok-function">sibling-index</span>() - <span class="tok-number">1</span>) * <span class="tok-number">100%</span> / <span class="tok-function">sibling-count</span>())
+                         exit-crossing <span class="tok-function">calc</span>(<span class="tok-function">sibling-index</span>() * <span class="tok-number">100%</span> / <span class="tok-function">sibling-count</span>());
+      }
+    }
+  }
+}
+}
+</code></pre>
+      </details>
     </div>
   </details>
-  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCB0aHJvdWdoIHRoZSBzdGFjay4gVHJ5IGFkZGluZyBhIHNldmVudGggcHJpbnQgaW4gRGF0YS48L3A-XG48b2wgY2xhc3M9XCJzdHVkeS1zdGFja1wiIGFyaWEtbGFiZWw9XCJQcmludCBjb2xsZWN0aW9uXCI-XG4gIDxsaSBkYXRhLWVhY2g9XCJwcmludCBvZiBwcmludHNcIj5cbiAgICA8ZmlndXJlPlxuICAgICAgPGZpZ2NhcHRpb24-XG4gICAgICAgIDxzcGFuPlBsYXRlIHt7IHByaW50Lm5vIH19PC9zcGFuPlxuICAgICAgICA8c3Ryb25nPnt7IHByaW50LnRpdGxlIH19PC9zdHJvbmc-XG4gICAgICAgIDxzcGFuIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPjQgw5cgMzwvc3Bhbj5cbiAgICAgIDwvZmlnY2FwdGlvbj5cbiAgICAgIDxpbWcgY2xhc3M9XCJ7eyBwcmludC5zbHVnIH19XCIgc3JjPVwiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0JyBoZWlnaHQ9JzMnLyUzRVwiIGFsdD1cIlwiIHdpZHRoPVwiOTYwXCIgaGVpZ2h0PVwiNzIwXCI-XG4gICAgPC9maWd1cmU-XG4gIDwvbGk-XG48L29sPlxuIiwiZGF0YSI6IntcbiAgXCJwcmludHNcIjogW1xuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZGF3blwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkZpcnN0IGxpZ2h0XCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwMlwiLFxuICAgICAgXCJzbHVnXCI6IFwibWFyc2hcIixcbiAgICAgIFwidGl0bGVcIjogXCJTdGlsbCB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDNcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1bmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiV2luZCBsaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDRcIixcbiAgICAgIFwic2x1Z1wiOiBcInBpbmVzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiSW4gdGhlIHBpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibm9cIjogXCIwNVwiLFxuICAgICAgXCJzbHVnXCI6IFwiZmFsbHNcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaGl0ZSB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDZcIixcbiAgICAgIFwic2x1Z1wiOiBcImR1c2tcIixcbiAgICAgIFwidGl0bGVcIjogXCJUaGUgbGF0ZSB0aWRlXCJcbiAgICB9XG4gIF1cbn0iLCJjc3MiOiIuc3R1ZHktc3RhY2sge1xuICB3aWR0aDogbWluKDkwJSwgNzJyZW0pO1xuICBtYXJnaW4taW5saW5lOiBhdXRvO1xuICBsaXN0LXN0eWxlOiBub25lO1xufVxuLnN0dWR5LXN0YWNrID4gbGkgeyBwYWRkaW5nLWJvdHRvbTogMnJlbTsgLS1zdG9jazogI2ZmY2Q4YiB9XG4uc3R1ZHktc3RhY2sgPiBsaTpudGgtY2hpbGQoMikgeyAtLXN0b2NrOiAjYmJkZmQ2OyAtLXJvdzogMSB9XG4uc3R1ZHktc3RhY2sgPiBsaTpudGgtY2hpbGQoMykgeyAtLXN0b2NrOiAjZmVkODk5OyAtLXJvdzogMiB9XG4uc3R1ZHktc3RhY2sgPiBsaTpudGgtY2hpbGQoNCkgeyAtLXN0b2NrOiB2YXIoLS1saW1lKTsgLS1yb3c6IDMgfVxuLnN0dWR5LXN0YWNrID4gbGk6bnRoLWNoaWxkKDUpIHsgLS1zdG9jazogI2I3ZDZlZjsgLS1yb3c6IDQgfVxuLnN0dWR5LXN0YWNrID4gbGk6bnRoLWNoaWxkKDYpIHsgLS1zdG9jazogI2QzYzdmNTsgLS1yb3c6IDUgfVxuLnN0dWR5LXN0YWNrIGZpZ3VyZSB7XG4gIGRpc3BsYXk6IGdyaWQ7XG4gIGdyaWQtdGVtcGxhdGUtY29sdW1uczogbWlubWF4KDAsIDJmcikgbWlubWF4KDAsIDNmcik7XG4gIGJhY2tncm91bmQ6IHZhcigtLXN0b2NrKTtcbiAgY29sb3I6IHZhcigtLWluayk7XG4gIGJvcmRlcjogMXB4IHNvbGlkIGN1cnJlbnRDb2xvcjtcbiAgYm9yZGVyLXJhZGl1czogMXJlbTtcbiAgb3ZlcmZsb3c6IGNsaXA7XG59XG4uc3R1ZHktc3RhY2sgZmlnY2FwdGlvbiB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgYWxpZ24taXRlbXM6IGZsZXgtc3RhcnQ7XG4gIHBhZGRpbmc6IGNsYW1wKDFyZW0sIDN2dywgM3JlbSk7XG4gIGZvbnQ6IC43OHJlbSB2YXIoLS1tb25vKTtcbiAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTtcbiAgbGV0dGVyLXNwYWNpbmc6IC4wN2VtO1xufVxuLnN0dWR5LXN0YWNrIHN0cm9uZyB7XG4gIGZvbnQ6IDUwMCBtaW4oNXZ3LCA3c3ZoLCA0cmVtKS8uOTggSGVsdmV0aWNhLCBzYW5zLXNlcmlmO1xuICB0ZXh0LXRyYW5zZm9ybTogbm9uZTtcbiAgbGV0dGVyLXNwYWNpbmc6IC0uMDZlbTtcbiAgdGV4dC13cmFwOiBiYWxhbmNlO1xuICBvdmVyZmxvdy13cmFwOiBhbnl3aGVyZTtcbn1cbi5zdHVkeS1zdGFjayBpbWcgeyB3aWR0aDogMTAwJTsgaGVpZ2h0OiBhdXRvOyBkaXNwbGF5OiBibG9jazsgYWxpZ24tc2VsZjogc3RyZXRjaDsgb2JqZWN0LWZpdDogY292ZXIgfVxuQG1lZGlhIChtYXgtd2lkdGg6IDQ0cmVtKSB7XG4gIC5zdHVkeS1zdGFjayBmaWd1cmUgeyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IG1pbm1heCgwLCAxZnIpIH1cbiAgLnN0dWR5LXN0YWNrIGZpZ2NhcHRpb24geyBmbGV4LWRpcmVjdGlvbjogcm93OyBhbGlnbi1pdGVtczogY2VudGVyOyBnYXA6IC43NXJlbSB9XG4gIC5zdHVkeS1zdGFjayBzcGFuOmZpcnN0LWNoaWxkIHsgd2hpdGUtc3BhY2U6IG5vd3JhcDsgZm9udC1zaXplOiAuNjVyZW0gfVxuICAuc3R1ZHktc3RhY2sgc3BhbjpsYXN0LWNoaWxkIHsgZGlzcGxheTogbm9uZSB9XG4gIC5zdHVkeS1zdGFjayBzdHJvbmcgeyB0ZXh0LWFsaWduOiByaWdodCB9XG59XG5cbkBtZWRpYSBzY3JlZW4gYW5kIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSBhbmQgKG1pbi1oZWlnaHQ6IDE0cmVtKSB7XG4gIEBzdXBwb3J0cyAodmlldy10aW1lbGluZTogLS1zdGFjayBibG9jaykgYW5kIChhbmltYXRpb24tdGltZWxpbmU6IC0tc3RhY2spIGFuZCAoYW5pbWF0aW9uLXJhbmdlOiBleGl0LWNyb3NzaW5nIDAlIGV4aXQtY3Jvc3NpbmcgMTAwJSkge1xuICAgIC5zdHVkeS1zdGFjayB7XG4gICAgICAtLWxlYWQ6IG1heCg1cmVtLCAxNHN2aCk7XG4gICAgICB3aWR0aDogbWluKDkwJSwgNzJyZW0sIDEyM3N2aCk7XG4gICAgICB2aWV3LXRpbWVsaW5lOiAtLXN0YWNrIGJsb2NrO1xuICAgICAgdmlldy10aW1lbGluZS1pbnNldDogdmFyKC0tbGVhZCkgMDtcbiAgICB9XG4gICAgQG1lZGlhIChtYXgtd2lkdGg6IDQ0cmVtKSB7XG4gICAgICAuc3R1ZHktc3RhY2sgeyB3aWR0aDogbWluKDkwJSwgNTRzdmgpIH1cbiAgICB9XG4gICAgLnN0dWR5LXN0YWNrID4gbGkge1xuICAgICAgLS1yb3c6IDA7XG4gICAgICBwb3NpdGlvbjogc3RpY2t5O1xuICAgICAgdG9wOiBjYWxjKHZhcigtLWxlYWQpICsgdmFyKC0tcm93KSAqIDIuNHN2aCk7XG4gICAgICBwYWRkaW5nLWJvdHRvbTogMTJzdmg7XG4gICAgfVxuICAgIC8qIEVhY2ggb2YgdGhlIHNpeCBlcXVhbCByb3dzIGdldHMgb25lIHNpeHRoIG9mIHRoZSBsaXN0J3MgY3Jvc3NpbmcuICovXG4gICAgLnN0dWR5LXN0YWNrIGZpZ3VyZSB7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiA1MCUgMDtcbiAgICAgIGFuaW1hdGlvbjogc3RhY2stcmVjZWRlIDFtcyBsaW5lYXIgZm9yd2FyZHM7XG4gICAgICBhbmltYXRpb24tdGltZWxpbmU6IC0tc3RhY2s7XG4gICAgICBhbmltYXRpb24tcmFuZ2U6IGV4aXQtY3Jvc3NpbmcgY2FsYyh2YXIoLS1yb3cpICogMTAwJSAvIDYpXG4gICAgICAgICAgICAgICAgICAgICAgZXhpdC1jcm9zc2luZyBjYWxjKCh2YXIoLS1yb3cpICsgMSkgKiAxMDAlIC8gNik7XG4gICAgfVxuICAgIEBrZXlmcmFtZXMgc3RhY2stcmVjZWRlIHtcbiAgICAgIHRvIHsgdHJhbnNmb3JtOiBzY2FsZShjYWxjKC44MCArIHZhcigtLXJvdykgKiAuMDQpKSB9XG4gICAgfVxuICB9XG59XG5cbi8qIFByZXZpZXcgbGF5b3V0ICovXG4qIHsgYm94LXNpemluZzogYm9yZGVyLWJveCB9XG46cm9vdCB7IC0taW5rOiAjMTEyZTI5OyAtLXBhcGVyOiAjZjdmNGU5OyAtLWxpbWU6ICNjN2Y4Nzk7IC0tbW9ubzogbW9ub3NwYWNlIH1cbmJvZHkgeyBjb2xvcjogdmFyKC0taW5rKTsgYmFja2dyb3VuZDogdmFyKC0tcGFwZXIpIH1cbmgxLCBoMywgZmlndXJlLCBwLCBvbCB7IG1hcmdpbjogMDsgcGFkZGluZzogMCB9XG4uaGludCB7IHBhZGRpbmc6IDFyZW07IHRleHQtYWxpZ246IGNlbnRlciB9XG5ib2R5IHsgcGFkZGluZy1ib3R0b206IDk0c3ZoIH1cbi5zdHVkeS1zdGFjayB7IG1hcmdpbi10b3A6IDEyc3ZoIH1cbi5zdHVkeS1zdGFjayA-IGxpIHsgLS1zdG9jazogI2ZmY2Q4YiB9XG5cbi8qIFRoZSBjb21wYWN0IGVkaXRvciB1c2VzIENTUyBsYW5kc2NhcGVzIGluIHBsYWNlIG9mIGV4dGVybmFsIGFydHdvcmsuICovXG5pbWcge1xuICBiYWNrZ3JvdW5kOlxuICAgIGxpbmVhci1ncmFkaWVudCgxOGRlZywgIzE2M2MzNyAyOCUsIHRyYW5zcGFyZW50IDI4LjIlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQoLTM0ZGVnLCB2YXIoLS1yaWRnZSwgIzQwODE3YikgMzklLCB0cmFuc3BhcmVudCAzOS4yJSksXG4gICAgcmFkaWFsLWdyYWRpZW50KGNpcmNsZSBhdCAzNCUgNDElLCAjZmZlYmFjIDAgMTMlLCB0cmFuc3BhcmVudCAxMy4zJSksXG4gICAgbGluZWFyLWdyYWRpZW50KHZhcigtLXNreSwgI2VmOTg5MyksICNmZmMzODIgNjYlLCAjMzI2Yjc3IDY2JSk7XG59XG5bZGF0YS1wcmludD1cIm1hcnNoXCJdLCAubWFyc2ggeyAtLXNreTogIzgwYzRiODsgLS1yaWRnZTogIzJmODg4MCB9XG4uZHVuZXMgeyAtLXNreTogI2ViOTI2MzsgLS1yaWRnZTogI2MzNjIzOSB9XG4ucGluZXMgeyAtLXNreTogI2QzZGQ5NDsgLS1yaWRnZTogIzU0ODA1NCB9XG4uZmFsbHMgeyAtLXNreTogI2E3ZDhmODsgLS1yaWRnZTogIzUyNzNhNSB9XG5bZGF0YS1wcmludD1cImR1c2tcIl0sIC5kdXNrIHsgLS1za3k6ICM2YjYxOTk7IC0tcmlkZ2U6ICM1NDQ3NzYgfVxuIn0" referrerpolicy="no-referrer">Edit in Playground ↗</a>
-  <p class="edit-note">The editor uses simplified artwork. Use <strong>Copy link</strong> there to share your edits.</p>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCB0aHJvdWdoIHRoZSBzdGFjay4gQWRkIGEgc2V2ZW50aCBwcmludCBpbiBEYXRhIGFuZCBjb21wYXJlIE1vdGlvbiBDU1MuPC9wPlxuPG9sIGRhdGEtc2Nyb2xsPVwic3RhY2tcIiBjbGFzcz1cInN0dWR5LXN0YWNrXCIgYXJpYS1sYWJlbD1cIlByaW50IGNvbGxlY3Rpb25cIj5cbiAgPGxpIGRhdGEtZWFjaD1cInByaW50IG9mIHByaW50c1wiPlxuICAgIDxmaWd1cmU-XG4gICAgICA8ZmlnY2FwdGlvbj5cbiAgICAgICAgPHNwYW4-UGxhdGUge3sgcHJpbnQubm8gfX08L3NwYW4-XG4gICAgICAgIDxzdHJvbmc-e3sgcHJpbnQudGl0bGUgfX08L3N0cm9uZz5cbiAgICAgICAgPHNwYW4gYXJpYS1oaWRkZW49XCJ0cnVlXCI-NCDDlyAzPC9zcGFuPlxuICAgICAgPC9maWdjYXB0aW9uPlxuICAgICAgPGltZyBkYXRhLXByaW50PVwie3sgcHJpbnQuc2x1ZyB9fVwiIHNyYz1cImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nNCcgaGVpZ2h0PSczJy8lM0VcIiBhbHQ9XCJcIiB3aWR0aD1cIjk2MFwiIGhlaWdodD1cIjcyMFwiPlxuICAgIDwvZmlndXJlPlxuICA8L2xpPlxuPC9vbD5cbiIsImRhdGEiOiJ7XG4gIFwicHJpbnRzXCI6IFtcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDFcIixcbiAgICAgIFwic2x1Z1wiOiBcImRhd25cIixcbiAgICAgIFwidGl0bGVcIjogXCJGaXJzdCBsaWdodFwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDJcIixcbiAgICAgIFwic2x1Z1wiOiBcIm1hcnNoXCIsXG4gICAgICBcInRpdGxlXCI6IFwiU3RpbGwgd2F0ZXJcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjAzXCIsXG4gICAgICBcInNsdWdcIjogXCJkdW5lc1wiLFxuICAgICAgXCJ0aXRsZVwiOiBcIldpbmQgbGluZXNcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjA0XCIsXG4gICAgICBcInNsdWdcIjogXCJwaW5lc1wiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkluIHRoZSBwaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5vXCI6IFwiMDVcIixcbiAgICAgIFwic2x1Z1wiOiBcImZhbGxzXCIsXG4gICAgICBcInRpdGxlXCI6IFwiV2hpdGUgd2F0ZXJcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJub1wiOiBcIjA2XCIsXG4gICAgICBcInNsdWdcIjogXCJkdXNrXCIsXG4gICAgICBcInRpdGxlXCI6IFwiVGhlIGxhdGUgdGlkZVwiXG4gICAgfVxuICBdXG59IiwiY3NzIjoiLnN0dWR5LXN0YWNrIHtcbiAgd2lkdGg6IG1pbig5MCUsIDcycmVtLCAxMjNzdmgpO1xuICAtLWtpZW0tc3RhY2stdG9wOiBtYXgoNXJlbSwgMTRzdmgpO1xuICBtYXJnaW4taW5saW5lOiBhdXRvO1xuICBsaXN0LXN0eWxlOiBub25lO1xufVxuLnN0dWR5LXN0YWNrID4gbGkgeyBwYWRkaW5nLWJvdHRvbTogMnJlbTsgLS1zdG9jazogI2ZmY2Q4YiB9XG4uc3R1ZHktc3RhY2sgPiBsaTpudGgtY2hpbGQoMikgeyAtLXN0b2NrOiAjYmJkZmQ2IH1cbi5zdHVkeS1zdGFjayA-IGxpOm50aC1jaGlsZCgzKSB7IC0tc3RvY2s6ICNmZWQ4OTkgfVxuLnN0dWR5LXN0YWNrID4gbGk6bnRoLWNoaWxkKDQpIHsgLS1zdG9jazogdmFyKC0tbGltZSkgfVxuLnN0dWR5LXN0YWNrID4gbGk6bnRoLWNoaWxkKDUpIHsgLS1zdG9jazogI2I3ZDZlZiB9XG4uc3R1ZHktc3RhY2sgPiBsaTpudGgtY2hpbGQoNikgeyAtLXN0b2NrOiAjZDNjN2Y1IH1cbi5zdHVkeS1zdGFjayBmaWd1cmUge1xuICBkaXNwbGF5OiBncmlkO1xuICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IG1pbm1heCgwLCAyZnIpIG1pbm1heCgwLCAzZnIpO1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1zdG9jayk7XG4gIGNvbG9yOiB2YXIoLS1pbmspO1xuICBib3JkZXI6IDFweCBzb2xpZCBjdXJyZW50Q29sb3I7XG4gIGJvcmRlci1yYWRpdXM6IDFyZW07XG4gIG92ZXJmbG93OiBjbGlwO1xufVxuLnN0dWR5LXN0YWNrIGZpZ2NhcHRpb24ge1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47XG4gIGFsaWduLWl0ZW1zOiBmbGV4LXN0YXJ0O1xuICBwYWRkaW5nOiBjbGFtcCgxcmVtLCAzdncsIDNyZW0pO1xuICBmb250OiAuNzhyZW0gdmFyKC0tbW9ubyk7XG4gIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7XG4gIGxldHRlci1zcGFjaW5nOiAuMDdlbTtcbn1cbi5zdHVkeS1zdGFjayBzdHJvbmcge1xuICBmb250OiA1MDAgbWluKDV2dywgN3N2aCwgNHJlbSkvLjk4IEhlbHZldGljYSwgc2Fucy1zZXJpZjtcbiAgdGV4dC10cmFuc2Zvcm06IG5vbmU7XG4gIGxldHRlci1zcGFjaW5nOiAtLjA2ZW07XG4gIHRleHQtd3JhcDogYmFsYW5jZTtcbiAgb3ZlcmZsb3ctd3JhcDogYW55d2hlcmU7XG59XG4uc3R1ZHktc3RhY2sgaW1nIHsgd2lkdGg6IDEwMCU7IGhlaWdodDogYXV0bzsgZGlzcGxheTogYmxvY2s7IGFsaWduLXNlbGY6IHN0cmV0Y2g7IG9iamVjdC1maXQ6IGNvdmVyIH1cbkBtZWRpYSAobWF4LXdpZHRoOiA0NHJlbSkge1xuICAuc3R1ZHktc3RhY2sgeyB3aWR0aDogbWluKDkwJSwgNTRzdmgpIH1cbiAgLnN0dWR5LXN0YWNrIGZpZ3VyZSB7IGdyaWQtdGVtcGxhdGUtY29sdW1uczogbWlubWF4KDAsIDFmcikgfVxuICAuc3R1ZHktc3RhY2sgZmlnY2FwdGlvbiB7IGZsZXgtZGlyZWN0aW9uOiByb3c7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGdhcDogLjc1cmVtIH1cbiAgLnN0dWR5LXN0YWNrIHNwYW46Zmlyc3QtY2hpbGQgeyB3aGl0ZS1zcGFjZTogbm93cmFwOyBmb250LXNpemU6IC42NXJlbSB9XG4gIC5zdHVkeS1zdGFjayBzcGFuOmxhc3QtY2hpbGQgeyBkaXNwbGF5OiBub25lIH1cbiAgLnN0dWR5LXN0YWNrIHN0cm9uZyB7IHRleHQtYWxpZ246IHJpZ2h0IH1cbn1cblxuLyogUHJldmlldyBsYXlvdXQgKi9cbiogeyBib3gtc2l6aW5nOiBib3JkZXItYm94IH1cbjpyb290IHsgLS1pbms6ICMxMTJlMjk7IC0tcGFwZXI6ICNmN2Y0ZTk7IC0tbGltZTogI2M3Zjg3OTsgLS1tb25vOiBtb25vc3BhY2UgfVxuYm9keSB7IGNvbG9yOiB2YXIoLS1pbmspOyBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcikgfVxuaDEsIGgzLCBmaWd1cmUsIHAsIG9sLCBoZ3JvdXAgeyBtYXJnaW46IDA7IHBhZGRpbmc6IDAgfVxuLmhpbnQgeyBwYWRkaW5nOiAxcmVtOyB0ZXh0LWFsaWduOiBjZW50ZXI7IHRleHQtd3JhcDogYmFsYW5jZSB9XG5cbmJvZHkgeyBwYWRkaW5nLWJvdHRvbTogOTBzdmggfVxuLnN0dWR5LXN0YWNrIHsgbWFyZ2luLXRvcDogOHN2aDsgLS1raWVtLXN0YWNrLXRvcDogMTBzdmggfVxuLnN0dWR5LXN0YWNrIHN0cm9uZyB7IG92ZXJmbG93LXdyYXA6IGFueXdoZXJlIH1cblxuLyogQ29tcGFjdCBsYW5kc2NhcGVzIGZvciB0aGUgc2VsZi1jb250YWluZWQgcHJldmlldy4gKi9cbmltZyB7XG4gIGJhY2tncm91bmQ6XG4gICAgbGluZWFyLWdyYWRpZW50KDE4ZGVnLCAjMTYzYzM3IDI4JSwgdHJhbnNwYXJlbnQgMjguMiUpLFxuICAgIGxpbmVhci1ncmFkaWVudCgtMzRkZWcsIHZhcigtLXJpZGdlLCAjNDA4MTdiKSAzOSUsIHRyYW5zcGFyZW50IDM5LjIlKSxcbiAgICByYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDM0JSA0MSUsICNmZmViYWMgMCAxMyUsIHRyYW5zcGFyZW50IDEzLjMlKSxcbiAgICBsaW5lYXItZ3JhZGllbnQodmFyKC0tc2t5LCAjZWY5ODkzKSwgI2ZmYzM4MiA2NiUsICMzMjZiNzcgNjYlKTtcbn1cbltkYXRhLXByaW50PVwibWFyc2hcIl0geyAtLXNreTogIzgwYzRiODsgLS1yaWRnZTogIzJmODg4MCB9XG5bZGF0YS1wcmludD1cImR1bmVzXCJdIHsgLS1za3k6ICNlYjkyNjM7IC0tcmlkZ2U6ICNjMzYyMzkgfVxuW2RhdGEtcHJpbnQ9XCJwaW5lc1wiXSB7IC0tc2t5OiAjZDNkZDk0OyAtLXJpZGdlOiAjNTQ4MDU0IH1cbltkYXRhLXByaW50PVwiZmFsbHNcIl0geyAtLXNreTogI2E3ZDhmODsgLS1yaWRnZTogIzUyNzNhNSB9XG5bZGF0YS1wcmludD1cImR1c2tcIl0geyAtLXNreTogIzZiNjE5OTsgLS1yaWRnZTogIzU0NDc3NiB9IiwibW90aW9uIjp0cnVlfQ" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">Toggle <strong>Settings → Motion</strong> to compare. <strong>Copy link</strong> saves your setting and edits. The editor uses simplified artwork.</p>
   </div>
   <div class="stage">
 
@@ -240,7 +240,7 @@
 
 
   </div>
-  <ol class="study-stack" aria-label="Print collection">
+  <ol data-scroll="stack" class="study-stack" aria-label="Print collection">
   <li>
     <figure>
       <figcaption>

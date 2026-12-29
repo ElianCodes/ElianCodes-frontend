@@ -52,33 +52,6 @@
 .directory small { display: block; font-weight: 400; color: #536457 }
 .directory i { margin-left: auto; font: italic 1rem Georgia, serif }
 @media (width < 29rem) { .directory i { display: none } }
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports (scroll-timeline: --rows block) and (animation-range: 0px 18px) {
-    @keyframes directory-edge { to { opacity: 1 } }
-    .directory ol { scroll-timeline: --rows block }
-    .directory ol::before, .directory ol::after {
-      content: "";
-      display: block;
-      position: sticky;
-      z-index: 1;
-      height: 1.2rem;
-      background: linear-gradient(#112e293d, transparent);
-      opacity: 0;
-      pointer-events: none;
-      animation: directory-edge auto linear both;
-      animation-timeline: --rows;
-    }
-    .directory ol::before { top: 0; margin-bottom: -1.2rem; animation-range: 0px 18px }
-    .directory ol::after {
-      bottom: 0;
-      margin-top: -1.2rem;
-      rotate: 180deg;
-      animation-direction: reverse;
-      animation-range: calc(100% - 18px) 100%;
-    }
-  }
-}
 </style>
   <meta name="generator" content="Kiem (experimental Motion prototype)">
   <style>
@@ -96,6 +69,39 @@
     }
   }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (scroll-timeline: --kiem-edges block) and (animation-timeline: --kiem-edges) and (animation-range: 0px 18px) {
+    @keyframes kiem-scroll-shadow { to { opacity: 1; } }
+    [data-scroll="shadows"] {
+      scroll-timeline: --kiem-edges block;
+      &::before, &::after {
+        content: "";
+        display: block;
+        position: sticky;
+        z-index: 1;
+        height: var(--kiem-shadow-size, 1.2rem);
+        background: linear-gradient(var(--kiem-shadow-color, #0003), transparent);
+        opacity: 0;
+        pointer-events: none;
+        animation: kiem-scroll-shadow auto linear both;
+        animation-timeline: --kiem-edges;
+      }
+      &::before {
+        top: 0;
+        margin-bottom: calc(-1 * var(--kiem-shadow-size, 1.2rem));
+        animation-range: 0px 18px;
+      }
+      &::after {
+        bottom: 0;
+        margin-top: calc(-1 * var(--kiem-shadow-size, 1.2rem));
+        rotate: 180deg;
+        animation-direction: reverse;
+        animation-range: calc(100% - 18px) 100%;
+      }
+    }
+  }
+}
 }
 </style></head>
   <body id="top">
@@ -110,7 +116,7 @@
   <section class="study" id="directory" aria-labelledby="heading-directory">
   <div class="legend">
     <div>
-      <p class="eyebrow">Study 03 <span> / </span> 554 B Motion CSS</p>
+      <p class="eyebrow">Study 03 <span> / </span> 1,650 B Motion CSS</p>
       <h2 id="heading-directory">In and out</h2>
     </div>
     <div class="instructions">
@@ -124,7 +130,7 @@
   <details class="source">
     <summary>View source</summary>
     <div class="source-body">
-      <p>The list is its own scroll container. Each row moves on entry and exit. The two shadows use the list’s scroll position and belong to its frame.</p>
+      <p>Put shadows on the scrolling list and fly-through on each row. The shadows follow the list’s scroll position. Each row follows its own entry and exit.</p>
       <div class="references">
         <span>Bramus</span>
         <a href="https://scroll-driven-animations.style/demos/contact-list/css/">Contact list ↗</a><a href="https://scroll-driven-animations.style/demos/scroll-shadows/css/">Scroll shadows ↗</a>
@@ -134,7 +140,7 @@
           <h3>Directory.kiem</h3>
           <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;directory&quot;</span><span class="tok-operator">&gt;</span>
   <span class="tok-operator">&lt;</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span>Field team<span class="tok-operator">&lt;/</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span>
-  <span class="tok-operator">&lt;</span><span class="tok-tag">ol</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Field team, scroll for more names&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">ol</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;shadows&quot;</span> <span class="tok-attr">tabindex</span><span class="tok-operator">=</span><span class="tok-string">&quot;0&quot;</span> <span class="tok-attr">aria-label</span><span class="tok-operator">=</span><span class="tok-string">&quot;Field team, scroll for more names&quot;</span><span class="tok-operator">&gt;</span>
     <span class="tok-operator">&lt;</span><span class="tok-tag">li</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;member of props.team&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;fly-through&quot;</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">aria-hidden</span><span class="tok-operator">=</span><span class="tok-string">&quot;true&quot;</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.initials }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
       <span class="tok-operator">&lt;</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.name }}</span><span class="tok-operator">&lt;</span><span class="tok-tag">small</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ member.role }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">small</span><span class="tok-operator">&gt;</span><span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
@@ -145,26 +151,7 @@
 </code></pre>
         </div>
         <div>
-          <h3>Generated by Kiem · 554 B Motion CSS</h3>
-          <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
-<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> exit <span class="tok-number">100%</span>) {
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-fly-through</span> {
-      entry <span class="tok-number">0%</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">5</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">55%</span>; }
-      entry <span class="tok-number">100%</span>, exit <span class="tok-number">0%</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">1</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">0</span>; }
-      exit <span class="tok-number">100%</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">5</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">-55%</span>; }
-    }
-    li[data-scroll=<span class="tok-string">&quot;fly-through&quot;</span>]:<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
-      <span class="tok-attr">animation</span>: kiem-scroll-fly-through auto linear;
-      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
-    }
-  }
-}
-}
-</code></pre>
-        </div>
-        <div>
-          <h3>directory.css · 1,941 B authored CSS</h3>
+          <h3>directory.css · 1,072 B authored CSS</h3>
           <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.directory</span> {
   <span class="tok-attr">margin</span>: auto;
   <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">100%</span>, <span class="tok-number">38rem</span>);
@@ -198,46 +185,71 @@
 <span class="tok-tag">.directory</span> <span class="tok-tag">small</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">font-weight</span>: <span class="tok-number">400</span>; <span class="tok-attr">color</span>: <span class="tok-number">#536457</span> }
 <span class="tok-tag">.directory</span> <span class="tok-tag">i</span> { <span class="tok-attr">margin-left</span>: auto; <span class="tok-attr">font</span>: italic <span class="tok-number">1rem</span> Georgia, serif }
 <span class="tok-keyword">@media</span> (width &lt; <span class="tok-number">29rem</span>) { <span class="tok-tag">.directory</span> <span class="tok-tag">i</span> { <span class="tok-attr">display</span>: none } }
-
-<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
-  <span class="tok-keyword">@supports</span> (<span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--rows</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">18px</span>) {
-    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">directory-edge</span> { <span class="tok-tag">to</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">1</span> } }
-    <span class="tok-tag">.directory</span> <span class="tok-tag">ol</span> { <span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--rows</span> block }
-    <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::before, <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::<span class="tok-tag">after</span> {
-      <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
-      <span class="tok-attr">display</span>: block;
-      <span class="tok-attr">position</span>: sticky;
-      <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
-      <span class="tok-attr">height</span>: <span class="tok-number">1.2rem</span>;
-      <span class="tok-attr">background</span>: <span class="tok-function">linear-gradient</span>(<span class="tok-number">#112e293d</span>, transparent);
-      <span class="tok-attr">opacity</span>: <span class="tok-number">0</span>;
-      <span class="tok-attr">pointer-events</span>: none;
-      <span class="tok-attr">animation</span>: directory-edge auto linear both;
-      <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--rows</span>;
-    }
-    <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::<span class="tok-tag">before</span> { <span class="tok-attr">top</span>: <span class="tok-number">0</span>; <span class="tok-attr">margin-bottom</span>: <span class="tok-number">-1.2rem</span>; <span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">18px</span> }
-    <span class="tok-tag">.directory</span> <span class="tok-attr">ol</span>::<span class="tok-tag">after</span> {
-      <span class="tok-attr">bottom</span>: <span class="tok-number">0</span>;
-      <span class="tok-attr">margin-top</span>: <span class="tok-number">-1.2rem</span>;
-      <span class="tok-attr">rotate</span>: <span class="tok-number">180deg</span>;
-      <span class="tok-attr">animation-direction</span>: reverse;
-      <span class="tok-attr">animation-range</span>: <span class="tok-function">calc</span>(<span class="tok-number">100%</span> - <span class="tok-number">18px</span>) <span class="tok-number">100%</span>;
-    }
-  }
-}
 </code></pre>
         </div>
       </div>
+      <details class="generated">
+        <summary>How Kiem does it · 1,650 B Motion CSS</summary>
+        <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> exit <span class="tok-number">100%</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-fly-through</span> {
+      entry <span class="tok-number">0%</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">5</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">55%</span>; }
+      entry <span class="tok-number">100%</span>, exit <span class="tok-number">0%</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">1</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">0</span>; }
+      exit <span class="tok-number">100%</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">5</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">-55%</span>; }
+    }
+    li[data-scroll=<span class="tok-string">&quot;fly-through&quot;</span>]:<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">animation</span>: kiem-scroll-fly-through auto linear;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+    }
+  }
+}
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--kiem-edges</span> block) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-edges</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">18px</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-shadow</span> { <span class="tok-tag">to</span> { <span class="tok-attr">opacity</span>: <span class="tok-number">1</span>; } }
+    [data-scroll=<span class="tok-string">&quot;shadows&quot;</span>] {
+      <span class="tok-attr">scroll-timeline</span>: <span class="tok-attr">--kiem-edges</span> block;
+      &amp;::before, &amp;::<span class="tok-tag">after</span> {
+        <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+        <span class="tok-attr">display</span>: block;
+        <span class="tok-attr">position</span>: sticky;
+        <span class="tok-attr">z-index</span>: <span class="tok-number">1</span>;
+        <span class="tok-attr">height</span>: <span class="tok-function">var</span>(<span class="tok-attr">--kiem-shadow-size</span>, <span class="tok-number">1.2rem</span>);
+        <span class="tok-attr">background</span>: <span class="tok-function">linear-gradient</span>(<span class="tok-function">var</span>(<span class="tok-attr">--kiem-shadow-color</span>, <span class="tok-number">#0003</span>), transparent);
+        <span class="tok-attr">opacity</span>: <span class="tok-number">0</span>;
+        <span class="tok-attr">pointer-events</span>: none;
+        <span class="tok-attr">animation</span>: kiem-scroll-shadow auto linear both;
+        <span class="tok-attr">animation-timeline</span>: <span class="tok-attr">--kiem-edges</span>;
+      }
+      &amp;::<span class="tok-tag">before</span> {
+        <span class="tok-attr">top</span>: <span class="tok-number">0</span>;
+        <span class="tok-attr">margin-bottom</span>: <span class="tok-function">calc</span>(<span class="tok-number">-1</span> * <span class="tok-function">var</span>(<span class="tok-attr">--kiem-shadow-size</span>, <span class="tok-number">1.2rem</span>));
+        <span class="tok-attr">animation-range</span>: <span class="tok-number">0px</span> <span class="tok-number">18px</span>;
+      }
+      &amp;::<span class="tok-tag">after</span> {
+        <span class="tok-attr">bottom</span>: <span class="tok-number">0</span>;
+        <span class="tok-attr">margin-top</span>: <span class="tok-function">calc</span>(<span class="tok-number">-1</span> * <span class="tok-function">var</span>(<span class="tok-attr">--kiem-shadow-size</span>, <span class="tok-number">1.2rem</span>));
+        <span class="tok-attr">rotate</span>: <span class="tok-number">180deg</span>;
+        <span class="tok-attr">animation-direction</span>: reverse;
+        <span class="tok-attr">animation-range</span>: <span class="tok-function">calc</span>(<span class="tok-number">100%</span> - <span class="tok-number">18px</span>) <span class="tok-number">100%</span>;
+      }
+    }
+  }
+}
+}
+</code></pre>
+      </details>
     </div>
   </details>
-  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBpbnNpZGUgdGhlIGxpc3QuIFRyeSBjaGFuZ2luZyB0aGUgZW50cnkga2V5ZnJhbWVzIGluIENTUy48L3A-XG48ZGl2IGNsYXNzPVwiZGlyZWN0b3J5XCI-XG4gIDxoMz5GaWVsZCB0ZWFtPC9oMz5cbiAgPG9sIHRhYmluZGV4PVwiMFwiIGFyaWEtbGFiZWw9XCJGaWVsZCB0ZWFtLCBzY3JvbGwgZm9yIG1vcmUgbmFtZXNcIj5cbiAgICA8bGkgZGF0YS1lYWNoPVwibWVtYmVyIG9mIHRlYW1cIiBkYXRhLXNjcm9sbD1cImZseS10aHJvdWdoXCI-XG4gICAgICA8c3BhbiBhcmlhLWhpZGRlbj1cInRydWVcIj57eyBtZW1iZXIuaW5pdGlhbHMgfX08L3NwYW4-XG4gICAgICA8ZGl2Pnt7IG1lbWJlci5uYW1lIH19PHNtYWxsPnt7IG1lbWJlci5yb2xlIH19PC9zbWFsbD48L2Rpdj5cbiAgICAgIDxpPnt7IG1lbWJlci5wbGFjZSB9fTwvaT5cbiAgICA8L2xpPlxuICA8L29sPlxuPC9kaXY-XG4iLCJkYXRhIjoie1xuICBcInRlYW1cIjogW1xuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIkFkYSBNb3NzXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiQU1cIixcbiAgICAgIFwicm9sZVwiOiBcIkZpZWxkIGd1aWRlXCIsXG4gICAgICBcInBsYWNlXCI6IFwiRmlyc3QgbGlnaHRcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiTm9vciBEZSBXaXRcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJORFwiLFxuICAgICAgXCJyb2xlXCI6IFwiSWxsdXN0cmF0b3JcIixcbiAgICAgIFwicGxhY2VcIjogXCJGaXJzdCBsaWdodFwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5hbWVcIjogXCJGbG9yIERhbGVcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJGRFwiLFxuICAgICAgXCJyb2xlXCI6IFwiUHJpbnRtYWtlclwiLFxuICAgICAgXCJwbGFjZVwiOiBcIlN0aWxsIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIlNhbSBCZWxsXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiU0JcIixcbiAgICAgIFwicm9sZVwiOiBcIkVkaXRvclwiLFxuICAgICAgXCJwbGFjZVwiOiBcIlN0aWxsIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIklyaXMgV29vZHNcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJJV1wiLFxuICAgICAgXCJyb2xlXCI6IFwiRmllbGQgZ3VpZGVcIixcbiAgICAgIFwicGxhY2VcIjogXCJXaW5kIGxpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIkxlbyBQYXJrXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiTFBcIixcbiAgICAgIFwicm9sZVwiOiBcIklsbHVzdHJhdG9yXCIsXG4gICAgICBcInBsYWNlXCI6IFwiV2luZCBsaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5hbWVcIjogXCJOb3JhIExlZVwiLFxuICAgICAgXCJpbml0aWFsc1wiOiBcIk5MXCIsXG4gICAgICBcInJvbGVcIjogXCJQcmludG1ha2VyXCIsXG4gICAgICBcInBsYWNlXCI6IFwiSW4gdGhlIHBpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIk9tYXIgUmVlZFwiLFxuICAgICAgXCJpbml0aWFsc1wiOiBcIk9SXCIsXG4gICAgICBcInJvbGVcIjogXCJFZGl0b3JcIixcbiAgICAgIFwicGxhY2VcIjogXCJJbiB0aGUgcGluZXNcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiQXJpIEhvbG1cIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJBSFwiLFxuICAgICAgXCJyb2xlXCI6IFwiRmllbGQgZ3VpZGVcIixcbiAgICAgIFwicGxhY2VcIjogXCJXaGl0ZSB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5hbWVcIjogXCJMb3R0ZSBNYWFzXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiTE1cIixcbiAgICAgIFwicm9sZVwiOiBcIklsbHVzdHJhdG9yXCIsXG4gICAgICBcInBsYWNlXCI6IFwiV2hpdGUgd2F0ZXJcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiS2FpIEJyb29rXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiS0JcIixcbiAgICAgIFwicm9sZVwiOiBcIlByaW50bWFrZXJcIixcbiAgICAgIFwicGxhY2VcIjogXCJUaGUgbGF0ZSB0aWRlXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIlNvZmllIEx5bm5cIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJTTFwiLFxuICAgICAgXCJyb2xlXCI6IFwiRWRpdG9yXCIsXG4gICAgICBcInBsYWNlXCI6IFwiVGhlIGxhdGUgdGlkZVwiXG4gICAgfVxuICBdXG59IiwiY3NzIjoiLyogTW90aW9uIENTUyBmcm9tIHRoZSBLaWVtIHByb3RvdHlwZSwgaW5jbHVkZWQgZGlyZWN0bHkgZm9yIGFscGhhLjYuICovXG5AbGF5ZXIga2llbS1tb3Rpb24ge1xuQG1lZGlhIHNjcmVlbiBhbmQgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IG5vLXByZWZlcmVuY2UpIHtcbiAgQHN1cHBvcnRzIChhbmltYXRpb24tdGltZWxpbmU6IHZpZXcoKSkgYW5kIChhbmltYXRpb24tcmFuZ2U6IGVudHJ5IDAlIGV4aXQgMTAwJSkge1xuICAgIEBrZXlmcmFtZXMga2llbS1zY3JvbGwtZmx5LXRocm91Z2gge1xuICAgICAgZW50cnkgMCUgeyBvcGFjaXR5OiAuNTsgdHJhbnNsYXRlOiAwIDU1JTsgfVxuICAgICAgZW50cnkgMTAwJSwgZXhpdCAwJSB7IG9wYWNpdHk6IDE7IHRyYW5zbGF0ZTogMCAwOyB9XG4gICAgICBleGl0IDEwMCUgeyBvcGFjaXR5OiAuNTsgdHJhbnNsYXRlOiAwIC01NSU7IH1cbiAgICB9XG4gICAgbGlbZGF0YS1zY3JvbGw9XCJmbHktdGhyb3VnaFwiXTpub3QoOmZvY3VzLXdpdGhpbiwgOnRhcmdldCwgOmhhcyg6dGFyZ2V0KSkge1xuICAgICAgYW5pbWF0aW9uOiBraWVtLXNjcm9sbC1mbHktdGhyb3VnaCBhdXRvIGxpbmVhcjtcbiAgICAgIGFuaW1hdGlvbi10aW1lbGluZTogdmlldygpO1xuICAgIH1cbiAgfVxufVxufVxuXG4uZGlyZWN0b3J5IHtcbiAgbWFyZ2luOiBhdXRvO1xuICB3aWR0aDogbWluKDEwMCUsIDM4cmVtKTtcbiAgYm9yZGVyOiAxcHggc29saWQgIzExMmUyOTJlO1xuICBiYWNrZ3JvdW5kOiAjZmZmY2Y0O1xuICBib3JkZXItcmFkaXVzOiAxLjFyZW07XG4gIGJveC1zaGFkb3c6IDAgMXJlbSAycmVtICMxMTJlMjkwYTtcbn1cbi5kaXJlY3RvcnkgaDMgeyBmb250OiBpdGFsaWMgMnJlbSBHZW9yZ2lhLCBzZXJpZjsgcGFkZGluZzogMS4zcmVtIDEuNXJlbTsgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICMxMTJlMjkyZSB9XG4uZGlyZWN0b3J5IG9sIHsgbWF4LWhlaWdodDogbWluKDYwc3ZoLCAyNHJlbSk7IG92ZXJmbG93LXk6IGF1dG87IGxpc3Qtc3R5bGU6IG5vbmUgfVxuLmRpcmVjdG9yeSBsaSB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGdhcDogMXJlbTtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgbWFyZ2luLWlubGluZTogY2xhbXAoLjhyZW0sIDN2dywgMS41cmVtKTtcbiAgcGFkZGluZy1ibG9jazogLjlyZW07XG4gIGZvbnQtd2VpZ2h0OiA2MDA7XG59XG4uZGlyZWN0b3J5IGxpICsgbGkgeyBib3JkZXItdG9wOiAxcHggc29saWQgIzExMmUyOTE2IH1cbi5kaXJlY3RvcnkgbGkgc3BhbiB7XG4gIGRpc3BsYXk6IGdyaWQ7XG4gIHBsYWNlLWl0ZW1zOiBjZW50ZXI7XG4gIHdpZHRoOiAyLjhyZW07XG4gIGFzcGVjdC1yYXRpbzogMTtcbiAgYmFja2dyb3VuZDogI2ZmYWY4YTtcbiAgYm9yZGVyLXJhZGl1czogNTAlO1xuICBmb250OiAuODZyZW0gdmFyKC0tbW9ubyk7XG59XG4uZGlyZWN0b3J5IGxpOm50aC1jaGlsZCgzbikgc3BhbiB7IGJhY2tncm91bmQ6ICNiY2JiZjIgfVxuLmRpcmVjdG9yeSBsaTpudGgtY2hpbGQoM24rMSkgc3BhbiB7IGJhY2tncm91bmQ6IHZhcigtLWxpbWUpIH1cbi5kaXJlY3Rvcnkgc21hbGwgeyBkaXNwbGF5OiBibG9jazsgZm9udC13ZWlnaHQ6IDQwMDsgY29sb3I6ICM1MzY0NTcgfVxuLmRpcmVjdG9yeSBpIHsgbWFyZ2luLWxlZnQ6IGF1dG87IGZvbnQ6IGl0YWxpYyAxcmVtIEdlb3JnaWEsIHNlcmlmIH1cbkBtZWRpYSAobWF4LXdpZHRoOiAyOXJlbSkgeyAuZGlyZWN0b3J5IGkgeyBkaXNwbGF5OiBub25lIH0gfVxuXG5AbWVkaWEgc2NyZWVuIGFuZCAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogbm8tcHJlZmVyZW5jZSkge1xuICBAc3VwcG9ydHMgKHNjcm9sbC10aW1lbGluZTogLS1yb3dzIGJsb2NrKSBhbmQgKGFuaW1hdGlvbi1yYW5nZTogMHB4IDE4cHgpIHtcbiAgICBAa2V5ZnJhbWVzIGRpcmVjdG9yeS1lZGdlIHsgdG8geyBvcGFjaXR5OiAxIH0gfVxuICAgIC5kaXJlY3Rvcnkgb2wgeyBzY3JvbGwtdGltZWxpbmU6IC0tcm93cyBibG9jayB9XG4gICAgLmRpcmVjdG9yeSBvbDo6YmVmb3JlLCAuZGlyZWN0b3J5IG9sOjphZnRlciB7XG4gICAgICBjb250ZW50OiBcIlwiO1xuICAgICAgZGlzcGxheTogYmxvY2s7XG4gICAgICBwb3NpdGlvbjogc3RpY2t5O1xuICAgICAgei1pbmRleDogMTtcbiAgICAgIGhlaWdodDogMS4ycmVtO1xuICAgICAgYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KCMxMTJlMjkzZCwgdHJhbnNwYXJlbnQpO1xuICAgICAgb3BhY2l0eTogMDtcbiAgICAgIHBvaW50ZXItZXZlbnRzOiBub25lO1xuICAgICAgYW5pbWF0aW9uOiBkaXJlY3RvcnktZWRnZSBhdXRvIGxpbmVhciBib3RoO1xuICAgICAgYW5pbWF0aW9uLXRpbWVsaW5lOiAtLXJvd3M7XG4gICAgfVxuICAgIC5kaXJlY3Rvcnkgb2w6OmJlZm9yZSB7IHRvcDogMDsgbWFyZ2luLWJvdHRvbTogLTEuMnJlbTsgYW5pbWF0aW9uLXJhbmdlOiAwcHggMThweCB9XG4gICAgLmRpcmVjdG9yeSBvbDo6YWZ0ZXIge1xuICAgICAgYm90dG9tOiAwO1xuICAgICAgbWFyZ2luLXRvcDogLTEuMnJlbTtcbiAgICAgIHJvdGF0ZTogMTgwZGVnO1xuICAgICAgYW5pbWF0aW9uLWRpcmVjdGlvbjogcmV2ZXJzZTtcbiAgICAgIGFuaW1hdGlvbi1yYW5nZTogY2FsYygxMDAlIC0gMThweCkgMTAwJTtcbiAgICB9XG4gIH1cbn1cblxuLyogUHJldmlldyBsYXlvdXQgKi9cbiogeyBib3gtc2l6aW5nOiBib3JkZXItYm94IH1cbjpyb290IHsgLS1pbms6ICMxMTJlMjk7IC0tcGFwZXI6ICNmN2Y0ZTk7IC0tbGltZTogI2M3Zjg3OTsgLS1tb25vOiBtb25vc3BhY2UgfVxuYm9keSB7IGNvbG9yOiB2YXIoLS1pbmspOyBiYWNrZ3JvdW5kOiB2YXIoLS1wYXBlcikgfVxuaDEsIGgzLCBmaWd1cmUsIHAsIG9sIHsgbWFyZ2luOiAwOyBwYWRkaW5nOiAwIH1cbi5oaW50IHsgcGFkZGluZzogMXJlbTsgdGV4dC1hbGlnbjogY2VudGVyIH1cbmJvZHkgeyBwYWRkaW5nOiAwIDN2dyB9XG4uZGlyZWN0b3J5IG9sIHsgb3ZlcnNjcm9sbC1iZWhhdmlvcjogY29udGFpbiB9XG4ifQ" referrerpolicy="no-referrer">Edit in Playground ↗</a>
-  <p class="edit-note">The editor uses the compiled Motion CSS. Use <strong>Copy link</strong> there to share your edits.</p>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBpbnNpZGUgdGhlIGxpc3QuIFJlbW92ZSBmbHktdGhyb3VnaCBmcm9tIHRoZSByb3dzIHRvIHNlZSBvbmx5IHRoZSBzaGFkb3dzLjwvcD5cbjxkaXYgY2xhc3M9XCJkaXJlY3RvcnlcIj5cbiAgPGgzPkZpZWxkIHRlYW08L2gzPlxuICA8b2wgZGF0YS1zY3JvbGw9XCJzaGFkb3dzXCIgdGFiaW5kZXg9XCIwXCIgYXJpYS1sYWJlbD1cIkZpZWxkIHRlYW0sIHNjcm9sbCBmb3IgbW9yZSBuYW1lc1wiPlxuICAgIDxsaSBkYXRhLWVhY2g9XCJtZW1iZXIgb2YgdGVhbVwiIGRhdGEtc2Nyb2xsPVwiZmx5LXRocm91Z2hcIj5cbiAgICAgIDxzcGFuIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPnt7IG1lbWJlci5pbml0aWFscyB9fTwvc3Bhbj5cbiAgICAgIDxkaXY-e3sgbWVtYmVyLm5hbWUgfX08c21hbGw-e3sgbWVtYmVyLnJvbGUgfX08L3NtYWxsPjwvZGl2PlxuICAgICAgPGk-e3sgbWVtYmVyLnBsYWNlIH19PC9pPlxuICAgIDwvbGk-XG4gIDwvb2w-XG48L2Rpdj5cbiIsImRhdGEiOiJ7XG4gIFwidGVhbVwiOiBbXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiQWRhIE1vc3NcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJBTVwiLFxuICAgICAgXCJyb2xlXCI6IFwiRmllbGQgZ3VpZGVcIixcbiAgICAgIFwicGxhY2VcIjogXCJGaXJzdCBsaWdodFwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5hbWVcIjogXCJOb29yIERlIFdpdFwiLFxuICAgICAgXCJpbml0aWFsc1wiOiBcIk5EXCIsXG4gICAgICBcInJvbGVcIjogXCJJbGx1c3RyYXRvclwiLFxuICAgICAgXCJwbGFjZVwiOiBcIkZpcnN0IGxpZ2h0XCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIkZsb3IgRGFsZVwiLFxuICAgICAgXCJpbml0aWFsc1wiOiBcIkZEXCIsXG4gICAgICBcInJvbGVcIjogXCJQcmludG1ha2VyXCIsXG4gICAgICBcInBsYWNlXCI6IFwiU3RpbGwgd2F0ZXJcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiU2FtIEJlbGxcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJTQlwiLFxuICAgICAgXCJyb2xlXCI6IFwiRWRpdG9yXCIsXG4gICAgICBcInBsYWNlXCI6IFwiU3RpbGwgd2F0ZXJcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiSXJpcyBXb29kc1wiLFxuICAgICAgXCJpbml0aWFsc1wiOiBcIklXXCIsXG4gICAgICBcInJvbGVcIjogXCJGaWVsZCBndWlkZVwiLFxuICAgICAgXCJwbGFjZVwiOiBcIldpbmQgbGluZXNcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiTGVvIFBhcmtcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJMUFwiLFxuICAgICAgXCJyb2xlXCI6IFwiSWxsdXN0cmF0b3JcIixcbiAgICAgIFwicGxhY2VcIjogXCJXaW5kIGxpbmVzXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIk5vcmEgTGVlXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiTkxcIixcbiAgICAgIFwicm9sZVwiOiBcIlByaW50bWFrZXJcIixcbiAgICAgIFwicGxhY2VcIjogXCJJbiB0aGUgcGluZXNcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiT21hciBSZWVkXCIsXG4gICAgICBcImluaXRpYWxzXCI6IFwiT1JcIixcbiAgICAgIFwicm9sZVwiOiBcIkVkaXRvclwiLFxuICAgICAgXCJwbGFjZVwiOiBcIkluIHRoZSBwaW5lc1wiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5hbWVcIjogXCJBcmkgSG9sbVwiLFxuICAgICAgXCJpbml0aWFsc1wiOiBcIkFIXCIsXG4gICAgICBcInJvbGVcIjogXCJGaWVsZCBndWlkZVwiLFxuICAgICAgXCJwbGFjZVwiOiBcIldoaXRlIHdhdGVyXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwibmFtZVwiOiBcIkxvdHRlIE1hYXNcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJMTVwiLFxuICAgICAgXCJyb2xlXCI6IFwiSWxsdXN0cmF0b3JcIixcbiAgICAgIFwicGxhY2VcIjogXCJXaGl0ZSB3YXRlclwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcIm5hbWVcIjogXCJLYWkgQnJvb2tcIixcbiAgICAgIFwiaW5pdGlhbHNcIjogXCJLQlwiLFxuICAgICAgXCJyb2xlXCI6IFwiUHJpbnRtYWtlclwiLFxuICAgICAgXCJwbGFjZVwiOiBcIlRoZSBsYXRlIHRpZGVcIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJuYW1lXCI6IFwiU29maWUgTHlublwiLFxuICAgICAgXCJpbml0aWFsc1wiOiBcIlNMXCIsXG4gICAgICBcInJvbGVcIjogXCJFZGl0b3JcIixcbiAgICAgIFwicGxhY2VcIjogXCJUaGUgbGF0ZSB0aWRlXCJcbiAgICB9XG4gIF1cbn0iLCJjc3MiOiIuZGlyZWN0b3J5IHtcbiAgbWFyZ2luOiBhdXRvO1xuICB3aWR0aDogbWluKDEwMCUsIDM4cmVtKTtcbiAgYm9yZGVyOiAxcHggc29saWQgIzExMmUyOTJlO1xuICBiYWNrZ3JvdW5kOiAjZmZmY2Y0O1xuICBib3JkZXItcmFkaXVzOiAxLjFyZW07XG4gIGJveC1zaGFkb3c6IDAgMXJlbSAycmVtICMxMTJlMjkwYTtcbn1cbi5kaXJlY3RvcnkgaDMgeyBmb250OiBpdGFsaWMgMnJlbSBHZW9yZ2lhLCBzZXJpZjsgcGFkZGluZzogMS4zcmVtIDEuNXJlbTsgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICMxMTJlMjkyZSB9XG4uZGlyZWN0b3J5IG9sIHsgbWF4LWhlaWdodDogbWluKDYwc3ZoLCAyNHJlbSk7IG92ZXJmbG93LXk6IGF1dG87IGxpc3Qtc3R5bGU6IG5vbmUgfVxuLmRpcmVjdG9yeSBsaSB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGdhcDogMXJlbTtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgbWFyZ2luLWlubGluZTogY2xhbXAoLjhyZW0sIDN2dywgMS41cmVtKTtcbiAgcGFkZGluZy1ibG9jazogLjlyZW07XG4gIGZvbnQtd2VpZ2h0OiA2MDA7XG59XG4uZGlyZWN0b3J5IGxpICsgbGkgeyBib3JkZXItdG9wOiAxcHggc29saWQgIzExMmUyOTE2IH1cbi5kaXJlY3RvcnkgbGkgc3BhbiB7XG4gIGRpc3BsYXk6IGdyaWQ7XG4gIHBsYWNlLWl0ZW1zOiBjZW50ZXI7XG4gIHdpZHRoOiAyLjhyZW07XG4gIGFzcGVjdC1yYXRpbzogMTtcbiAgYmFja2dyb3VuZDogI2ZmYWY4YTtcbiAgYm9yZGVyLXJhZGl1czogNTAlO1xuICBmb250OiAuODZyZW0gdmFyKC0tbW9ubyk7XG59XG4uZGlyZWN0b3J5IGxpOm50aC1jaGlsZCgzbikgc3BhbiB7IGJhY2tncm91bmQ6ICNiY2JiZjIgfVxuLmRpcmVjdG9yeSBsaTpudGgtY2hpbGQoM24rMSkgc3BhbiB7IGJhY2tncm91bmQ6IHZhcigtLWxpbWUpIH1cbi5kaXJlY3Rvcnkgc21hbGwgeyBkaXNwbGF5OiBibG9jazsgZm9udC13ZWlnaHQ6IDQwMDsgY29sb3I6ICM1MzY0NTcgfVxuLmRpcmVjdG9yeSBpIHsgbWFyZ2luLWxlZnQ6IGF1dG87IGZvbnQ6IGl0YWxpYyAxcmVtIEdlb3JnaWEsIHNlcmlmIH1cbkBtZWRpYSAobWF4LXdpZHRoOiAyOXJlbSkgeyAuZGlyZWN0b3J5IGkgeyBkaXNwbGF5OiBub25lIH0gfVxuXG4vKiBQcmV2aWV3IGxheW91dCAqL1xuKiB7IGJveC1zaXppbmc6IGJvcmRlci1ib3ggfVxuOnJvb3QgeyAtLWluazogIzExMmUyOTsgLS1wYXBlcjogI2Y3ZjRlOTsgLS1saW1lOiAjYzdmODc5OyAtLW1vbm86IG1vbm9zcGFjZSB9XG5ib2R5IHsgY29sb3I6IHZhcigtLWluayk7IGJhY2tncm91bmQ6IHZhcigtLXBhcGVyKSB9XG5oMSwgaDMsIGZpZ3VyZSwgcCwgb2wsIGhncm91cCB7IG1hcmdpbjogMDsgcGFkZGluZzogMCB9XG4uaGludCB7IHBhZGRpbmc6IDFyZW07IHRleHQtYWxpZ246IGNlbnRlcjsgdGV4dC13cmFwOiBiYWxhbmNlIH1cblxuYm9keSB7IHBhZGRpbmc6IDAgM3Z3IDFyZW0gfVxuLmRpcmVjdG9yeSBvbCB7IG92ZXJzY3JvbGwtYmVoYXZpb3I6IGNvbnRhaW4gfSIsIm1vdGlvbiI6dHJ1ZX0" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">Toggle <strong>Settings → Motion</strong> to compare. <strong>Copy link</strong> saves your setting and edits.</p>
   </div>
   <div class="stage">
 
     <div class="directory">
   <h3>Field team</h3>
-  <ol tabindex="0" aria-label="Field team, scroll for more names">
+  <ol data-scroll="shadows" tabindex="0" aria-label="Field team, scroll for more names">
     <li data-scroll="fly-through">
       <span aria-hidden="true">AM</span>
       <div>Ada Moss<small>Field guide</small></div>
