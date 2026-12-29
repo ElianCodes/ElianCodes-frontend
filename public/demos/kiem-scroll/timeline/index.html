@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A scroll-driven timeline · Kiem Motion</title>
+    <meta name="description" content="Scroll from sunrise to dusk. Inspect how a timeline combines two Kiem presets with hand-written CSS.">
+    <link rel="canonical" href="https://www.elian.codes/demos/kiem-scroll/timeline/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Elian Codes">
+    <meta property="og:title" content="A scroll-driven timeline · Kiem Motion">
+    <meta property="og:description" content="Scroll from sunrise to dusk. Inspect how a timeline combines two Kiem presets with hand-written CSS.">
+    <meta property="og:url" content="https://www.elian.codes/demos/kiem-scroll/timeline/">
+    <meta property="og:image" content="https://www.elian.codes/v1/generate/og/kiem-scroll/timeline.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A scroll-driven timeline · A Kiem scroll study by Elian Van Cutsem">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.elian.codes/v1/generate/og/kiem-scroll/timeline.png">
+    <link rel="stylesheet" href="/demos/kiem-scroll/demo.css">
+    <style>
+.field-notes { width: min(91%, 54rem); margin: 2rem auto 0; list-style: none }
+.field-notes li { position: relative; border-left: 1px solid #6c8376; padding: .5rem 0 4.5rem clamp(2rem, 6vw, 4rem) }
+.field-notes li::before {
+  content: "";
+  position: absolute;
+  left: -.58rem;
+  top: .7rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--lime);
+  border: 1px solid var(--ink);
+  border-radius: 100%;
+}
+.field-notes span { font: .9rem var(--mono) }
+.field-notes h3 { font: italic clamp(2.2rem, 5vw, 4rem)/1.2 Georgia, serif; letter-spacing: -.04em }
+.field-notes p { max-width: 36ch; margin-top: .75rem }
+.final-print { width: min(91%, 54rem); margin-inline: auto }
+.final-print img { display: block; width: 100%; height: auto }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-range: contain 10% contain 45%) and (animation-timeline: view()) {
+    .field-notes li::before {
+      animation: note-arrive auto linear backwards;
+      animation-timeline: view();
+      animation-range: contain 10% contain 45%;
+    }
+    @keyframes note-arrive { from { background: var(--paper); scale: .65 } }
+  }
+}
+</style>
+  <meta name="generator" content="Kiem (experimental Motion prototype)">
+  <style>
+@layer kiem-motion {
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 65%) {
+    @keyframes kiem-scroll-fade-up {
+      from { opacity: .55; translate: 0 1rem; }
+    }
+    [data-scroll="fade-up"]:not(:focus-within, :target, :has(:target)) {
+      animation: kiem-scroll-fade-up linear backwards;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 65%) {
+    @keyframes kiem-scroll-zoom-in {
+      from { scale: .92; }
+    }
+    [data-scroll="zoom-in"]:not(:focus-within, :target, :has(:target)) {
+      animation: kiem-scroll-zoom-in linear backwards;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+}
+</style></head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to demo</a>
+
+    <header class="single mast-line">
+      <a class="wordmark" href="/blog/26-12-29-scroll-driven-animations-in-kiem">← Blog</a>
+      <h1>Kiem Motion / Experimental</h1>
+      <a href="/demos/kiem-scroll/#index">All demos ↗</a>
+    </header>
+    <main id="main">
+  <section class="study" id="timeline" aria-labelledby="heading-timeline">
+  <div class="legend">
+    <div>
+      <p class="eyebrow">Study 10 <span> / </span> 973 B Motion CSS</p>
+      <h2 id="heading-timeline">A day in the field</h2>
+    </div>
+    <div class="instructions">
+      <p>Follow the route from sunrise to the last light. Watch the marks appear as each entry crosses the page.</p>
+      <p class="support">Your browser may only show the static version. You can still inspect the source.</p>
+      <p class="less">Reduced motion is on. The source is still available.</p>
+
+    </div>
+  </div>
+  <div class="actions source">
+  <details class="source">
+    <summary>View source</summary>
+    <div class="source-body">
+      <p>The two original Kiem presets handle the entries and final print. A separate range times each dot on the line.</p>
+      <div class="references">
+        <span>Bramus</span>
+        <a href="https://scroll-driven-animations.style/demos/baseline-newly-available/css/">Road to Baseline ↗</a>
+      </div>
+      <div class="source-grid">
+        <div>
+          <h3>Timeline.kiem</h3>
+          <pre tabindex="0" aria-label="Kiem template"><code data-syntax="kiem"><span class="tok-operator">&lt;</span><span class="tok-tag">ol</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;field-notes&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">li</span> <span class="tok-attr">data-each</span><span class="tok-operator">=</span><span class="tok-string">&quot;print of props.prints&quot;</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;fade-up&quot;</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.time }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">span</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.title }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">h3</span><span class="tok-operator">&gt;</span>
+      <span class="tok-operator">&lt;</span><span class="tok-tag">p</span><span class="tok-operator">&gt;</span><span class="tok-binding">{{ print.note }}</span><span class="tok-operator">&lt;/</span><span class="tok-tag">p</span><span class="tok-operator">&gt;</span>
+    <span class="tok-operator">&lt;/</span><span class="tok-tag">div</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;/</span><span class="tok-tag">li</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">ol</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;</span><span class="tok-tag">figure</span> <span class="tok-attr">class</span><span class="tok-operator">=</span><span class="tok-string">&quot;final-print&quot;</span> <span class="tok-attr">data-scroll</span><span class="tok-operator">=</span><span class="tok-string">&quot;zoom-in&quot;</span><span class="tok-operator">&gt;</span>
+  <span class="tok-operator">&lt;</span><span class="tok-tag">img</span> <span class="tok-attr">src</span><span class="tok-operator">=</span><span class="tok-string">&quot;/prints/dusk.svg&quot;</span> <span class="tok-attr">alt</span><span class="tok-operator">=</span><span class="tok-string">&quot;The moonlit bay at the last stop of the day&quot;</span> <span class="tok-attr">width</span><span class="tok-operator">=</span><span class="tok-string">&quot;960&quot;</span> <span class="tok-attr">height</span><span class="tok-operator">=</span><span class="tok-string">&quot;720&quot;</span><span class="tok-operator">&gt;</span>
+<span class="tok-operator">&lt;/</span><span class="tok-tag">figure</span><span class="tok-operator">&gt;</span>
+</code></pre>
+        </div>
+        <div>
+          <h3>Generated by Kiem · 973 B Motion CSS</h3>
+          <pre tabindex="0" aria-label="Generated Motion CSS"><code data-syntax="css"><span class="tok-keyword">@layer</span> <span class="tok-tag">kiem-motion</span> {
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-fade-up</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">opacity</span>: .<span class="tok-number">55</span>; <span class="tok-attr">translate</span>: <span class="tok-number">0</span> <span class="tok-number">1rem</span>; }
+    }
+    [data-scroll=<span class="tok-string">&quot;fade-up&quot;</span>]:<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">animation</span>: kiem-scroll-fade-up linear backwards;
+      <span class="tok-attr">animation-duration</span>: auto;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+      <span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>;
+    }
+  }
+}
+
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) <span class="tok-function">and</span> (<span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>) {
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">kiem-scroll-zoom-in</span> {
+      <span class="tok-tag">from</span> { <span class="tok-attr">scale</span>: .<span class="tok-number">92</span>; }
+    }
+    [data-scroll=<span class="tok-string">&quot;zoom-in&quot;</span>]:<span class="tok-function">not</span>(:focus-within, :target, :<span class="tok-function">has</span>(:target)) {
+      <span class="tok-attr">animation</span>: kiem-scroll-zoom-in linear backwards;
+      <span class="tok-attr">animation-duration</span>: auto;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+      <span class="tok-attr">animation-range</span>: entry <span class="tok-number">0%</span> entry <span class="tok-number">65%</span>;
+    }
+  }
+}
+}
+</code></pre>
+        </div>
+        <div>
+          <h3>timeline.css · 1,136 B authored CSS</h3>
+          <pre tabindex="0" aria-label="Authored CSS"><code data-syntax="css"><span class="tok-tag">.field-notes</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">91%</span>, <span class="tok-number">54rem</span>); <span class="tok-attr">margin</span>: <span class="tok-number">2rem</span> auto <span class="tok-number">0</span>; <span class="tok-attr">list-style</span>: none }
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">li</span> { <span class="tok-attr">position</span>: relative; <span class="tok-attr">border-left</span>: <span class="tok-number">1px</span> solid <span class="tok-number">#6c8376</span>; <span class="tok-attr">padding</span>: .<span class="tok-number">5rem</span> <span class="tok-number">0</span> <span class="tok-number">4.5rem</span> <span class="tok-function">clamp</span>(<span class="tok-number">2rem</span>, <span class="tok-number">6vw</span>, <span class="tok-number">4rem</span>) }
+<span class="tok-tag">.field-notes</span> <span class="tok-attr">li</span>::<span class="tok-tag">before</span> {
+  <span class="tok-attr">content</span>: <span class="tok-string">&quot;&quot;</span>;
+  <span class="tok-attr">position</span>: absolute;
+  <span class="tok-attr">left</span>: -.<span class="tok-number">58rem</span>;
+  <span class="tok-attr">top</span>: .<span class="tok-number">7rem</span>;
+  <span class="tok-attr">width</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">height</span>: <span class="tok-number">1rem</span>;
+  <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--lime</span>);
+  <span class="tok-attr">border</span>: <span class="tok-number">1px</span> solid <span class="tok-function">var</span>(<span class="tok-attr">--ink</span>);
+  <span class="tok-attr">border-radius</span>: <span class="tok-number">100%</span>;
+}
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">span</span> { <span class="tok-attr">font</span>: .<span class="tok-number">9rem</span> <span class="tok-function">var</span>(<span class="tok-attr">--mono</span>) }
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">h3</span> { <span class="tok-attr">font</span>: italic <span class="tok-function">clamp</span>(<span class="tok-number">2.2rem</span>, <span class="tok-number">5vw</span>, <span class="tok-number">4rem</span>)/<span class="tok-number">1.2</span> Georgia, serif; <span class="tok-attr">letter-spacing</span>: -.<span class="tok-number">04em</span> }
+<span class="tok-tag">.field-notes</span> <span class="tok-tag">p</span> { <span class="tok-attr">max-width</span>: <span class="tok-number">36ch</span>; <span class="tok-attr">margin-top</span>: .<span class="tok-number">75rem</span> }
+<span class="tok-tag">.final-print</span> { <span class="tok-attr">width</span>: <span class="tok-function">min</span>(<span class="tok-number">91%</span>, <span class="tok-number">54rem</span>); <span class="tok-attr">margin-inline</span>: auto }
+<span class="tok-tag">.final-print</span> <span class="tok-tag">img</span> { <span class="tok-attr">display</span>: block; <span class="tok-attr">width</span>: <span class="tok-number">100%</span>; <span class="tok-attr">height</span>: auto }
+<span class="tok-keyword">@media</span> screen <span class="tok-function">and</span> (<span class="tok-attr">prefers-reduced-motion</span>: no-preference) {
+  <span class="tok-keyword">@supports</span> (<span class="tok-attr">animation-range</span>: contain <span class="tok-number">10%</span> contain <span class="tok-number">45%</span>) <span class="tok-function">and</span> (<span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>()) {
+    <span class="tok-tag">.field-notes</span> <span class="tok-attr">li</span>::<span class="tok-tag">before</span> {
+      <span class="tok-attr">animation</span>: note-arrive auto linear backwards;
+      <span class="tok-attr">animation-timeline</span>: <span class="tok-function">view</span>();
+      <span class="tok-attr">animation-range</span>: contain <span class="tok-number">10%</span> contain <span class="tok-number">45%</span>;
+    }
+    <span class="tok-keyword">@keyframes</span> <span class="tok-tag">note-arrive</span> { <span class="tok-tag">from</span> { <span class="tok-attr">background</span>: <span class="tok-function">var</span>(<span class="tok-attr">--paper</span>); <span class="tok-attr">scale</span>: .<span class="tok-number">65</span> } }
+  }
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </details>
+  <a class="play" href="https://play.kiem.build/#code=1.eyJ0ZW1wbGF0ZSI6IjxwIGNsYXNzPVwiaGludFwiPlNjcm9sbCBkb3duIHRvIGZvbGxvdyB0aGUgcHJpbnRzIGZyb20gZGF3biB0byBkdXNrLjwvcD5cbjxvbCBjbGFzcz1cImZpZWxkLW5vdGVzXCI-XG4gIDxsaSBkYXRhLWVhY2g9XCJwcmludCBvZiBwcmludHNcIj5cbiAgICA8ZGl2IGRhdGEtc2Nyb2xsPVwiZmFkZS11cFwiPlxuICAgICAgPHNwYW4-e3sgcHJpbnQudGltZSB9fTwvc3Bhbj5cbiAgICAgIDxoMz57eyBwcmludC50aXRsZSB9fTwvaDM-XG4gICAgICA8cD57eyBwcmludC5ub3RlIH19PC9wPlxuICAgIDwvZGl2PlxuICA8L2xpPlxuPC9vbD5cbjxmaWd1cmUgY2xhc3M9XCJmaW5hbC1wcmludFwiIGRhdGEtc2Nyb2xsPVwiem9vbS1pblwiPlxuICA8aW1nIHNyYz1cImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nNCcgaGVpZ2h0PSczJy8lM0VcIiBkYXRhLXByaW50PVwiZHVza1wiIGFsdD1cIlwiIHdpZHRoPVwiOTYwXCIgaGVpZ2h0PVwiNzIwXCI-XG48L2ZpZ3VyZT5cbiIsImRhdGEiOiJ7XG4gIFwicHJpbnRzXCI6IFtcbiAgICB7XG4gICAgICBcInRpbWVcIjogXCIwNTozNVwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkZpcnN0IGxpZ2h0XCIsXG4gICAgICBcIm5vdGVcIjogXCJXZSB0b29rIHRoZSBoaWdoIHBhc3Mgd2hpbGUgdGhlIHNoYWRvd3Mgc3RpbGwgaGVsZCBhIHRyYWNlIG9mIGJsdWUuXCJcbiAgICB9LFxuICAgIHtcbiAgICAgIFwidGltZVwiOiBcIjA3OjEwXCIsXG4gICAgICBcInRpdGxlXCI6IFwiU3RpbGwgd2F0ZXJcIixcbiAgICAgIFwibm90ZVwiOiBcIkEgaGVyb24gd2FkZWQgaW50byB0aGUgcmVlZHMuIFdlIHdhdGNoZWQgdGhlIHdhdGVyIHNtb290aCBpdHNlbGYgb3V0IGJlaGluZCBpdC5cIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJ0aW1lXCI6IFwiMTA6NDVcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaW5kIGxpbmVzXCIsXG4gICAgICBcIm5vdGVcIjogXCJUaGUgd2luZCBlcmFzZWQgb3VyIGZvb3RwcmludHMgYWxtb3N0IGFzIHF1aWNrbHkgYXMgd2UgbGVmdCB0aGVtLlwiXG4gICAgfSxcbiAgICB7XG4gICAgICBcInRpbWVcIjogXCIxMzoyMFwiLFxuICAgICAgXCJ0aXRsZVwiOiBcIkluIHRoZSBwaW5lc1wiLFxuICAgICAgXCJub3RlXCI6IFwiTWlzdCBzZXR0bGVkIGJldHdlZW4gdGhlIHRydW5rcy4gRWFjaCByaWRnZSB3YXMgb25lIHNoYWRlIGxpZ2h0ZXIgdGhhbiB0aGUgbGFzdC5cIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJ0aW1lXCI6IFwiMTY6NDBcIixcbiAgICAgIFwidGl0bGVcIjogXCJXaGl0ZSB3YXRlclwiLFxuICAgICAgXCJub3RlXCI6IFwiQXQgdGhlIGZvb3Qgb2YgdGhlIGZhbGxzLCB0aGUgc3ByYXkgY2F1Z2h0IHRoZSBsYXN0IGRpcmVjdCBsaWdodC5cIlxuICAgIH0sXG4gICAge1xuICAgICAgXCJ0aW1lXCI6IFwiMjE6MTVcIixcbiAgICAgIFwidGl0bGVcIjogXCJUaGUgbGF0ZSB0aWRlXCIsXG4gICAgICBcIm5vdGVcIjogXCJXZSBwdWxsZWQgdGhlIGJvYXQgYXNob3JlLiBUaGUgdGlkZSBsZWZ0IGEgc2lsdmVyIGxpbmUgb24gdGhlIHNhbmQuXCJcbiAgICB9XG4gIF1cbn0iLCJjc3MiOiIvKiBNb3Rpb24gQ1NTIGZyb20gdGhlIEtpZW0gcHJvdG90eXBlLCBpbmNsdWRlZCBkaXJlY3RseSBmb3IgYWxwaGEuNi4gKi9cbkBsYXllciBraWVtLW1vdGlvbiB7XG5AbWVkaWEgc2NyZWVuIGFuZCAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogbm8tcHJlZmVyZW5jZSkge1xuICBAc3VwcG9ydHMgKGFuaW1hdGlvbi10aW1lbGluZTogdmlldygpKSBhbmQgKGFuaW1hdGlvbi1yYW5nZTogZW50cnkgMCUgZW50cnkgNjUlKSB7XG4gICAgQGtleWZyYW1lcyBraWVtLXNjcm9sbC1mYWRlLXVwIHtcbiAgICAgIGZyb20geyBvcGFjaXR5OiAuNTU7IHRyYW5zbGF0ZTogMCAxcmVtOyB9XG4gICAgfVxuICAgIFtkYXRhLXNjcm9sbD1cImZhZGUtdXBcIl06bm90KDpmb2N1cy13aXRoaW4sIDp0YXJnZXQsIDpoYXMoOnRhcmdldCkpIHtcbiAgICAgIGFuaW1hdGlvbjoga2llbS1zY3JvbGwtZmFkZS11cCBsaW5lYXIgYmFja3dhcmRzO1xuICAgICAgYW5pbWF0aW9uLWR1cmF0aW9uOiBhdXRvO1xuICAgICAgYW5pbWF0aW9uLXRpbWVsaW5lOiB2aWV3KCk7XG4gICAgICBhbmltYXRpb24tcmFuZ2U6IGVudHJ5IDAlIGVudHJ5IDY1JTtcbiAgICB9XG4gIH1cbn1cblxuQG1lZGlhIHNjcmVlbiBhbmQgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IG5vLXByZWZlcmVuY2UpIHtcbiAgQHN1cHBvcnRzIChhbmltYXRpb24tdGltZWxpbmU6IHZpZXcoKSkgYW5kIChhbmltYXRpb24tcmFuZ2U6IGVudHJ5IDAlIGVudHJ5IDY1JSkge1xuICAgIEBrZXlmcmFtZXMga2llbS1zY3JvbGwtem9vbS1pbiB7XG4gICAgICBmcm9tIHsgc2NhbGU6IC45MjsgfVxuICAgIH1cbiAgICBbZGF0YS1zY3JvbGw9XCJ6b29tLWluXCJdOm5vdCg6Zm9jdXMtd2l0aGluLCA6dGFyZ2V0LCA6aGFzKDp0YXJnZXQpKSB7XG4gICAgICBhbmltYXRpb246IGtpZW0tc2Nyb2xsLXpvb20taW4gbGluZWFyIGJhY2t3YXJkcztcbiAgICAgIGFuaW1hdGlvbi1kdXJhdGlvbjogYXV0bztcbiAgICAgIGFuaW1hdGlvbi10aW1lbGluZTogdmlldygpO1xuICAgICAgYW5pbWF0aW9uLXJhbmdlOiBlbnRyeSAwJSBlbnRyeSA2NSU7XG4gICAgfVxuICB9XG59XG59XG5cbi5maWVsZC1ub3RlcyB7IHdpZHRoOiBtaW4oOTElLCA1NHJlbSk7IG1hcmdpbjogMnJlbSBhdXRvIDA7IGxpc3Qtc3R5bGU6IG5vbmUgfVxuLmZpZWxkLW5vdGVzIGxpIHsgcG9zaXRpb246IHJlbGF0aXZlOyBib3JkZXItbGVmdDogMXB4IHNvbGlkICM2YzgzNzY7IHBhZGRpbmc6IC41cmVtIDAgNC41cmVtIGNsYW1wKDJyZW0sIDZ2dywgNHJlbSkgfVxuLmZpZWxkLW5vdGVzIGxpOjpiZWZvcmUge1xuICBjb250ZW50OiBcIlwiO1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIGxlZnQ6IC0uNThyZW07XG4gIHRvcDogLjdyZW07XG4gIHdpZHRoOiAxcmVtO1xuICBoZWlnaHQ6IDFyZW07XG4gIGJhY2tncm91bmQ6IHZhcigtLWxpbWUpO1xuICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1pbmspO1xuICBib3JkZXItcmFkaXVzOiAxMDAlO1xufVxuLmZpZWxkLW5vdGVzIHNwYW4geyBmb250OiAuOXJlbSB2YXIoLS1tb25vKSB9XG4uZmllbGQtbm90ZXMgaDMgeyBmb250OiBpdGFsaWMgY2xhbXAoMi4ycmVtLCA1dncsIDRyZW0pLzEuMiBHZW9yZ2lhLCBzZXJpZjsgbGV0dGVyLXNwYWNpbmc6IC0uMDRlbSB9XG4uZmllbGQtbm90ZXMgcCB7IG1heC13aWR0aDogMzZjaDsgbWFyZ2luLXRvcDogLjc1cmVtIH1cbi5maW5hbC1wcmludCB7IHdpZHRoOiBtaW4oOTElLCA1NHJlbSk7IG1hcmdpbi1pbmxpbmU6IGF1dG8gfVxuLmZpbmFsLXByaW50IGltZyB7IGRpc3BsYXk6IGJsb2NrOyB3aWR0aDogMTAwJTsgaGVpZ2h0OiBhdXRvIH1cbkBtZWRpYSBzY3JlZW4gYW5kIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7XG4gIEBzdXBwb3J0cyAoYW5pbWF0aW9uLXJhbmdlOiBjb250YWluIDEwJSBjb250YWluIDQ1JSkgYW5kIChhbmltYXRpb24tdGltZWxpbmU6IHZpZXcoKSkge1xuICAgIC5maWVsZC1ub3RlcyBsaTo6YmVmb3JlIHtcbiAgICAgIGFuaW1hdGlvbjogbm90ZS1hcnJpdmUgYXV0byBsaW5lYXIgYmFja3dhcmRzO1xuICAgICAgYW5pbWF0aW9uLXRpbWVsaW5lOiB2aWV3KCk7XG4gICAgICBhbmltYXRpb24tcmFuZ2U6IGNvbnRhaW4gMTAlIGNvbnRhaW4gNDUlO1xuICAgIH1cbiAgICBAa2V5ZnJhbWVzIG5vdGUtYXJyaXZlIHsgZnJvbSB7IGJhY2tncm91bmQ6IHZhcigtLXBhcGVyKTsgc2NhbGU6IC42NSB9IH1cbiAgfVxufVxuXG4vKiBQcmV2aWV3IGxheW91dCAqL1xuKiB7IGJveC1zaXppbmc6IGJvcmRlci1ib3ggfVxuOnJvb3QgeyAtLWluazogIzExMmUyOTsgLS1wYXBlcjogI2Y3ZjRlOTsgLS1saW1lOiAjYzdmODc5OyAtLW1vbm86IG1vbm9zcGFjZSB9XG5ib2R5IHsgY29sb3I6IHZhcigtLWluayk7IGJhY2tncm91bmQ6IHZhcigtLXBhcGVyKSB9XG5oMSwgaDMsIGZpZ3VyZSwgcCwgb2wgeyBtYXJnaW46IDA7IHBhZGRpbmc6IDAgfVxuLmhpbnQgeyBwYWRkaW5nOiAxcmVtOyB0ZXh0LWFsaWduOiBjZW50ZXIgfVxuYm9keSB7IHBhZGRpbmctYm90dG9tOiA1NXN2aCB9XG4uaGludCB7IG1pbi1oZWlnaHQ6IDU1c3ZoOyBwYWRkaW5nLXRvcDogMThzdmggfVxuXG4vKiBUaGUgY29tcGFjdCBlZGl0b3IgdXNlcyBDU1MgbGFuZHNjYXBlcyBpbiBwbGFjZSBvZiBleHRlcm5hbCBhcnR3b3JrLiAqL1xuaW1nIHtcbiAgYmFja2dyb3VuZDpcbiAgICBsaW5lYXItZ3JhZGllbnQoMThkZWcsICMxNjNjMzcgMjglLCB0cmFuc3BhcmVudCAyOC4yJSksXG4gICAgbGluZWFyLWdyYWRpZW50KC0zNGRlZywgdmFyKC0tcmlkZ2UsICM0MDgxN2IpIDM5JSwgdHJhbnNwYXJlbnQgMzkuMiUpLFxuICAgIHJhZGlhbC1ncmFkaWVudChjaXJjbGUgYXQgMzQlIDQxJSwgI2ZmZWJhYyAwIDEzJSwgdHJhbnNwYXJlbnQgMTMuMyUpLFxuICAgIGxpbmVhci1ncmFkaWVudCh2YXIoLS1za3ksICNlZjk4OTMpLCAjZmZjMzgyIDY2JSwgIzMyNmI3NyA2NiUpO1xufVxuW2RhdGEtcHJpbnQ9XCJtYXJzaFwiXSwgLm1hcnNoIHsgLS1za3k6ICM4MGM0Yjg7IC0tcmlkZ2U6ICMyZjg4ODAgfVxuLmR1bmVzIHsgLS1za3k6ICNlYjkyNjM7IC0tcmlkZ2U6ICNjMzYyMzkgfVxuLnBpbmVzIHsgLS1za3k6ICNkM2RkOTQ7IC0tcmlkZ2U6ICM1NDgwNTQgfVxuLmZhbGxzIHsgLS1za3k6ICNhN2Q4Zjg7IC0tcmlkZ2U6ICM1MjczYTUgfVxuW2RhdGEtcHJpbnQ9XCJkdXNrXCJdLCAuZHVzayB7IC0tc2t5OiAjNmI2MTk5OyAtLXJpZGdlOiAjNTQ0Nzc2IH1cbiJ9" referrerpolicy="no-referrer">Edit in Playground ↗</a>
+  <p class="edit-note">The editor uses simplified artwork and the compiled Motion CSS. Use <strong>Copy link</strong> there to share your edits.</p>
+  </div>
+  <div class="stage">
+
+
+
+
+
+  </div>
+
+
+
+  <ol class="field-notes">
+  <li>
+    <div data-scroll="fade-up">
+      <span>05:35</span>
+      <h3>First light</h3>
+      <p>We took the high pass while the shadows still held a trace of blue.</p>
+    </div>
+  </li><li>
+    <div data-scroll="fade-up">
+      <span>07:10</span>
+      <h3>Still water</h3>
+      <p>A heron waded into the reeds. We watched the water smooth itself out behind it.</p>
+    </div>
+  </li><li>
+    <div data-scroll="fade-up">
+      <span>10:45</span>
+      <h3>Wind lines</h3>
+      <p>The wind erased our footprints almost as quickly as we left them.</p>
+    </div>
+  </li><li>
+    <div data-scroll="fade-up">
+      <span>13:20</span>
+      <h3>In the pines</h3>
+      <p>Mist settled between the trunks. Each ridge was one shade lighter than the last.</p>
+    </div>
+  </li><li>
+    <div data-scroll="fade-up">
+      <span>16:40</span>
+      <h3>White water</h3>
+      <p>At the foot of the falls, the spray caught the last direct light.</p>
+    </div>
+  </li><li>
+    <div data-scroll="fade-up">
+      <span>21:15</span>
+      <h3>The late tide</h3>
+      <p>We pulled the boat ashore. The tide left a silver line on the sand.</p>
+    </div>
+  </li>
+</ol>
+<figure class="final-print" data-scroll="zoom-in">
+  <img src="/demos/kiem-scroll/prints/dusk.svg" alt="The moonlit bay at the last stop of the day" width="960" height="720">
+</figure>
+
+</section>
+
+<nav class="study-nav" aria-label="More studies"><a href="/demos/kiem-scroll/#index">All ten demos</a><a href="/demos/kiem-scroll/opening/">Next · Reading progress and a folding header →</a></nav>
+</main>
+    <footer id="credits" class="credits">
+      <h2>Made with <em>Kiem.</em></h2>
+      <div>
+        <p>Based on <a href="https://scroll-driven-animations.style/">Scroll-driven Animations by Bramus</a>. Reworked for Kiem with original landscape prints and no browser JavaScript.</p>
+        <details class="licence">
+          <summary>Source licence</summary>
+          <p>Original demonstrations by Bramus, licensed under Apache 2.0. Each study links to its references. The markup, CSS, artwork and layouts have been adapted for this collection.</p>
+          <pre tabindex="0">Apache License
+
+Version 2.0, January 2004
+
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+&quot;License&quot; shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+
+&quot;Licensor&quot; shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+
+&quot;Legal Entity&quot; shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, &quot;control&quot; means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+&quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+&quot;Source&quot; form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+&quot;Object&quot; form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+&quot;Work&quot; shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+
+&quot;Derivative Works&quot; shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+
+&quot;Contribution&quot; shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, &quot;submitted&quot; means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+&quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+If the Work includes a &quot;NOTICE&quot; text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License. You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+</pre>
+        </details>
+      </div>
+      <a href="#top">Back to the top ↑</a>
+    </footer>
+  </body>
+</html>
