@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Zin · Travel card lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#131313;--paper:#faf9f4;--blue:#0078bf;--pink:#ff48b0;--line:2px solid var(--ink)}
+body{margin:auto;padding:0 5% 3rem;max-width:1230px;background:var(--paper);color:var(--ink);font:17px/1.45 Arial,Helvetica,sans-serif}
+nav,header,.bar{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+nav,.tag,summary,dt{font:700 .8rem/1.3 "Courier New",monospace;text-transform:uppercase;letter-spacing:.04em}
+nav{padding:1.15rem 0;border-bottom:var(--line)}
+a{color:inherit;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--pink)}
+header{justify-content:start;gap:6%;padding:clamp(22px,4vw,48px) 0}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-family:Impact,"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;font-weight:1000;text-transform:uppercase;line-height:.96;letter-spacing:-.02em}
+h1{font-size:clamp(92px,12vw,144px);line-height:.8;letter-spacing:-.055em;white-space:nowrap;position:relative;padding-right:.86em}
+h1 i{position:absolute;right:0;top:-.04em;width:.8em;height:.8em;transform:rotate(15deg);background:repeating-conic-gradient(var(--blue) 0 15deg,transparent 15deg 30deg);border-radius:50%;filter:drop-shadow(.038em .015em 0 var(--pink))}
+h1 i:after{content:"";position:absolute;inset:30%;border-radius:50%;background:var(--blue)}
+h2{font-size:clamp(32px,3vw,40px)}
+header p{max-width:36em}
+header b{font-size:1.45em;letter-spacing:-.045em;line-height:1.1;text-wrap:balance;display:block;margin-bottom:.35rem}
+main{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;align-items:start}
+section{min-width:0;border-top:5px solid;padding:1.3rem 0}
+#card{padding:1.3rem clamp(14px,2.1vw,26px);background:white;border:var(--line);border-top-width:5px;box-shadow:7px 7px var(--pink)}
+#card>.bar:first-child{margin-bottom:1.1rem}
+.tag{background:var(--ink);color:white;padding:.3em .55em}
+button,input,textarea{font:inherit;color:inherit;background:white;border:var(--line);border-radius:0}
+button{cursor:pointer;font-size:.93rem;font-weight:bold;line-height:1.2;padding:.63rem .86rem;min-height:40px}
+button:enabled:hover,button[aria-pressed=true]{color:white;background:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.primary{color:white;background:var(--blue)}
+#confirm{background:var(--pink);color:var(--ink)}
+#confirm:hover{background:var(--ink);color:white}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#examples{display:flex;flex-wrap:wrap;gap:6px;margin:1.15rem 0 .85rem}
+#examples button{font-size:.875rem;padding:.42rem .58rem;min-height:36px;border-width:1px}
+textarea{width:100%;display:block;resize:vertical;font-size:1.16rem;line-height:1.35;padding:.85rem;min-height:7.8rem;margin-bottom:.7rem}
+small{font-size:.86rem}
+#review{margin-top:1.3rem;padding-top:1rem;border-top:var(--line)}
+#status{background:var(--pink);color:var(--ink)}
+#message{margin:.65rem 0}
+#difference{padding:0;list-style:none;margin:.5rem 0 1rem}
+li{padding:.3rem 0;border-bottom:1px dotted;overflow-wrap:anywhere}
+li b{display:inline-block;min-width:32%;font-size:.92rem}
+del{color:#5d5c59}
+ins{font-weight:bold;text-decoration:none;background:#d3edff;padding:0 .2rem}
+summary{cursor:pointer;padding:.65rem 0}
+pre{margin:0;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+dl{border-block:var(--line);margin:.65rem 0 1rem}
+dl>div{display:grid;align-items:center;grid-template-columns:44% 56%;min-height:39px;padding:.3rem 0}
+dl>div+div{border-top:1px dotted #999}
+dd{font-weight:bold;min-width:0;overflow-wrap:anywhere}
+input{display:block;width:100%;min-width:0;padding:.3rem;border-width:1px}
+#hint{margin:.5rem 0}
+#warning{font-weight:bold;color:#a00044}
+[hidden]{display:none}
+@media(max-width:820px){
+ body{max-width:640px}
+ main{display:block}
+ header{align-items:start;flex-direction:column;gap:1.25rem}
+ #card{margin-top:1rem}
+}
+@media(max-width:460px){
+ body{font-size:16px}
+ h2{font-size:27px}
+ nav{font-size:.72rem}
+ button{padding:.6rem;font-size:.875rem}
+ dt{font-size:.72rem;letter-spacing:0}
+ textarea{font-size:1.06rem}
+ #card{box-shadow:4px 4px var(--pink)}
+}
+</style>
+</head>
+<body>
+<nav><a href="/blog/27-01-01-i-built-a-language-for-ai-agents">← Back to the article</a><span>Travel card lab</span></nav>
+<header>
+<h1>Zin<i aria-hidden="true"></i></h1>
+<p><b>A question or a decision?</b>Try changing a fictional trip in Dutch. Deterministic rules run in your browser with no model. You review each edit before the card changes.</p>
+</header>
+<main>
+<section>
+<div class="bar"><h2><label for="request">Dutch message</label></h2><span class="tag">NL</span></div>
+<div id="examples" role="group" aria-label="Run an example"></div>
+<textarea id="request" lang="nl" rows="3" maxlength="800" spellcheck="false" autocomplete="off" placeholder="We blijven twee dagen langer."></textarea>
+<div class="bar"><button class="primary" id="run">Preview edits ↓</button><small>Your text stays in this tab.</small></div>
+<div id="review" tabindex="-1">
+<div role="status"><span class="tag" id="status"></span><p id="message"></p><ul id="difference"></ul></div>
+<div id="actions" hidden><button id="confirm">Apply changes</button> <button id="discard">Discard</button></div>
+<details id="details"><summary>Inspect patch</summary><pre id="patch"></pre></details>
+</div>
+<noscript>Enable JavaScript to run the Dutch rules.</noscript>
+</section>
+<section id="card">
+<div class="bar"><h2 id="title">Trip card</h2><button id="edit">Edit fields</button></div>
+<small id="hint">Current values in Dutch · Budget in EUR</small>
+<dl id="fields"></dl>
+<div class="bar" id="tools"><button id="undo">↶ Undo</button><button id="reset">Reset example</button></div>
+<div id="manual" hidden>
+<p id="warning" role="alert"></p>
+<div class="bar"><button class="primary" id="preview">Review edits</button><button id="cancel">Cancel</button></div>
+</div>
+</section>
+</main>
+<script type="module">
+import {propose} from './travel.mjs'
+const $=id=>document.getElementById(id)
+const labels={land:'Destination',maand:'Month',jaar:'Year',dagen:'Days',budget:'Budget (€)',vertrek:'Departure',vlucht:'Flight',verblijf:'Stay',eten:'Meals',rust:'Rest days'}
+const keys=Object.keys(labels)
+const initial={land:'bali',maand:'september',jaar:'2028',dagen:'21',budget:'9000',vertrek:'brussel',vlucht:'één tussenstop',verblijf:'villa',eten:'ontbijt',rust:'5'}
+const examples={
+ 'Ask about €8,500':'Zouden we voor 8500 ook rondkomen? Dat is nog geen beslissing, pas het bedrag niet aan.',
+ 'Set €8,500':'We hebben beslist. Zet het budget op 8500 euro.',
+ 'Shift dates':'We vertrekken vier maanden later en blijven een week langer.',
+ 'Clear origin':'Laat de vertrekplaats open.',
+ 'Either/or':'We vertrekken in oktober of november.'
+}
+const request=$('request'), history=[], editors={}
+let current=initial, pending={}
+function put(parent,tag,text){
+ const node=document.createElement(tag)
+ node.textContent=text
+ parent.append(node)
+ return node
+}
+for(const [name,text] of Object.entries(examples)){
+ const button=put($('examples'),'button',name)
+ button.onclick=()=>{request.value=text; run()}
+}
+function selectExample(){
+ for(const button of $('examples').children)
+  button.setAttribute('aria-pressed',String(request.value===examples[button.textContent]))
+}
+function show(editing=false){
+ $('fields').replaceChildren()
+ $('warning').textContent=''
+ $('title').textContent=editing?'Edit draft':'Trip card'
+ $('hint').textContent=editing?'Use Dutch values and whole numbers. Leave a field blank to clear it.':'Current values in Dutch · Budget in EUR'
+ $('edit').hidden=$('tools').hidden=$('review').hidden=editing
+ $('manual').hidden=!editing
+ for(const el of [request,$('run'),...$('examples').children])el.disabled=editing
+ $('undo').disabled=!history.length
+ for(const key of keys){
+  const row=put($('fields'),'div',''), term=put(row,'dt',''), value=put(row,'dd','')
+  value.lang='nl'
+  if(editing){
+   put(term,'label',labels[key]).htmlFor=key
+   const input=editors[key]=put(value,'input','')
+   input.id=key
+   input.value=(key in pending?pending[key]:current[key])??''
+   input.autocomplete='off'
+   input.spellcheck=false
+   input.maxLength=80
+   if(['dagen','budget','rust','jaar'].includes(key)) input.inputMode='numeric'
+  }else{
+   term.textContent=labels[key]
+   value.textContent=current[key]??'—'
+  }
+ }
+ if(editing) editors.land.focus()
+}
+function result(status,message,patch={}){
+ pending=patch
+ $('status').textContent=status
+ $('message').textContent=message
+ $('difference').replaceChildren()
+ for(const [key,value] of Object.entries(pending)){
+  const row=put($('difference'),'li','')
+  put(row,'b',labels[key])
+  put(row,'del',current[key]??'Empty')
+  row.append(' → ')
+  put(row,'ins',value??'Clear field')
+ }
+ $('actions').hidden=!Object.keys(pending).length
+ $('details').hidden=!['accept','unknown','defer','manual'].includes(status)
+ $('patch').textContent=JSON.stringify(patch,null,2)
+}
+function run(){
+ selectExample()
+ if(!request.value.trim())return result('Ready','Type a Dutch request or choose an example.')
+ const {status,patch}=propose(request.value,current)
+ const message={
+  defer:request.value===Object.values(examples)[0]
+   ?'The traveler asks if €8,500 would work and says to leave the budget alone. Try “Set €8,500” to compare.'
+   :'This sounds tentative. The card stays as it is. Try a firm decision to see the difference.',
+  unknown:'The rules found no clear edit. Try one choice at a time or use Edit fields.',
+  accept:Object.keys(patch).length?'Check every request against this preview. The rules can miss part of a sentence. Use Edit fields to correct it.':'These values already match the card.'
+ }
+ result(status,message[status],patch)
+}
+function finish(message){
+ request.value=''
+ selectExample()
+ result('Trip card',message)
+ show()
+ $('review').focus()
+}
+$('run').onclick=run
+request.oninput=()=>{selectExample();result('Ready','Preview your message to check for changes.')}
+request.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}}
+$('confirm').onclick=()=>{
+ history.push(current)
+ current={...current,...pending}
+ for(const key of keys)if(current[key]===null)delete current[key]
+ finish('Changes applied. Undo restores the previous card.')
+}
+$('discard').onclick=()=>finish('Draft discarded. The card is unchanged.')
+$('undo').onclick=()=>{current=history.pop();finish('Previous card restored.')}
+$('reset').onclick=()=>{
+ current=initial
+ history.length=0
+ request.value=Object.values(examples)[0]
+ $('details').open=false
+ show()
+ run()
+}
+$('edit').onclick=()=>show(true)
+$('cancel').onclick=()=>{show();$('edit').focus()}
+$('preview').onclick=()=>{
+ const patch={}
+ function invalid(key,message){$('warning').textContent=message;editors[key].focus()}
+ for(const key of keys){
+  const value=editors[key].value.trim()||null
+  if(value!==null&&editors[key].inputMode==='numeric'&&(!/^\d+$/.test(value)||!Number.isSafeInteger(+value)||(!+value&&key!=='rust')))
+   return invalid(key,'Check the number for '+labels[key]+'.')
+  if(value!==(current[key]??null))patch[key]=value
+ }
+ if(editors.rust.value.trim()&&editors.dagen.value.trim()&&+editors.rust.value>+editors.dagen.value)
+  return invalid('rust','Rest days cannot exceed the trip length.')
+ show()
+ result('manual',Object.keys(patch).length?'Check your manual edits before applying them.':'Your draft matches the current card.',patch)
+ ;($('actions').hidden?$('edit'):$('confirm')).focus()
+}
+$('reset').click()
+</script>
+</body>
+</html>
