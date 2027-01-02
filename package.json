@@ -24,9 +24,9 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "latest",
-		"@fontsource/archivo": "^5.3.0",
-		"@fontsource/big-shoulders-display": "^5.3.0",
-		"@fontsource/martian-mono": "^5.3.0",
+		"@fontsource/archivo": "^6.0.0",
+		"@fontsource/big-shoulders-display": "^6.0.0",
+		"@fontsource/martian-mono": "^6.0.0",
 		"@types/d3-geo": "^3.1.1",
 		"@types/topojson-client": "^3.1.5",
 		"@types/topojson-specification": "^1.0.5",
