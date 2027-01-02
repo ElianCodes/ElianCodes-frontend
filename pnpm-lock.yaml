@@ -205,14 +205,14 @@ importers:
         specifier: latest
         version: 0.9.12(prettier@3.10.1)(typescript@6.0.3)
       '@fontsource/archivo':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.3
       '@fontsource/big-shoulders-display':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.2
       '@fontsource/martian-mono':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.4
       '@types/d3-geo':
         specifier: ^3.1.1
         version: 3.1.1
@@ -1158,14 +1158,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/archivo@5.3.1':
-    resolution: {integrity: sha512-SLs+3vQMMo7NFsXwt+gP+ufJnpuCQHRetBGzPqMyIalxUIkb9s2R6KZXIv8SwON8ujPYT4qBAPh3SO8wKm0ffw==}
+  '@fontsource/archivo@6.0.3':
+    resolution: {integrity: sha512-8/+7vc0HlyDRT0mNsmEd7SRDOS1SVP3ufcdj5Vzh085Eg3BhUVH028s9MlNftWrP/8Hkhs/U++x1mhxDGjkibA==}
 
-  '@fontsource/big-shoulders-display@5.3.1':
-    resolution: {integrity: sha512-ZHUcNr1424r9Rmwm48gEBizQn9iP30ZpTUUYwg2QJ/mluEBDU66XcN93MQACR9ONCIORa2P+XzVJO8XAHPhcKw==}
+  '@fontsource/big-shoulders-display@6.0.2':
+    resolution: {integrity: sha512-dop/Pphl48TtuV9pNkRwLrM8VFr42qIOm5jPniT9zmExX0A+UrAXRU8s1DKRCbBBeueDDZbOBbYX9o9r1MW1eA==}
+    deprecated: This family will no longer receive updates. Use @fontsource-variable/big-shoulders instead. https://fontsource.org/fonts/big-shoulders-display
 
-  '@fontsource/martian-mono@5.3.1':
-    resolution: {integrity: sha512-Ang8SfA2tg4BV4McDkanrCwCWVSuL1Grl02Vhbn8SleKeVdvmn3WE9+PemfUPWGM3jhqk0YldNUFpsaits8WgQ==}
+  '@fontsource/martian-mono@6.0.4':
+    resolution: {integrity: sha512-FNDr0o6GR2punuCDC28UTwcAYUprkoB9pcujAYwfiPUvijdeU7FnI0wZjk3NW1bImJoVLhR8GJ/kLAu947N6kg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -4863,11 +4864,11 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/archivo@5.3.1': {}
+  '@fontsource/archivo@6.0.3': {}
 
-  '@fontsource/big-shoulders-display@5.3.1': {}
+  '@fontsource/big-shoulders-display@6.0.2': {}
 
-  '@fontsource/martian-mono@5.3.1': {}
+  '@fontsource/martian-mono@6.0.4': {}
 
   '@img/colour@1.1.0': {}
 
